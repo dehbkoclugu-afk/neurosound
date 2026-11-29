@@ -187,7 +187,8 @@
     "setTimer": "Ställ in timer",
     "headphonesBinaural": "Hörlurar krävs: varje öra måste höra sitt eget ljud.",
     "bedMode": "Sängläge",
-    "bedModeExit": "Tryck för att återgå"
+    "bedModeExit": "Tryck för att återgå",
+    "previewBanner": "15 s förhandsvisning · {{seconds}} s kvar — Lås upp"
   },
   "settings": {
     "title": "Inställningar",
@@ -278,7 +279,19 @@
     "step2Desc": "Binaurala beats skickar olika ljud till varje öra och kräver därför hörlurar. Håll en behaglig volym och ta pauser. Den här appen är ingen medicinsk produkt.",
     "next": "Nästa",
     "start": "Kom igång",
-    "skip": "Hoppa över"
+    "skip": "Hoppa över",
+    "goalTitle": "Vad ska du använda 852Hz mest till?",
+    "goalSubtitle": "Välj ditt mål för att direkt höra en ljudmix i tre lager.",
+    "goalSleep": "Djup sömn",
+    "goalSleepDesc": "Somna snabbare och vila ostört hela natten",
+    "goalFocus": "Fokus & ADHD",
+    "goalFocusDesc": "Dämpa distraktioner och behåll djup koncentration",
+    "goalRelax": "Stress & avslappning",
+    "goalRelaxDesc": "Släpp dagens spänningar och stilla tankarna",
+    "previewTitle": "Din ljudmix i 3 lager",
+    "previewSubtitle": "Tre ljudlager spelas tillsammans live just nu.",
+    "previewSeconds": "Liveförhandsvisning · {{seconds}} s",
+    "continue": "Fortsätt"
   },
   "paywall": {
     "locked": "Premium",

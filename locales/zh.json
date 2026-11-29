@@ -187,7 +187,8 @@
     "setTimer": "设置定时",
     "headphonesBinaural": "需要耳机：两只耳朵必须分别听到各自的声音。",
     "bedMode": "床头模式",
-    "bedModeExit": "轻触返回"
+    "bedModeExit": "轻触返回",
+    "previewBanner": "15 秒试听 · 剩余 {{seconds}} 秒 — 解锁完整声音"
   },
   "settings": {
     "title": "设置",
@@ -278,7 +279,19 @@
     "step2Desc": "双耳节拍会向两只耳朵发送不同的声音，因此需要耳机。请保持舒适的音量并适当休息。本应用不是医疗产品。",
     "next": "下一步",
     "start": "开始使用",
-    "skip": "跳过"
+    "skip": "跳过",
+    "goalTitle": "你主要想用 852Hz 做什么？",
+    "goalSubtitle": "选择你的主要目标，立即试听为你定制的 3 层混音。",
+    "goalSleep": "深度睡眠",
+    "goalSleepDesc": "更快入睡，整夜安稳休息",
+    "goalFocus": "专注与 ADHD",
+    "goalFocusDesc": "屏蔽外界干扰，快速进入深度专注",
+    "goalRelax": "减压与放松",
+    "goalRelaxDesc": "卸下一天的紧绷，让思绪平静下来",
+    "previewTitle": "为你准备的 3 层专属混音",
+    "previewSubtitle": "三个声音层正在实时叠加播放。",
+    "previewSeconds": "实时试听 · {{seconds}} 秒",
+    "continue": "继续"
   },
   "paywall": {
     "locked": "高级版",

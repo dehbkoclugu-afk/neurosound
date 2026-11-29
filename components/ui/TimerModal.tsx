@@ -8,20 +8,21 @@
  */
 
 import React from 'react';
-import { Text, StyleSheet, TouchableOpacity } from 'react-native';
+import { Text, StyleSheet, TouchableOpacity, View } from 'react-native';
 import { Ionicons } from '@expo/vector-icons';
 import { useTranslation } from 'react-i18next';
+import { useRouter } from 'expo-router';
 
 import { useThemeColors } from '@/hooks/use-theme-colors';
 import { Spacing, Typography, FontFamily } from '@/constants/theme';
 import { Sheet } from './Sheet';
 import { useAudioStore } from '@/stores/audioStore';
+import { useIsPremium } from '@/stores/premiumStore';
+import { isLockedTimerOption } from '@/lib/premium';
 import * as playerController from '@/lib/audio/playerController';
 import * as haptics from '@/lib/haptics';
 
-/** Minutes. 45 covers a nap and the usual sleep-onset window; 8 hours covers a
- *  night, which is the point of the feature and was previously unreachable —
- *  the longest option was two hours. */
+/** Minutes. Free tier includes 15 and 30 min; longer durations unlock with Premium. */
 export const TIMER_OPTIONS: { labelKey: string; value: number | null }[] = [
   { labelKey: 'player.timerOptions.none', value: null },
   { labelKey: 'player.timerOptions.15min', value: 15 },
@@ -49,10 +50,18 @@ interface TimerModalProps {
 
 export function TimerModal({ visible, onClose }: TimerModalProps) {
   const { t } = useTranslation();
+  const router = useRouter();
   const colors = useThemeColors();
+  const isPremium = useIsPremium();
   const { timerDuration } = useAudioStore();
 
   const handleSelect = (value: number | null) => {
+    if (isLockedTimerOption(value, isPremium)) {
+      haptics.select();
+      onClose();
+      router.push('/paywall');
+      return;
+    }
     haptics.select();
     playerController.startTimer(value);
     onClose();
@@ -62,6 +71,7 @@ export function TimerModal({ visible, onClose }: TimerModalProps) {
     <Sheet visible={visible} onClose={onClose} title={t('player.timer')}>
       {TIMER_OPTIONS.map((option) => {
         const isSelected = timerDuration === option.value;
+        const locked = isLockedTimerOption(option.value, isPremium);
         return (
           <TouchableOpacity
             key={option.labelKey}
@@ -69,25 +79,44 @@ export function TimerModal({ visible, onClose }: TimerModalProps) {
             style={[styles.option, { borderBottomColor: colors.cardBorder }]}
             accessibilityRole="button"
             accessibilityState={{ selected: isSelected }}
+            accessibilityLabel={
+              locked ? `${t(option.labelKey)}, ${t('paywall.locked')}` : t(option.labelKey)
+            }
           >
             <Text
               style={[
                 styles.optionText,
-                { color: isSelected ? colors.accent : colors.text },
+                {
+                  color: isSelected
+                    ? colors.accent
+                    : locked
+                      ? colors.textSecondary
+                      : colors.text,
+                },
                 isSelected && styles.optionTextSelected,
               ]}
             >
               {t(option.labelKey)}
             </Text>
-            {isSelected && (
-              <Ionicons
-                name="checkmark"
-                size={20}
-                color={colors.accent}
-                accessibilityElementsHidden
-                importantForAccessibility="no-hide-descendants"
-              />
-            )}
+            <View style={styles.trailing}>
+              {locked ? (
+                <Ionicons
+                  name="lock-closed-outline"
+                  size={18}
+                  color={colors.textSecondary}
+                  accessibilityElementsHidden
+                  importantForAccessibility="no-hide-descendants"
+                />
+              ) : isSelected ? (
+                <Ionicons
+                  name="checkmark"
+                  size={20}
+                  color={colors.accent}
+                  accessibilityElementsHidden
+                  importantForAccessibility="no-hide-descendants"
+                />
+              ) : null}
+            </View>
           </TouchableOpacity>
         );
       })}
@@ -106,8 +135,14 @@ const styles = StyleSheet.create({
   },
   optionText: {
     ...Typography.body,
+    flex: 1,
   },
   optionTextSelected: {
     fontFamily: FontFamily.semibold,
+  },
+  trailing: {
+    marginLeft: Spacing.sm,
+    alignItems: 'center',
+    justifyContent: 'center',
   },
 });

@@ -15,6 +15,7 @@ import {
 import { Image } from 'expo-image';
 import { Ionicons } from '@expo/vector-icons';
 import { useTranslation } from 'react-i18next';
+import { useRouter } from 'expo-router';
 import Animated, { FadeInDown } from 'react-native-reanimated';
 
 import { useSettingsStore } from '@/stores/settingsStore';
@@ -137,6 +138,7 @@ export function PresetRow({
   style,
 }: PresetRowProps) {
   const { t } = useTranslation();
+  const router = useRouter();
   const { reduceMotion } = useSettingsStore();
   const colors = useThemeColors();
   const categoryColors = useCategoryColors();
@@ -220,11 +222,12 @@ export function PresetRow({
         </TouchableOpacity>
         {locked ? (
           <TouchableOpacity
-            onPress={onPress}
+            onPress={() => router.push('/paywall')}
             activeOpacity={0.6}
             style={styles.trailing}
-            accessible={false}
-            importantForAccessibility="no-hide-descendants"
+            hitSlop={{ top: 6, bottom: 6, left: 6, right: 6 }}
+            accessibilityRole="button"
+            accessibilityLabel={`${name}, ${t('paywall.locked')}`}
           >
             <Ionicons name="lock-closed-outline" size={19} color={colors.textSecondary} />
           </TouchableOpacity>

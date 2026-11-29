@@ -31,15 +31,15 @@ type ArtBackgroundProps = {
 // scrim with dark text (the old light theme) washed every photograph out to a
 // milky haze and still left the words unreadable over busy, bright images.
 const SCRIMS = {
-  card: ['rgba(10, 9, 13, 0.86)', 'rgba(10, 9, 13, 0.55)', 'rgba(10, 9, 13, 0.05)'],
-  row: ['rgba(10, 9, 13, 0.92)', 'rgba(10, 9, 13, 0.7)', 'rgba(10, 9, 13, 0.15)'],
-  channel: ['rgba(10, 9, 13, 0.94)', 'rgba(10, 9, 13, 0.8)', 'rgba(10, 9, 13, 0.3)'],
-  tile: ['rgba(10, 9, 13, 0.05)', 'rgba(10, 9, 13, 0.3)', 'rgba(10, 9, 13, 0.88)'],
+  card: ['rgba(12, 12, 11, 0.86)', 'rgba(12, 12, 11, 0.55)', 'rgba(12, 12, 11, 0.05)'],
+  row: ['rgba(12, 12, 11, 0.92)', 'rgba(12, 12, 11, 0.7)', 'rgba(12, 12, 11, 0.15)'],
+  channel: ['rgba(12, 12, 11, 0.94)', 'rgba(12, 12, 11, 0.8)', 'rgba(12, 12, 11, 0.3)'],
+  tile: ['rgba(12, 12, 11, 0.05)', 'rgba(12, 12, 11, 0.3)', 'rgba(12, 12, 11, 0.88)'],
 } as const;
 
 const GRAIN = require('@/assets/images/art/grain.png');
-const HERO_DARK = ['rgba(10, 9, 13, 0.16)', 'rgba(10, 9, 13, 0.28)', 'rgba(10, 9, 13, 0.92)'] as const;
-const HERO_LIGHT = ['rgba(10, 9, 13, 0.4)', 'rgba(10, 9, 13, 0)', 'rgba(10, 9, 13, 0)'] as const;
+const HERO_DARK = ['rgba(12, 12, 11, 0.16)', 'rgba(12, 12, 11, 0.28)', 'rgba(12, 12, 11, 0.92)'] as const;
+const HERO_LIGHT = ['rgba(12, 12, 11, 0.4)', 'rgba(12, 12, 11, 0)', 'rgba(12, 12, 11, 0)'] as const;
 
 export function ArtBackground({
   source,
@@ -102,6 +102,6 @@ const styles = StyleSheet.create({
   },
   surface: {
     overflow: 'hidden',
-    backgroundColor: '#1B1821',
+    backgroundColor: '#151412',
   },
 });

@@ -35,8 +35,8 @@ export const intents: Intent[] = [
     image: intentArt('sleep'),
     catalogCode: 'ND-01',
     presetIds: [
-      'binaural-delta',
       'noise-rain',
+      'binaural-delta',
       'noise-brown',
       'noise-fan',
       'noise-train',
@@ -52,13 +52,14 @@ export const intents: Intent[] = [
     image: intentArt('focus'),
     catalogCode: 'ND-02',
     presetIds: [
+      'noise-white',
       'binaural-beta',
       'binaural-gamma',
-      'noise-white',
+      'noise-brown',
       'noise-airplane',
       'solfeggio-40',
     ],
-    recommendedMinutes: 45,
+    recommendedMinutes: 30,
   },
   {
     id: 'relax',
@@ -75,7 +76,7 @@ export const intents: Intent[] = [
       'noise-fire',
       'solfeggio-432',
     ],
-    recommendedMinutes: 20,
+    recommendedMinutes: 15,
   },
   {
     id: 'meditate',
@@ -85,6 +86,7 @@ export const intents: Intent[] = [
     image: intentArt('meditate'),
     catalogCode: 'ND-04',
     presetIds: [
+      'solfeggio-432',
       'binaural-theta',
       'solfeggio-528',
       'solfeggio-852',

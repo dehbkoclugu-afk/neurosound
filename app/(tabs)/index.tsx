@@ -27,6 +27,7 @@ import * as playerController from '@/lib/audio/playerController';
 import * as haptics from '@/lib/haptics';
 import { useSettingsStore } from '@/stores/settingsStore';
 import { usePresetsStore } from '@/stores/presetsStore';
+import { useIsPremium, usePremiumReady } from '@/stores/premiumStore';
 import { CategoryHeader } from '@/components/ui/CategoryHeader';
 import { PresetRow } from '@/components/ui/PresetRow';
 import { PressableScale } from '@/components/ui/PressableScale';
@@ -62,6 +63,8 @@ export default function HomeScreen() {
 
   const colors = useThemeColors();
   const artwork = useArtwork();
+  const isPremium = useIsPremium();
+  const premiumReady = usePremiumReady();
   const miniPlayerInset = useMiniPlayerInset();
   const isPresetPlaying = useIsPresetPlaying();
   const [showAllFavorites, setShowAllFavorites] = useState(false);
@@ -80,10 +83,7 @@ export default function HomeScreen() {
 
   // The first id in an intent's list is its recommended sound. Naming it on
   // the card answers "what would this actually play?" before the tap —
-  // without playing it. A long-press audio preview (review #24) would have
-  // to stop whatever is already running, since a preset and the mixer are
-  // mutually exclusive by design, so a preview could silently end the sleep
-  // sound it was meant to help you choose.
+  // without playing it.
   const suggestedSound = useMemo(
     () => getPresetById(suggestedIntent.presetIds[0]),
     [suggestedIntent.presetIds],
@@ -95,8 +95,8 @@ export default function HomeScreen() {
   // photos on a white page.
   const cardShadow = artwork.scheme === 'light' ? styles.cardShadow : undefined;
 
-  // AsyncStorage hydration must finish before the onboarding default is used.
-  if (!hasHydrated) {
+  // AsyncStorage hydration must finish before onboarding / premium state is read.
+  if (!hasHydrated || !premiumReady) {
     return (
       <SafeAreaView edges={['top', 'left', 'right']}
         style={[styles.container, { backgroundColor: colors.background }]}
@@ -108,10 +108,9 @@ export default function HomeScreen() {
     );
   }
 
-  // Route guard, not a post-render push: rendering Home for a frame and then
-  // navigating away read as a flash, and left onboarding with no history to
-  // pop back into if it were ever reached directly.
-  if (!hasSeenOnboarding) {
+  // First-launch onboarding + Day-0 paywall applies only when not yet completed
+  // and the user is not already Premium.
+  if (!hasSeenOnboarding && !isPremium) {
     return <Redirect href="/onboarding" />;
   }
 
@@ -424,10 +423,10 @@ const styles = StyleSheet.create({
   },
   // A soft lift on the light page; on the dark one a shadow has nothing to fall on.
   cardShadow: Platform.select({
-    web: { boxShadow: '0px 14px 30px rgba(21, 19, 26, 0.22)' },
+    web: { boxShadow: '0px 14px 30px rgba(20, 19, 17, 0.22)' },
     default: {
       elevation: 8,
-      shadowColor: '#15131A',
+      shadowColor: '#141311',
       shadowOffset: { width: 0, height: 14 },
       shadowOpacity: 0.22,
       shadowRadius: 30,

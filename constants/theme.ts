@@ -95,27 +95,27 @@ export type CategoryKey = 'binaural' | 'solfeggio' | 'noise';
 export type IntentKey = 'sleep' | 'focus' | 'relax' | 'meditate';
 
 const categoryColorsLight: Record<CategoryKey, string> = {
-  binaural: '#4D637E', // cool ink blue-gray — kin to the main accent
-  solfeggio: '#8A515F', // dusty maroon — record-label red gone quiet
-  noise: '#576644', // moss — the one naturalistic note
+  binaural: '#49637D', // cool ink slate
+  solfeggio: '#86533D', // warm terracotta-copper (zero purple)
+  noise: '#556643', // moss
 };
 const categoryColorsDark: Record<CategoryKey, string> = {
-  binaural: '#7A91AC',
-  solfeggio: '#B2828B',
-  noise: '#84946F',
+  binaural: '#7C96B0',
+  solfeggio: '#BE8972',
+  noise: '#869771',
 };
 
 const intentColorsLight: Record<IntentKey, string> = {
   sleep: '#49647D',
   focus: '#7B5C2E',
   relax: '#536747',
-  meditate: '#755970',
+  meditate: '#456661',
 };
 const intentColorsDark: Record<IntentKey, string> = {
   sleep: '#7492AD',
   focus: '#AB8A59',
   relax: '#7C966E',
-  meditate: '#A3869E',
+  meditate: '#789C96',
 };
 
 export const CategoryColorSets = { light: categoryColorsLight, dark: categoryColorsDark };
@@ -127,9 +127,8 @@ export const IntentColorSets = { light: intentColorsLight, dark: intentColorsDar
 export const BADGE_ALPHA = 0.16;
 
 export const Colors = {
-  // Day: a clean, chroma-free off-white (not the cream/sand default), white
-  // cards with visible borders, the same violet as the accent. Violet fills
-  // only the primary button; selection elsewhere is a pale violet tint.
+  // Day: clean neutral off-white with white cards, charcoal primary actions,
+  // and warm espresso-bronze accents (zero purple/violet).
   light: {
     text: '#1C1A20', // 16:1 on background
     textSecondary: '#57525C', // 7.4:1
@@ -138,57 +137,54 @@ export const Colors = {
     card: '#FFFFFF',
     cardBorder: '#DEDBD6',
     cardElevated: '#FFFFFF',
-    tint: '#5B45A8',
-    primary: '#5B45A8',
-    primaryLight: '#6E58BC',
-    onPrimary: '#FFFFFF', // 8:1 on primary
-    accent: '#5B45A8', // 7.6:1
+    tint: '#73501E',
+    primary: '#1E1D1A',
+    primaryLight: '#33312C',
+    onPrimary: '#F7F7F5',
+    accent: '#73501E', // 6.76:1
     icon: '#57525C',
-    tabIconDefault: '#6E6873', // 5.2:1
-    tabIconSelected: '#5B45A8',
-    tabPill: '#E9E4F5',
-    tabPillIcon: '#5B45A8',
+    tabIconDefault: '#6B6760', // 5.3:1
+    tabIconSelected: '#1E1D1A',
+    tabPill: '#E6E2DA',
+    tabPillIcon: '#1E1D1A',
     success: '#4C7A4C',
     warning: '#8A5A12',
     error: '#A3452F',
     slider: '#E2DFDA',
     sliderThumb: '#1C1A20',
-    overlay: 'rgba(16, 14, 20, 0.42)',
+    overlay: 'rgba(16, 15, 13, 0.42)',
     miniPlayer: '#FFFFFF',
   },
-  // "Gece": near-black with a hair of violet, warm paper text (low blue at
-  // night), one violet accent. Filled actions use a dim violet (`primary`)
-  // so the brightest thing on screen at 1am is never a button.
+  // "Gece": warm obsidian surfaces, warm bone primary button (matching the
+  // brain-wave app icon), and brushed brass/amber accent — zero violet/purple.
   dark: {
-    text: '#EEE7DC', // 16.6:1 on background
-    textSecondary: '#B3AA9F', // 8.9:1
-    background: '#0A090D',
-    backgroundSecondary: '#131118',
-    card: '#131118',
-    cardBorder: '#2B2731',
-    cardElevated: '#1B1821',
-    tint: '#B7A3E8',
-    primary: '#3A3060',
-    primaryLight: '#4A3E78',
-    onPrimary: '#EEE7DC', // 10.9:1 on primary
-    accent: '#B7A3E8', // 8.6:1
+    text: '#EEE7DC', // 16.2:1 on background
+    textSecondary: '#B3AA9F', // 8.7:1
+    background: '#0C0C0B',
+    backgroundSecondary: '#151412',
+    card: '#151412',
+    cardBorder: '#2A2824',
+    cardElevated: '#1D1C19',
+    tint: '#D4A86A',
+    primary: '#EDE5D8',
+    primaryLight: '#F5EFE4',
+    onPrimary: '#141310',
+    accent: '#D4A86A', // 8.95:1
     icon: '#B3AA9F',
-    tabIconDefault: '#8C847A', // 5.3:1, the floor for any text
+    tabIconDefault: '#8C847A', // 5.2:1
     tabIconSelected: '#EEE7DC',
-    tabPill: '#3A3060',
+    tabPill: '#26231E',
     tabPillIcon: '#EEE7DC',
     success: '#A9BE8E',
     warning: '#E0B070',
     error: '#E39A86',
-    slider: '#2B2731',
+    slider: '#2A2824',
     sliderThumb: '#EEE7DC',
-    overlay: 'rgba(0, 0, 0, 0.7)',
-    miniPlayer: '#1B1821',
+    overlay: 'rgba(0, 0, 0, 0.72)',
+    miniPlayer: '#1D1C19',
   },
-  // Low contrast mode for visual sensitivity — accent stays a legible ink
-  // blue so selected/active states remain distinguishable (never plain
-  // gray). "Low contrast" softens the *ceiling* (no near-black on
-  // near-white); it must never push text under AA.
+  // Low contrast mode for visual sensitivity — warm bronze/amber accent keeps
+  // selected/active states distinguishable without any purple cast.
   lowContrastLight: {
     text: '#3D3942',
     textSecondary: '#5E5963',
@@ -197,49 +193,49 @@ export const Colors = {
     card: '#FAFAF8',
     cardBorder: '#DAD7D2',
     cardElevated: '#FFFFFF',
-    tint: '#64519F',
-    primary: '#64519F',
-    primaryLight: '#7563AE',
-    onPrimary: '#FFFFFF',
-    accent: '#64519F',
+    tint: '#6E4E22',
+    primary: '#2E2C28',
+    primaryLight: '#423F3A',
+    onPrimary: '#FAFAF8',
+    accent: '#6E4E22',
     icon: '#5E5963',
-    tabIconDefault: '#716B75',
-    tabIconSelected: '#64519F',
-    tabPill: '#E6E1F0',
-    tabPillIcon: '#64519F',
+    tabIconDefault: '#6E6A64',
+    tabIconSelected: '#3D3942',
+    tabPill: '#E3DFD7',
+    tabPillIcon: '#3D3942',
     success: '#5E8A5E',
     warning: '#82591F',
     error: '#96513C',
     slider: '#DAD7D2',
     sliderThumb: '#3D3942',
-    overlay: 'rgba(20, 18, 24, 0.3)',
+    overlay: 'rgba(20, 19, 17, 0.3)',
     miniPlayer: '#FAFAF8',
   },
   lowContrastDark: {
     text: '#D6CFC5',
     textSecondary: '#ACA49A',
-    background: '#16141B',
-    backgroundSecondary: '#1D1A23',
-    card: '#1D1A23',
-    cardBorder: '#34303B',
-    cardElevated: '#24212B',
-    tint: '#A595CF',
-    primary: '#3B3456',
-    primaryLight: '#463E66',
-    onPrimary: '#D6CFC5',
-    accent: '#A595CF',
+    background: '#161513',
+    backgroundSecondary: '#1E1C19',
+    card: '#1E1C19',
+    cardBorder: '#33302B',
+    cardElevated: '#25231F',
+    tint: '#C7A06B',
+    primary: '#D6CFC5',
+    primaryLight: '#E2DCD3',
+    onPrimary: '#161513',
+    accent: '#C7A06B',
     icon: '#ACA49A',
     tabIconDefault: '#948C82',
     tabIconSelected: '#D6CFC5',
-    tabPill: '#3B3456',
+    tabPill: '#2E2A24',
     tabPillIcon: '#D6CFC5',
     success: '#9CAE86',
     warning: '#D0A86C',
     error: '#D2927F',
-    slider: '#34303B',
+    slider: '#33302B',
     sliderThumb: '#D6CFC5',
     overlay: 'rgba(0, 0, 0, 0.5)',
-    miniPlayer: '#18212B',
+    miniPlayer: '#201E1B',
   },
 };
 
@@ -337,6 +333,10 @@ export const FontFamily = {
   bold: 'SchibstedGrotesk_700Bold',
   display: 'YoungSerif_400Regular',
   mono: 'SplineSansMono_500Medium',
+  // Schibsted Grotesk draws an Italian Lira (₤ / £-like) glyph at U+20BA (₺).
+  // Nunito Sans carries the authentic Turkish Lira (₺) and world currency glyphs.
+  priceRegular: 'NunitoSans_400Regular',
+  priceSemibold: 'NunitoSans_600SemiBold',
 };
 
 // Typography scale (product register: tight ratio, hierarchy via weight).

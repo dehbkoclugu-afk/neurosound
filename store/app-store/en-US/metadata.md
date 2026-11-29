@@ -4,13 +4,13 @@
 852Hz: Sleep & Focus Sounds
 
 ## Subtitle
-Binaural beats, noise & mixer
+Binaural Beats & Noise Mixer
 
 ## Promotional text
-Fall asleep to rain, focus with brown noise, or layer your own mix. Fully offline, no ads, no account.
+Fall asleep to rain, focus with brown noise, or layer up to four sounds in your own mix. Fully offline, no ads, no account.
 
 ## Keywords
-solfeggio,frequency,white noise,brown noise,rain,ambient,meditation,timer,432hz,528hz,tones,calm
+solfeggio,frequency,white,brown,pink,rain,ambient,meditation,timer,432hz,528hz,delta,theta,relax,hz
 
 ## Description
 852Hz is an offline sound app for sleep, focus, meditation, and relaxation routines.

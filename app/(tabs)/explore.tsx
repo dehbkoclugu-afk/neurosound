@@ -214,51 +214,48 @@ export default function ExploreScreen() {
         </Text>
       </View>
 
-      {/* Category Tabs — text with an accent underline. Horizontally
-          scrollable: three fixed-width tabs already reach the right edge in
-          English, and Turkish labels ("Binaural Vuruşlar / Ortam Sesleri")
-          plus a large system font size push them off-screen entirely. */}
-      <ScrollView
-        horizontal
-        showsHorizontalScrollIndicator={false}
+      {/* Category Tabs — 3 balanced columns so long labels in German, French,
+          Polish, or Turkish fit cleanly without trailing ellipsis or clipping. */}
+      <View
         style={[styles.tabsScroll, { borderBottomColor: colors.cardBorder }]}
-        contentContainerStyle={[styles.tabsContainer, contentColumn]}
         accessibilityRole="tablist"
       >
-        {categories.map((category, index) => {
-          const isActive = category.key === activeCategory;
-          // The tab is the index tab for its category, so it wears that
-          // category's colour rather than the app accent — the same colour
-          // the rows below it are about to use.
-          const tint = categoryColors[category.key];
-          return (
-            <TouchableOpacity
-              key={category.key}
-              onPress={() => handleTabPress(index)}
-              activeOpacity={0.6}
-              style={styles.tab}
-              accessibilityRole="tab"
-              accessibilityState={{ selected: isActive }}
-            >
-              <Text
-                style={[
-                  styles.tabText,
-                  { color: isActive ? tint : colors.textSecondary },
-                  isActive && styles.tabTextActive,
-                ]}
+        <View style={[styles.tabsContainer, contentColumn]}>
+          {categories.map((category, index) => {
+            const isActive = category.key === activeCategory;
+            const tint = categoryColors[category.key];
+            return (
+              <TouchableOpacity
+                key={category.key}
+                onPress={() => handleTabPress(index)}
+                activeOpacity={0.6}
+                style={styles.tab}
+                accessibilityRole="tab"
+                accessibilityState={{ selected: isActive }}
               >
-                {t(category.labelKey)}
-              </Text>
-              <View
-                style={[
-                  styles.tabUnderline,
-                  { backgroundColor: isActive ? tint : 'transparent' },
-                ]}
-              />
-            </TouchableOpacity>
-          );
-        })}
-      </ScrollView>
+                <Text
+                  numberOfLines={1}
+                  adjustsFontSizeToFit
+                  minimumFontScale={0.78}
+                  style={[
+                    styles.tabText,
+                    { color: isActive ? tint : colors.textSecondary },
+                    isActive && styles.tabTextActive,
+                  ]}
+                >
+                  {t(category.labelKey)}
+                </Text>
+                <View
+                  style={[
+                    styles.tabUnderline,
+                    { backgroundColor: isActive ? tint : 'transparent' },
+                  ]}
+                />
+              </TouchableOpacity>
+            );
+          })}
+        </View>
+      </View>
 
       {/* Search + favourites filter — 33 presets across the app had no way
           to narrow the list. */}
@@ -463,10 +460,13 @@ const styles = StyleSheet.create({
   },
   tabsContainer: {
     flexDirection: 'row',
+    alignItems: 'flex-end',
+    justifyContent: 'space-between',
     paddingHorizontal: Spacing.md,
-    gap: Spacing.lg,
+    gap: Spacing.sm,
   },
   tab: {
+    flexShrink: 1,
     paddingTop: Spacing.sm,
     minHeight: ControlSize.row,
     justifyContent: 'flex-end',
@@ -474,6 +474,7 @@ const styles = StyleSheet.create({
   },
   tabText: {
     ...Typography.body,
+    fontSize: 15,
   },
   tabTextActive: {
     fontFamily: FontFamily.semibold,

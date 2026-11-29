@@ -4,13 +4,13 @@
 852Hz: Uyku ve Odak Sesleri
 
 ## Subtitle
-Binaural, gürültü ve mikser
+Binaural ritimler ve mikser
 
 ## Promotional text
-Yağmurla uykuya dal, kahverengi gürültüyle odaklan ya da kendi karışımını yap. Tamamen çevrimdışı, reklamsız, hesapsız.
+Yağmurla uykuya dal, kahverengi gürültüyle odaklan ya da dört sesi üst üste koyup kendi karışımını yap. Tamamen çevrimdışı, reklamsız, hesapsız.
 
 ## Keywords
-solfeggio,frekans,beyaz gürültü,yağmur,ortam sesi,meditasyon,zamanlayıcı,432hz,528hz,rahatlama
+solfeggio,frekans,beyaz,gürültü,kahverengi,yağmur,doğa,meditasyon,zamanlayıcı,432hz,528hz
 
 ## Description
 852Hz; uyku, odaklanma, meditasyon ve rahatlama rutinleri için hazırlanmış çevrimdışı bir ses uygulamasıdır.

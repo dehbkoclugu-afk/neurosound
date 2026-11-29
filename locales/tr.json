@@ -187,7 +187,8 @@
     "setTimer": "Zamanlayıcı kur",
     "headphonesBinaural": "Kulaklık gerekli: her kulak kendi sesini duymalı.",
     "bedMode": "Yatak modu",
-    "bedModeExit": "Dönmek için dokun"
+    "bedModeExit": "Dönmek için dokun",
+    "previewBanner": "15 sn önizleme · {{seconds}} sn kaldı — Kilidi aç"
   },
   "settings": {
     "title": "Ayarlar",
@@ -278,7 +279,19 @@
     "step2Desc": "Binaural ritimler her kulağa farklı ses gönderir, bu yüzden kulaklık gerekir. Sesi rahat bir düzeyde tut, ara ver. Bu uygulama tıbbi bir ürün değildir.",
     "next": "İleri",
     "start": "Başla",
-    "skip": "Atla"
+    "skip": "Atla",
+    "goalTitle": "852Hz’yi en çok ne için kullanacaksın?",
+    "goalSubtitle": "Seçimine göre 3 katmanlı örnek miksi hemen canlı dinle.",
+    "goalSleep": "Derin Uyku",
+    "goalSleepDesc": "Daha kolay uykuya dal ve kesintisiz dinlen",
+    "goalFocus": "Odak & DEHB",
+    "goalFocusDesc": "Dağınık zihni sustur, dikkati tek noktada topla",
+    "goalRelax": "Stres & Rahatlama",
+    "goalRelaxDesc": "Günün gerginliğini bırak, zihnini yavaşlat",
+    "previewTitle": "Senin için hazırlanan 3 katmanlı miks",
+    "previewSubtitle": "Şu an üç ses katmanı aynı anda canlı çalıyor.",
+    "previewSeconds": "Canlı önizleme · {{seconds}} sn",
+    "continue": "Devam et"
   },
   "paywall": {
     "locked": "Premium",
@@ -307,7 +320,7 @@
     "error": "Satın alma tamamlanamadı. Lütfen tekrar dene.",
     "unavailable": "Premium şu anda kullanılamıyor. Bağlantını kontrol edip tekrar dene.",
     "legal": "Abonelikler iptal edilene kadar otomatik yenilenir. Google Play › Abonelikler bölümünden istediğin zaman iptal edebilirsin. Ödeme Google Play hesabından alınır.",
-    "legal_ios": "Abonelikler, mevcut dönemin bitiminden en az 24 saat önce iptal edilmezse otomatik olarak yenilenir. Ödeme Apple Kimliğinizden alınır. İstediğiniz zaman App Store hesap ayarlarından yönetebilir veya iptal edebilirsiniz.",
+    "legal_ios": "Abonelikler, mevcut dönemin bitiminden en az 24 saat önce iptal edilmezse otomatik olarak yenilenir. Ödeme Apple Kimliğinden alınır. İstediğin zaman App Store hesap ayarlarından yönetebilir veya iptal edebilirsin.",
     "termsOfUse": "Kullanım Koşulları",
     "bestValue": "En avantajlı",
     "trialTerms": "7 gün ücretsiz, sonra {{price}}",

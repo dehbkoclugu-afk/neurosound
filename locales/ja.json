@@ -187,7 +187,8 @@
     "setTimer": "タイマーを設定",
     "headphonesBinaural": "ヘッドホンが必要です：左右の耳でそれぞれ別の音を聴きます。",
     "bedMode": "ベッドモード",
-    "bedModeExit": "タップして戻る"
+    "bedModeExit": "タップして戻る",
+    "previewBanner": "15秒プレビュー · 残り{{seconds}}秒 — フル再生を解除"
   },
   "settings": {
     "title": "設定",
@@ -278,7 +279,19 @@
     "step2Desc": "バイノーラルビートは左右の耳に異なる音を届けるため、ヘッドホンが必要です。音量は快適なレベルに保ち、適度に休憩してください。このアプリは医療製品ではありません。",
     "next": "次へ",
     "start": "はじめる",
-    "skip": "スキップ"
+    "skip": "スキップ",
+    "goalTitle": "852Hzを主にどんな目的で使いますか？",
+    "goalSubtitle": "目的に合わせた3レイヤーのサウンドミックスを今すぐ試聴できます。",
+    "goalSleep": "深い睡眠",
+    "goalSleepDesc": "スムーズに眠りにつき、朝まで静かに休む",
+    "goalFocus": "集中・ADHD対策",
+    "goalFocusDesc": "周囲の雑音を遮り、深い集中モードに入る",
+    "goalRelax": "ストレス・リラックス",
+    "goalRelaxDesc": "一日の緊張をほどき、心を穏やかに整える",
+    "previewTitle": "あなた向けの3レイヤーミックス",
+    "previewSubtitle": "現在、3つのサウンドレイヤーが同時に再生されています。",
+    "previewSeconds": "ライブ試聴 · 残り{{seconds}}秒",
+    "continue": "続ける"
   },
   "paywall": {
     "locked": "プレミアム",

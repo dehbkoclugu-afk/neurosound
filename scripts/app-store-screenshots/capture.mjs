@@ -80,12 +80,12 @@ function captionHtml(lang, title, subtitle, img) {
 <link href="https://fonts.googleapis.com/css2?family=Nunito+Sans:opsz,wght@6..12,600;6..12,800&display=block" rel="stylesheet">
 <style>
   html,body{margin:0;width:${W}px;height:${H}px;overflow:hidden}
-  body{background:radial-gradient(1100px 860px at 50% 0%, #2A2140 0%, #0B0A10 72%);font-family:'Nunito Sans',sans-serif;color:#F4F1EA}
+  body{background:radial-gradient(1100px 860px at 50% 0%, #262018 0%, #0C0C0B 72%);font-family:'Nunito Sans',sans-serif;color:#F4F1EA}
   .text{position:absolute;top:170px;left:100px;right:100px;text-align:center}
   h1{font-weight:800;font-size:112px;line-height:1.1;letter-spacing:-2px;margin:0 0 36px}
-  p{font-weight:600;font-size:52px;line-height:1.35;color:#B4ADC2;margin:0}
+  p{font-weight:600;font-size:52px;line-height:1.35;color:#B8AFA2;margin:0}
   .phone{position:absolute;left:50%;transform:translateX(-50%);top:760px;width:1000px;height:2172px;
-    border-radius:110px;overflow:hidden;border:14px solid #221D2C;box-shadow:0 50px 140px rgba(0,0,0,.65),0 0 0 3px #3A3248}
+    border-radius:110px;overflow:hidden;border:14px solid #24211C;box-shadow:0 50px 140px rgba(0,0,0,.65),0 0 0 3px #3A352C}
   .phone img{width:100%;display:block}
 </style></head><body>
 <div class="text"><h1>${esc(title)}</h1><p>${esc(subtitle)}</p></div>

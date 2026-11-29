@@ -122,7 +122,7 @@
     },
     "solfeggioDisclaimer": "A traditional tone. Effects are personal; no medical benefit is claimed.",
     "searchPlaceholder": "Search sounds",
-    "favoritesOnly": "Favourites only",
+    "favoritesOnly": "Favorites only",
     "aboutCategory": "About this category",
     "noResults": "No sounds match your search.",
     "clearFilters": "Clear filters",
@@ -187,7 +187,8 @@
     "setTimer": "Set a sleep timer",
     "headphonesBinaural": "Headphones needed: each ear must hear its own tone.",
     "bedMode": "Bed mode",
-    "bedModeExit": "Tap anywhere to return"
+    "bedModeExit": "Tap anywhere to return",
+    "previewBanner": "15s preview · {{seconds}}s left — Unlock full sound"
   },
   "settings": {
     "title": "Settings",
@@ -278,7 +279,19 @@
     "step2Desc": "Binaural beats send a different tone to each ear, so they need headphones. Keep the volume comfortable and take breaks. This app is not a medical product.",
     "next": "Next",
     "start": "Get started",
-    "skip": "Skip"
+    "skip": "Skip",
+    "goalTitle": "What will you use 852Hz for most?",
+    "goalSubtitle": "Pick your main goal to hear a custom 3-layer sound mix right away.",
+    "goalSleep": "Deep Sleep",
+    "goalSleepDesc": "Fall asleep faster and rest undisturbed",
+    "goalFocus": "Focus & ADHD",
+    "goalFocusDesc": "Mask distractions and lock into deep focus",
+    "goalRelax": "Stress & Relaxation",
+    "goalRelaxDesc": "Release daily tension and quiet your mind",
+    "previewTitle": "Your custom 3-layer sound mix",
+    "previewSubtitle": "Three sound layers are playing together live right now.",
+    "previewSeconds": "Live preview · {{seconds}}s",
+    "continue": "Continue"
   },
   "paywall": {
     "locked": "Premium",

@@ -187,7 +187,8 @@
     "setTimer": "Đặt hẹn giờ",
     "headphonesBinaural": "Cần tai nghe: mỗi tai phải nghe âm thanh riêng.",
     "bedMode": "Chế độ đi ngủ",
-    "bedModeExit": "Chạm để quay lại"
+    "bedModeExit": "Chạm để quay lại",
+    "previewBanner": "Nghe thử 15 giây · còn {{seconds}} giây — Mở khóa toàn bộ"
   },
   "settings": {
     "title": "Cài đặt",
@@ -278,7 +279,19 @@
     "step2Desc": "Nhịp binaural gửi âm khác nhau đến mỗi tai nên cần tai nghe. Giữ âm lượng dễ chịu và nghỉ giải lao. Ứng dụng này không phải sản phẩm y tế.",
     "next": "Tiếp",
     "start": "Bắt đầu",
-    "skip": "Bỏ qua"
+    "skip": "Bỏ qua",
+    "goalTitle": "Bạn sẽ dùng 852Hz nhiều nhất cho việc gì?",
+    "goalSubtitle": "Chọn mục tiêu để nghe ngay bản phối âm thanh 3 lớp dành riêng cho bạn.",
+    "goalSleep": "Ngủ sâu",
+    "goalSleepDesc": "Dễ đi vào giấc ngủ hơn và nghỉ ngơi trọn đêm",
+    "goalFocus": "Tập trung & ADHD",
+    "goalFocusDesc": "Che lấp tiếng ồn gây xao nhãng và giữ sự tập trung sâu",
+    "goalRelax": "Giảm căng thẳng & thư giãn",
+    "goalRelaxDesc": "Buông bỏ mệt mỏi trong ngày và làm dịu tâm trí",
+    "previewTitle": "Bản phối 3 lớp dành cho bạn",
+    "previewSubtitle": "Ba lớp âm thanh đang phát trực tiếp cùng lúc ngay bây giờ.",
+    "previewSeconds": "Nghe thử trực tiếp · {{seconds}} giây",
+    "continue": "Tiếp tục"
   },
   "paywall": {
     "locked": "Premium",

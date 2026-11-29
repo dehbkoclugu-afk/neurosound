@@ -187,7 +187,8 @@
     "setTimer": "Sleep-Timer stellen",
     "headphonesBinaural": "Kopfhörer nötig: Jedes Ohr muss seinen eigenen Ton hören.",
     "bedMode": "Bettmodus",
-    "bedModeExit": "Zum Zurückkehren tippen"
+    "bedModeExit": "Zum Zurückkehren tippen",
+    "previewBanner": "15-Sek.-Vorschau · noch {{seconds}} Sek. — Freischalten"
   },
   "settings": {
     "title": "Einstellungen",
@@ -278,7 +279,19 @@
     "step2Desc": "Binaurale Beats senden an jedes Ohr einen anderen Ton und brauchen daher Kopfhörer. Halte die Lautstärke angenehm und mach Pausen. Diese App ist kein Medizinprodukt.",
     "next": "Weiter",
     "start": "Los geht's",
-    "skip": "Überspringen"
+    "skip": "Überspringen",
+    "goalTitle": "Wofür wirst du 852Hz am meisten nutzen?",
+    "goalSubtitle": "Wähle dein Ziel, um sofort einen passenden 3-Kanal-Klangmix zu hören.",
+    "goalSleep": "Tiefer Schlaf",
+    "goalSleepDesc": "Schneller einschlafen und ruhig durchschlafen",
+    "goalFocus": "Fokus & ADHS",
+    "goalFocusDesc": "Ablenkungen ausblenden und konzentriert bleiben",
+    "goalRelax": "Stress & Entspannung",
+    "goalRelaxDesc": "Anspannung loslassen und zur Ruhe kommen",
+    "previewTitle": "Dein persönlicher 3-Kanal-Klangmix",
+    "previewSubtitle": "Drei Klangschichten spielen gerade live zusammen.",
+    "previewSeconds": "Live-Vorschau · {{seconds}} Sek.",
+    "continue": "Weiter"
   },
   "paywall": {
     "locked": "Premium",

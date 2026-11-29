@@ -187,7 +187,8 @@
     "setTimer": "Ustaw minutnik",
     "headphonesBinaural": "Potrzebne słuchawki: każde ucho musi słyszeć własny dźwięk.",
     "bedMode": "Tryb nocny",
-    "bedModeExit": "Dotknij, aby wrócić"
+    "bedModeExit": "Dotknij, aby wrócić",
+    "previewBanner": "Podgląd 15 s · zostało {{seconds}} s — Odblokuj dźwięk"
   },
   "settings": {
     "title": "Ustawienia",
@@ -278,7 +279,19 @@
     "step2Desc": "Rytmy binauralne wysyłają inny dźwięk do każdego ucha, dlatego potrzebne są słuchawki. Utrzymuj komfortową głośność i rób przerwy. Ta aplikacja nie jest produktem medycznym.",
     "next": "Dalej",
     "start": "Zaczynajmy",
-    "skip": "Pomiń"
+    "skip": "Pomiń",
+    "goalTitle": "Do czego najczęściej będziesz używać 852Hz?",
+    "goalSubtitle": "Wybierz główny cel, aby od razu posłuchać 3-warstwowego miksu.",
+    "goalSleep": "Głęboki sen",
+    "goalSleepDesc": "Zasypiaj szybciej i śpij spokojnie przez całą noc",
+    "goalFocus": "Skupienie i ADHD",
+    "goalFocusDesc": "Wycisz rozpraszacze i utrzymaj głęboką koncentrację",
+    "goalRelax": "Stres i relaks",
+    "goalRelaxDesc": "Rozluźnij napięcie dnia i wycisz myśli",
+    "previewTitle": "Twój 3-warstwowy miks dźwięków",
+    "previewSubtitle": "Trzy warstwy dźwięku grają właśnie razem na żywo.",
+    "previewSeconds": "Podgląd na żywo · {{seconds}} s",
+    "continue": "Dalej"
   },
   "paywall": {
     "locked": "Premium",

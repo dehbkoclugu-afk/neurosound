@@ -14,6 +14,10 @@ import {
   SchibstedGrotesk_600SemiBold,
   SchibstedGrotesk_700Bold,
 } from '@expo-google-fonts/schibsted-grotesk';
+import {
+  NunitoSans_400Regular,
+  NunitoSans_600SemiBold,
+} from '@expo-google-fonts/nunito-sans';
 import { YoungSerif_400Regular } from '@expo-google-fonts/young-serif';
 import { SplineSansMono_500Medium } from '@expo-google-fonts/spline-sans-mono';
 
@@ -36,6 +40,8 @@ export default function RootLayout() {
     SchibstedGrotesk_500Medium,
     SchibstedGrotesk_600SemiBold,
     SchibstedGrotesk_700Bold,
+    NunitoSans_400Regular,
+    NunitoSans_600SemiBold,
     YoungSerif_400Regular,
     SplineSansMono_500Medium,
   });

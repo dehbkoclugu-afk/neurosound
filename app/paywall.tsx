@@ -1,11 +1,9 @@
 /**
- * Premium paywall: yearly (with the free trial, if Play offers one to this
- * user), monthly, and a one-time lifetime unlock. Prices come from the store
- * so they are always localised; the entitlement itself is set by PremiumSync.
- *
- * Layout: a scene hero (what this app feels like), a strip of the actual
- * locked sounds (what the money opens), plans, then a CTA pinned to the
- * bottom edge so it never scrolls away from the plan it buys.
+ * Premium paywall: yearly (with 7-day free trial when available), monthly, and
+ * one-time lifetime unlock. Prices come directly from StoreKit / Google Play
+ * Billing with zero manual currency symbols, rendered in Nunito Sans so U+20BA
+ * (₺) and international currency glyphs never hit Schibsted Grotesk's broken
+ * Lira glyph.
  */
 
 import React, { useEffect, useMemo, useRef, useState } from 'react';
@@ -19,8 +17,8 @@ import {
   Platform,
   Linking,
 } from 'react-native';
-import { useSafeAreaInsets } from 'react-native-safe-area-context';
-import { useRouter } from 'expo-router';
+import { SafeAreaView, useSafeAreaInsets } from 'react-native-safe-area-context';
+import { useLocalSearchParams, useRouter } from 'expo-router';
 import { useTranslation } from 'react-i18next';
 import { Ionicons } from '@expo/vector-icons';
 import { fetchProducts, requestPurchase, ErrorCode } from 'expo-iap';
@@ -28,13 +26,25 @@ import Animated, { FadeIn, ZoomOut } from 'react-native-reanimated';
 
 import { useThemeColors } from '@/hooks/use-theme-colors';
 import { useArtwork } from '@/hooks/use-artwork';
-import { Spacing, Typography, FontFamily, Radius, AccessibilitySize, withAlpha } from '@/constants/theme';
+import {
+  Spacing,
+  Typography,
+  FontFamily,
+  Radius,
+  AccessibilitySize,
+  withAlpha,
+} from '@/constants/theme';
 import { contentColumn } from '@/constants/layout';
 import { Button } from '@/components/ui/Button';
 import { ArtBackground } from '@/components/ui/ArtBackground';
 import { EqualizerBars } from '@/components/ui/EqualizerBars';
 import { restorePremium } from '@/components/PremiumSync';
-import { PREMIUM_SKUS, SUBSCRIPTION_SKUS, isLockedPreset } from '@/lib/premium';
+import {
+  LOCKED_PREVIEW_MS,
+  PREMIUM_SKUS,
+  SUBSCRIPTION_SKUS,
+  isLockedPreset,
+} from '@/lib/premium';
 import { allPresets, getPresetById, FrequencyPreset } from '@/lib/frequencies';
 import { presetArt } from '@/lib/artAssets';
 import { upper, formatPercent } from '@/lib/upper';
@@ -59,14 +69,18 @@ interface Plan {
 
 const PLAN_ORDER: PlanKey[] = ['yearly', 'monthly', 'lifetime'];
 const BENEFITS = ['benefitLibrary', 'benefitMix', 'benefitOffline'] as const;
-const HERO_PRESET = 'solfeggio-963';
-// Hand-picked rather than the first six in catalogue order, which opened on two
-// Gammas in a row. These are the most different-looking sounds Premium opens.
-const PREVIEW_IDS = ['solfeggio-963', 'solfeggio-741', 'binaural-gamma', 'solfeggio-639', 'solfeggio-396', 'solfeggio-174'];
+const PREVIEW_IDS = [
+  'noise-brown',
+  'noise-fire',
+  'binaural-gamma',
+  'binaural-delta',
+  'solfeggio-528',
+  'solfeggio-852',
+];
 
-const PREVIEW_MS = 15000;
 const UNLOCK_STEP_MS = 170;
 const UNLOCK_HOLD_MS = 900;
+const ONBOARDING_CLOSE_DELAY_MS = 2400;
 
 type StoreProduct = {
   id: string;
@@ -76,22 +90,18 @@ type StoreProduct = {
   price?: number;
 };
 
-// Apple's standard EULA — App Review (3.1.2) wants a Terms of Use link next to
-// any auto-renewing subscription, and this is the default one App Store
-// Connect applies when no custom EULA is uploaded.
 const APPLE_EULA = 'https://www.apple.com/legal/internet-services/itunes/dev/stdeula/';
+const ANDROID_TERMS_URL = 'https://dehbkoclugu-afk.github.io/neurosound/terms.html';
+
 type Offer = {
   offerToken: string;
   pricingPhases: { pricingPhaseList: { formattedPrice: string; priceAmountMicros: string }[] };
 };
 
-function toPlan(product: StoreProduct): Plan | null {
+export function toPlan(product: StoreProduct): Plan | null {
   const key = PLAN_ORDER.find((k) => PREMIUM_SKUS[k] === product.id);
   if (!key) return null;
   if (Platform.OS === 'ios') {
-    // ponytail: StoreKit reports the configured intro offer, not this user's
-    // eligibility; Apple's own sheet shows the real price. Check
-    // isEligibleForIntroOfferIOS if returning users see a trial they lack.
     return {
       key,
       sku: product.id,
@@ -101,17 +111,14 @@ function toPlan(product: StoreProduct): Plan | null {
     };
   }
   const offers = (product.subscriptionOfferDetailsAndroid ?? []) as Offer[];
-  // Play only lists offers this user is eligible for, so a zero-price phase
-  // here means the trial is genuinely available to them.
   const trial = offers.find((o) =>
-    o.pricingPhases.pricingPhaseList.some((p) => p.priceAmountMicros === '0')
+    o.pricingPhases.pricingPhaseList.some((p) => p.priceAmountMicros === '0'),
   );
   const offer = trial ?? offers[0];
   const phases = offer?.pricingPhases.pricingPhaseList ?? [];
   return {
     key,
     sku: product.id,
-    // The last phase is the recurring price, after any trial.
     price: phases[phases.length - 1]?.formattedPrice ?? product.displayPrice,
     offerToken: offer?.offerToken,
     hasTrial: !!trial,
@@ -124,28 +131,63 @@ function toPlan(product: StoreProduct): Plan | null {
 export default function PaywallScreen() {
   const { t } = useTranslation();
   const router = useRouter();
+  const params = useLocalSearchParams<{ onboarding?: string }>();
+  const isOnboarding = params.onboarding === '1';
   const insets = useSafeAreaInsets();
   const colors = useThemeColors();
   const artwork = useArtwork();
   const isPremium = useIsPremium();
   const iapConnected = usePremiumStore((s) => s.connected);
   const showToast = useToastStore((s) => s.show);
+  const reduceMotion = useSettingsStore((s) => s.reduceMotion);
 
   const [plans, setPlans] = useState<Plan[] | null>(null);
   const [selected, setSelected] = useState<PlanKey>('yearly');
   const [busy, setBusy] = useState(false);
   const [retryTick, setRetryTick] = useState(0);
+  const [closeVisible, setCloseVisible] = useState(!isOnboarding || reduceMotion);
   const purchaseInitiated = useRef(false);
 
-  // The real locked sounds, with their own art — "the full library" is an
-  // abstraction; six named scenes with a lock on them are not.
+  // Day-0 onboarding reveals the close button after ~2.4s; in-app opens show it immediately.
+  useEffect(() => {
+    if (!isOnboarding || reduceMotion) {
+      setCloseVisible(true);
+      return;
+    }
+    setCloseVisible(false);
+    const timer = setTimeout(() => setCloseVisible(true), ONBOARDING_CLOSE_DELAY_MS);
+    return () => clearTimeout(timer);
+  }, [isOnboarding, reduceMotion]);
+
   const lockedPreview = useMemo(
-    () => PREVIEW_IDS.map((id) => getPresetById(id)).filter((p): p is FrequencyPreset => !!p && isLockedPreset(p.id)),
-    []
+    () =>
+      PREVIEW_IDS.map((id) => getPresetById(id)).filter(
+        (p): p is FrequencyPreset => !!p && isLockedPreset(p.id),
+      ),
+    [],
   );
   const lockedCount = useMemo(() => allPresets.filter((p) => isLockedPreset(p.id)).length, []);
 
-  const close = () => (router.canGoBack() ? router.back() : router.replace('/(tabs)'));
+  const [previewId, setPreviewId] = useState<string | null>(null);
+  const previewTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
+  const restoreAfterPreview = useRef<(() => void) | null>(null);
+
+  const stopPreview = () => {
+    if (previewTimer.current) clearTimeout(previewTimer.current);
+    previewTimer.current = null;
+    setPreviewId(null);
+    restoreAfterPreview.current?.();
+    restoreAfterPreview.current = null;
+  };
+
+  const close = () => {
+    stopPreview();
+    if (!isOnboarding && router.canGoBack()) {
+      router.back();
+    } else {
+      router.replace('/(tabs)');
+    }
+  };
 
   useEffect(() => {
     if (Platform.OS === 'web') {
@@ -155,8 +197,6 @@ export default function PaywallScreen() {
     let cancelled = false;
     setPlans(null);
     if (!iapConnected) {
-      // Store never connects offline or without Play Services: fall back to
-      // "unavailable" + retry instead of spinning forever.
       const timeout = setTimeout(() => {
         if (!cancelled) setPlans([]);
       }, 8000);
@@ -177,7 +217,9 @@ export default function PaywallScreen() {
           .filter((p): p is Plan => p !== null)
           .sort((a, b) => PLAN_ORDER.indexOf(a.key) - PLAN_ORDER.indexOf(b.key));
         setPlans(found);
-        if (found.length && !found.some((p) => p.key === 'yearly')) setSelected(found[0].key);
+        if (found.length && !found.some((p) => p.key === 'yearly')) {
+          setSelected(found[0].key);
+        }
       })
       .catch(() => {
         if (!cancelled) setPlans([]);
@@ -187,20 +229,6 @@ export default function PaywallScreen() {
     };
   }, [iapConnected, retryTick]);
 
-  const [previewId, setPreviewId] = useState<string | null>(null);
-  const previewTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
-  const restoreAfterPreview = useRef<(() => void) | null>(null);
-
-  const stopPreview = () => {
-    if (previewTimer.current) clearTimeout(previewTimer.current);
-    previewTimer.current = null;
-    setPreviewId(null);
-    restoreAfterPreview.current?.();
-    restoreAfterPreview.current = null;
-  };
-
-  // A preview borrows the one audio slot, so whatever was there comes back
-  // afterwards: tasting a sound must not end the sleep sound already running.
   const togglePreview = (preset: FrequencyPreset) => {
     haptics.select();
     if (previewId === preset.id) {
@@ -212,11 +240,10 @@ export default function PaywallScreen() {
       restoreAfterPreview.current = () => {
         if (isMixerPlaying) {
           playerController.mixerStart();
-        } else if (currentPreset) {
+        } else if (currentPreset && !isLockedPreset(currentPreset.id)) {
           playerController.loadPreset(currentPreset);
           if (isPlaying) playerController.play();
         } else {
-          // Tear down only the preview preset without clearing any active sleep timer.
           playerController.disposePreset();
         }
       };
@@ -225,10 +252,9 @@ export default function PaywallScreen() {
     playerController.play();
     setPreviewId(preset.id);
     if (previewTimer.current) clearTimeout(previewTimer.current);
-    previewTimer.current = setTimeout(stopPreview, PREVIEW_MS);
+    previewTimer.current = setTimeout(stopPreview, LOCKED_PREVIEW_MS);
   };
 
-  // Leaving the paywall ends the preview, however it was left.
   useEffect(
     () => () => {
       if (previewTimer.current) clearTimeout(previewTimer.current);
@@ -237,17 +263,11 @@ export default function PaywallScreen() {
     [],
   );
 
-  // PremiumSync flips the entitlement when Play confirms the purchase. The moment
-  // is the one payoff the money buys today, so the locks come off one by one
-  // before the screen goes. Someone already premium just passes through.
   const wasPremium = useRef(isPremium);
-  const reduceMotion = useSettingsStore((s) => s.reduceMotion);
   const [unlocked, setUnlocked] = useState<number | null>(null);
 
   useEffect(() => {
     if (!isPremium) return;
-    // Already-premium users (including hydration flips) close quietly without
-    // replaying the purchase celebration or toast.
     if (!purchaseInitiated.current) {
       close();
       return;
@@ -282,8 +302,6 @@ export default function PaywallScreen() {
   }, [isPremium]);
 
   const plan = plans?.find((p) => p.key === selected);
-
-  // "Best value" with no reason is a claim; the number is the reason.
   const yearly = plans?.find((p) => p.key === 'yearly')?.amount;
   const monthly = plans?.find((p) => p.key === 'monthly')?.amount;
   const yearlySaving = yearly && monthly ? 1 - yearly / (monthly * 12) : 0;
@@ -348,46 +366,47 @@ export default function PaywallScreen() {
         ? t('paywall.ctaLifetime')
         : t('paywall.cta');
 
+  const legalKey = Platform.OS === 'ios' ? 'paywall.legal_ios' : 'paywall.legal';
+  const termsUrl = Platform.OS === 'ios' ? APPLE_EULA : ANDROID_TERMS_URL;
+
   return (
-    <View style={[styles.container, { backgroundColor: colors.background }]}>
+    <SafeAreaView
+      edges={['top', 'left', 'right']}
+      style={[styles.container, { backgroundColor: colors.background }]}
+    >
+      {/* Fixed SafeArea top header with >= 16pt clearance so cards never clip under the status bar */}
+      <View style={[styles.topBar, contentColumn]}>
+        <Text style={[styles.kicker, { color: colors.accent }]}>852Hz PREMIUM</Text>
+        <View style={styles.closeSlot}>
+          {closeVisible && (
+            <Animated.View entering={reduceMotion ? undefined : FadeIn.duration(260)}>
+              <TouchableOpacity
+                onPress={close}
+                style={[styles.closeButton, { backgroundColor: colors.backgroundSecondary }]}
+                accessibilityRole="button"
+                accessibilityLabel={t('common.close')}
+              >
+                <Ionicons name="close" size={22} color={colors.text} />
+              </TouchableOpacity>
+            </Animated.View>
+          )}
+        </View>
+      </View>
+
       <ScrollView
+        style={styles.scrollView}
         contentContainerStyle={{ paddingBottom: Spacing.xl }}
         showsVerticalScrollIndicator={false}
       >
-        <ArtBackground
-          source={artwork.source(presetArt(HERO_PRESET))}
-          variant="tile"
-          style={[styles.hero, { paddingTop: insets.top + Spacing.sm }]}
-        >
-          <View style={styles.heroHeader}>
-            <TouchableOpacity
-              onPress={close}
-              style={[styles.closeButton, { backgroundColor: artwork.foreground.badge }]}
-              accessibilityRole="button"
-              accessibilityLabel={t('common.close')}
-            >
-              <Ionicons name="close" size={24} color={artwork.foreground.primary} />
-            </TouchableOpacity>
-          </View>
-          <View style={[styles.heroText, contentColumn]}>
-            <Text style={[styles.kicker, { color: artwork.foreground.secondary }]}>
-              {/* The brand keeps its own casing; only the word is set in caps. */}
-              {`852Hz ${upper('Premium')}`}
-            </Text>
-            <Text
-              style={[styles.title, { color: artwork.foreground.primary }]}
-              accessibilityRole="header"
-            >
-              {t('paywall.title')}
-            </Text>
-            <Text style={[styles.subtitle, { color: artwork.foreground.secondary }]}>
-              {t('paywall.subtitle')}
-            </Text>
-          </View>
-        </ArtBackground>
+        <View style={[styles.headerBlock, contentColumn]}>
+          <Text style={[styles.title, { color: colors.text }]} accessibilityRole="header">
+            {t('paywall.title')}
+          </Text>
+          <Text style={[styles.subtitle, { color: colors.textSecondary }]}>
+            {t('paywall.subtitle')}
+          </Text>
+        </View>
 
-        {/* What it costs first: the plans used to start below the fold, after
-            a sky and a gallery. */}
         <View style={[styles.body, styles.plansBody, contentColumn]}>
           {plans === null ? (
             <ActivityIndicator color={colors.accent} style={styles.loader} />
@@ -402,86 +421,92 @@ export default function PaywallScreen() {
                   style={styles.restore}
                   accessibilityRole="button"
                 >
-                  <Text style={[styles.restoreText, { color: colors.accent }]}>{t('common.retry')}</Text>
+                  <Text style={[styles.restoreText, { color: colors.accent }]}>
+                    {t('common.retry')}
+                  </Text>
                 </TouchableOpacity>
               )}
             </View>
           ) : (
             <>
-            <View style={styles.plans} accessibilityRole="radiogroup">
-              {plans.map((p) => {
-                const active = p.key === selected;
-                const featured = p.key === 'yearly';
-                return (
-                  <TouchableOpacity
-                    key={p.key}
-                    onPress={() => {
-                      haptics.select();
-                      setSelected(p.key);
-                    }}
-                    activeOpacity={0.7}
-                    accessibilityRole="radio"
-                    accessibilityState={{ selected: active }}
-                    style={[
-                      styles.plan,
-                      {
-                        borderColor: active ? colors.accent : colors.cardBorder,
-                        backgroundColor: active ? withAlpha(colors.accent, 0.1) : colors.card,
-                      },
-                    ]}
-                  >
-                    <Ionicons
-                      name={active ? 'radio-button-on' : 'radio-button-off'}
-                      size={22}
-                      color={active ? colors.accent : colors.textSecondary}
-                    />
-                    <View style={styles.planText}>
-                      <View style={styles.planNameRow}>
-                        <Text style={[styles.planName, { color: colors.text }]}>{t(`paywall.plan.${p.key}`)}</Text>
-                        {featured && (
-                          <View style={[styles.bestValue, { backgroundColor: colors.accent }]}>
-                            <Text style={[styles.bestValueText, { color: colors.onPrimary }]}>
-                              {upper(
-                                yearlySaving > 0.05
-                                  ? t('paywall.savePercent', { percent: formatPercent(yearlySaving) })
-                                  : t('paywall.bestValue'),
-                              )}
-                            </Text>
-                          </View>
+              <View style={styles.plans} accessibilityRole="radiogroup">
+                {plans.map((p) => {
+                  const active = p.key === selected;
+                  const featured = p.key === 'yearly';
+                  return (
+                    <TouchableOpacity
+                      key={p.key}
+                      onPress={() => {
+                        haptics.select();
+                        setSelected(p.key);
+                      }}
+                      activeOpacity={0.7}
+                      accessibilityRole="radio"
+                      accessibilityState={{ selected: active }}
+                      style={[
+                        styles.plan,
+                        {
+                          borderColor: active ? colors.accent : colors.cardBorder,
+                          backgroundColor: active ? withAlpha(colors.accent, 0.12) : colors.card,
+                        },
+                      ]}
+                    >
+                      <Ionicons
+                        name={active ? 'radio-button-on' : 'radio-button-off'}
+                        size={22}
+                        color={active ? colors.accent : colors.textSecondary}
+                      />
+                      <View style={styles.planText}>
+                        <View style={styles.planNameRow}>
+                          <Text style={[styles.planName, { color: colors.text }]}>
+                            {t(`paywall.plan.${p.key}`)}
+                          </Text>
+                          {featured && (
+                            <View style={[styles.bestValue, { backgroundColor: colors.accent }]}>
+                              <Text style={[styles.bestValueText, { color: colors.background }]}>
+                                {upper(
+                                  yearlySaving > 0.05
+                                    ? t('paywall.savePercent', {
+                                        percent: formatPercent(yearlySaving),
+                                      })
+                                    : t('paywall.bestValue'),
+                                )}
+                              </Text>
+                            </View>
+                          )}
+                        </View>
+                        {p.hasTrial && (
+                          <Text style={[styles.planBadge, { color: colors.accent }]}>
+                            {t('paywall.trialBadge')}
+                          </Text>
                         )}
                       </View>
-                      {p.hasTrial && (
-                        <Text style={[styles.planBadge, { color: colors.accent }]}>{t('paywall.trialBadge')}</Text>
-                      )}
-                    </View>
-                    <Text style={[styles.planPrice, { color: colors.text }]}>
-                      {t(`paywall.price.${p.key}`, { price: p.price })}
-                    </Text>
-                  </TouchableOpacity>
-                );
-              })}
-            </View>
-            {/* When the charge happens, drawn rather than left to the small print:
-                nobody should be surprised when the trial ends. */}
-            {plan?.hasTrial && (
-              <View style={styles.timeline}>
-                <View style={styles.timelineStop}>
-                  <View style={[styles.timelineDot, { backgroundColor: colors.accent }]} />
-                  <Text style={[styles.timelineText, { color: colors.text }]}>
-                    {t('paywall.timelineToday')}
-                  </Text>
-                </View>
-                <View style={[styles.timelineLine, { backgroundColor: colors.cardBorder }]} />
-                <View style={styles.timelineStop}>
-                  <View style={[styles.timelineDot, { backgroundColor: colors.textSecondary }]} />
-                  <Text style={[styles.timelineText, { color: colors.text }]}>
-                    {t('paywall.timelineLater', {
-                      price: t(`paywall.price.${plan.key}`, { price: plan.price }),
-                    })}
-                  </Text>
-                </View>
+                      <Text style={[styles.planPrice, { color: colors.text }]}>
+                        {t(`paywall.price.${p.key}`, { price: p.price })}
+                      </Text>
+                    </TouchableOpacity>
+                  );
+                })}
               </View>
-            )}
+              {plan?.hasTrial && (
+                <View style={styles.timeline}>
+                  <View style={styles.timelineStop}>
+                    <View style={[styles.timelineDot, { backgroundColor: colors.accent }]} />
+                    <Text style={[styles.timelineText, { color: colors.text }]}>
+                      {t('paywall.timelineToday')}
+                    </Text>
+                  </View>
+                  <View style={[styles.timelineLine, { backgroundColor: colors.cardBorder }]} />
+                  <View style={styles.timelineStop}>
+                    <View style={[styles.timelineDot, { backgroundColor: colors.textSecondary }]} />
+                    <Text style={[styles.timelineTextPrice, { color: colors.text }]}>
+                      {t('paywall.timelineLater', {
+                        price: t(`paywall.price.${plan.key}`, { price: plan.price }),
+                      })}
+                    </Text>
+                  </View>
+                </View>
+              )}
             </>
           )}
         </View>
@@ -543,7 +568,9 @@ export default function PaywallScreen() {
             {BENEFITS.map((key) => (
               <View key={key} style={styles.benefit}>
                 <Ionicons name="checkmark" size={18} color={colors.accent} />
-                <Text style={[styles.benefitText, { color: colors.text }]}>{t(`paywall.${key}`)}</Text>
+                <Text style={[styles.benefitText, { color: colors.text }]}>
+                  {t(`paywall.${key}`)}
+                </Text>
               </View>
             ))}
           </View>
@@ -554,34 +581,32 @@ export default function PaywallScreen() {
             style={styles.restore}
             accessibilityRole="button"
           >
-            <Text style={[styles.restoreText, { color: colors.accent }]}>{t('paywall.restore')}</Text>
+            <Text style={[styles.restoreText, { color: colors.accent }]}>
+              {t('paywall.restore')}
+            </Text>
           </TouchableOpacity>
 
-          <Text style={[styles.legal, { color: colors.textSecondary }]}>
-            {t('paywall.legal', { context: Platform.OS })}
-          </Text>
-          {Platform.OS === 'ios' && (
-            <View style={styles.links}>
-              <TouchableOpacity
-                onPress={() => Linking.openURL(APPLE_EULA)}
-                style={styles.link}
-                accessibilityRole="link"
-              >
-                <Text style={[styles.linkText, { color: colors.textSecondary }]}>
-                  {t('paywall.termsOfUse')}
-                </Text>
-              </TouchableOpacity>
-              <TouchableOpacity
-                onPress={() => router.push('/privacy')}
-                style={styles.link}
-                accessibilityRole="link"
-              >
-                <Text style={[styles.linkText, { color: colors.textSecondary }]}>
-                  {t('settings.privacyPolicy')}
-                </Text>
-              </TouchableOpacity>
-            </View>
-          )}
+          <Text style={[styles.legal, { color: colors.textSecondary }]}>{t(legalKey)}</Text>
+          <View style={styles.links}>
+            <TouchableOpacity
+              onPress={() => Linking.openURL(termsUrl)}
+              style={styles.link}
+              accessibilityRole="link"
+            >
+              <Text style={[styles.linkText, { color: colors.textSecondary }]}>
+                {t('paywall.termsOfUse')}
+              </Text>
+            </TouchableOpacity>
+            <TouchableOpacity
+              onPress={() => router.push('/privacy')}
+              style={styles.link}
+              accessibilityRole="link"
+            >
+              <Text style={[styles.linkText, { color: colors.textSecondary }]}>
+                {t('settings.privacyPolicy')}
+              </Text>
+            </TouchableOpacity>
+          </View>
         </View>
       </ScrollView>
 
@@ -589,24 +614,21 @@ export default function PaywallScreen() {
         style={[
           styles.footer,
           {
-            paddingBottom:
-              Math.max(insets.bottom, Platform.OS === 'android' ? 48 : 0) + Spacing.md,
+            paddingBottom: Math.max(insets.bottom, Platform.OS === 'android' ? 48 : 0) + Spacing.md,
             backgroundColor: colors.background,
             borderTopColor: colors.cardBorder,
           },
         ]}
       >
-        {/* What happens after the trial, stated next to the button that
-            starts it (Play requires the post-trial price to be this clear). */}
         {plan && (
           <Text style={[styles.terms, { color: colors.text }]}>
             {plan.hasTrial
-              ? t('paywall.trialTerms', { price: t(`paywall.price.${plan.key}`, { price: plan.price }) })
+              ? t('paywall.trialTerms', {
+                  price: t(`paywall.price.${plan.key}`, { price: plan.price }),
+                })
               : t(`paywall.price.${plan.key}`, { price: plan.price })}
           </Text>
         )}
-        {/* The one bright fill in the app: a deliberate decision, not a
-            control someone brushes past at 1am. */}
         <Button
           title={ctaTitle}
           onPress={handleBuy}
@@ -641,12 +663,15 @@ export default function PaywallScreen() {
               </ArtBackground>
             ))}
           </View>
-          <Text style={[styles.unlockTitle, { color: colors.text }]} accessibilityLiveRegion="polite">
+          <Text
+            style={[styles.unlockTitle, { color: colors.text }]}
+            accessibilityLiveRegion="polite"
+          >
             {t('paywall.welcome')}
           </Text>
         </Animated.View>
       )}
-    </View>
+    </SafeAreaView>
   );
 }
 
@@ -654,14 +679,22 @@ const styles = StyleSheet.create({
   container: {
     flex: 1,
   },
-  hero: {
-    minHeight: 220,
-    justifyContent: 'space-between',
+  scrollView: {
+    flex: 1,
   },
-  heroHeader: {
+  topBar: {
     flexDirection: 'row',
-    justifyContent: 'flex-end',
-    paddingHorizontal: Spacing.md,
+    alignItems: 'center',
+    justifyContent: 'space-between',
+    paddingTop: Spacing.md, // >= 16pt top clearance inside SafeAreaView
+    paddingBottom: Spacing.xs,
+    paddingHorizontal: Spacing.lg,
+  },
+  closeSlot: {
+    width: AccessibilitySize.minTouchTarget,
+    height: AccessibilitySize.minTouchTarget,
+    alignItems: 'center',
+    justifyContent: 'center',
   },
   closeButton: {
     width: AccessibilitySize.minTouchTarget,
@@ -670,9 +703,10 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     justifyContent: 'center',
   },
-  heroText: {
+  headerBlock: {
     paddingHorizontal: Spacing.lg,
-    paddingBottom: Spacing.lg,
+    paddingTop: Spacing.xs,
+    paddingBottom: Spacing.sm,
     gap: Spacing.xs,
   },
   kicker: {
@@ -713,6 +747,11 @@ const styles = StyleSheet.create({
   },
   timelineText: {
     ...Typography.footnote,
+    flexShrink: 1,
+  },
+  timelineTextPrice: {
+    ...Typography.footnote,
+    fontFamily: FontFamily.priceRegular,
     flexShrink: 1,
   },
   unlock: {
@@ -770,7 +809,7 @@ const styles = StyleSheet.create({
     paddingHorizontal: Spacing.lg,
   },
   plansBody: {
-    paddingTop: Spacing.md,
+    paddingTop: Spacing.sm,
   },
   benefits: {
     gap: Spacing.sm,
@@ -839,7 +878,7 @@ const styles = StyleSheet.create({
   },
   planPrice: {
     ...Typography.body,
-    fontFamily: FontFamily.semibold,
+    fontFamily: FontFamily.priceSemibold,
   },
   restore: {
     minHeight: AccessibilitySize.minTouchTarget,
@@ -871,6 +910,7 @@ const styles = StyleSheet.create({
   },
   terms: {
     ...Typography.footnote,
+    fontFamily: FontFamily.priceRegular,
     textAlign: 'center',
     marginBottom: Spacing.sm,
   },

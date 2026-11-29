@@ -187,7 +187,8 @@
     "setTimer": "Poner temporizador",
     "headphonesBinaural": "Necesitas auriculares: cada oído debe oír su propio tono.",
     "bedMode": "Modo cama",
-    "bedModeExit": "Toca para volver"
+    "bedModeExit": "Toca para volver",
+    "previewBanner": "Vista previa de 15 s · quedan {{seconds}} s — Desbloquear"
   },
   "settings": {
     "title": "Ajustes",
@@ -278,7 +279,19 @@
     "step2Desc": "Los ritmos binaurales envían un tono distinto a cada oído, por lo que necesitan auriculares. Mantén un volumen cómodo y haz pausas. Esta app no es un producto médico.",
     "next": "Siguiente",
     "start": "Empezar",
-    "skip": "Omitir"
+    "skip": "Omitir",
+    "goalTitle": "¿Para qué usarás más 852Hz?",
+    "goalSubtitle": "Elige tu objetivo principal para escuchar al instante una mezcla de 3 capas.",
+    "goalSleep": "Sueño profundo",
+    "goalSleepDesc": "Concilia el sueño más rápido y descansa sin interrupciones",
+    "goalFocus": "Enfoque y TDAH",
+    "goalFocusDesc": "Bloquea distracciones y mantén la concentración",
+    "goalRelax": "Estrés y relajación",
+    "goalRelaxDesc": "Suelta la tensión del día y calma tu mente",
+    "previewTitle": "Tu mezcla personalizada de 3 capas",
+    "previewSubtitle": "Tres capas de sonido están sonando juntas en vivo ahora mismo.",
+    "previewSeconds": "Vista previa en vivo · {{seconds}} s",
+    "continue": "Continuar"
   },
   "paywall": {
     "locked": "Premium",

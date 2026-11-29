@@ -187,7 +187,8 @@
     "setTimer": "Slaaptimer instellen",
     "headphonesBinaural": "Koptelefoon nodig: elk oor moet een eigen geluid horen.",
     "bedMode": "Bedmodus",
-    "bedModeExit": "Tik om terug te gaan"
+    "bedModeExit": "Tik om terug te gaan",
+    "previewBanner": "Voorbeeld 15 s · nog {{seconds}} s — Ontgrendel alles"
   },
   "settings": {
     "title": "Instellingen",
@@ -278,7 +279,19 @@
     "step2Desc": "Binaurale beats sturen een ander geluid naar elk oor en hebben dus een koptelefoon nodig. Houd het volume aangenaam en neem pauzes. Deze app is geen medisch product.",
     "next": "Volgende",
     "start": "Beginnen",
-    "skip": "Overslaan"
+    "skip": "Overslaan",
+    "goalTitle": "Waarvoor ga je 852Hz het meest gebruiken?",
+    "goalSubtitle": "Kies je doel en luister direct naar een geluidsmix met 3 lagen.",
+    "goalSleep": "Diepe slaap",
+    "goalSleepDesc": "Val sneller in slaap en rust ongestoord uit",
+    "goalFocus": "Focus & ADHD",
+    "goalFocusDesc": "Demp afleiding en blijf diep geconcentreerd",
+    "goalRelax": "Stress & ontspanning",
+    "goalRelaxDesc": "Laat de spanning van de dag los en kom tot rust",
+    "previewTitle": "Jouw persoonlijke mix met 3 lagen",
+    "previewSubtitle": "Drie geluidsniveaus spelen nu live tegelijk af.",
+    "previewSeconds": "Live voorbeeld · {{seconds}} s",
+    "continue": "Doorgaan"
   },
   "paywall": {
     "locked": "Premium",

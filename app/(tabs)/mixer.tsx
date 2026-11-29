@@ -55,7 +55,11 @@ import {
   FrequencyPreset,
 } from '@/lib/frequencies';
 import * as playerController from '@/lib/audio/playerController';
-import { isLockedPreset } from '@/lib/premium';
+import {
+  FREE_MAX_MIXER_CHANNELS,
+  FREE_MAX_SAVED_MIXES,
+  isLockedPreset,
+} from '@/lib/premium';
 import { useIsPremium } from '@/stores/premiumStore';
 import { ArtBackground } from '@/components/ui/ArtBackground';
 import { BedMode } from '@/components/ui/BedMode';
@@ -161,6 +165,16 @@ export default function MixerScreen() {
 
   const isEmpty = channels.length === 0;
   const isFull = channels.length >= playerController.MAX_MIXER_CHANNELS;
+  const isSecondChannelLocked = !isPremium && channels.length >= FREE_MAX_MIXER_CHANNELS;
+
+  const handleRequestAddSound = useCallback(() => {
+    if (!isPremium && channels.length >= FREE_MAX_MIXER_CHANNELS) {
+      haptics.select();
+      router.push('/paywall');
+      return;
+    }
+    setShowPresetPicker(true);
+  }, [isPremium, channels.length, router]);
 
   // 33 presets in a flat scroll is unusable without a filter.
   const filteredPickerGroups = useMemo(() => {
@@ -187,7 +201,10 @@ export default function MixerScreen() {
 
   const handleAddChannel = useCallback(
     async (preset: FrequencyPreset) => {
-      if (isLockedPreset(preset.id) && !isPremium) {
+      if (
+        (!isPremium && channels.length >= FREE_MAX_MIXER_CHANNELS) ||
+        (isLockedPreset(preset.id) && !isPremium)
+      ) {
         setShowPresetPicker(false);
         router.push('/paywall');
         return;
@@ -200,7 +217,7 @@ export default function MixerScreen() {
       setPickerQuery('');
       setShowPresetPicker(false);
     },
-    [t, isPremium, router],
+    [t, isPremium, channels.length, router],
   );
 
   const handleRemoveChannel = useCallback(
@@ -281,9 +298,14 @@ export default function MixerScreen() {
   );
 
   const openSaveDialog = useCallback(() => {
+    if (!isPremium && customMixes.length >= FREE_MAX_SAVED_MIXES) {
+      haptics.select();
+      router.push('/paywall');
+      return;
+    }
     setMixName(suggestedMixName());
     setShowSaveDialog(true);
-  }, [suggestedMixName]);
+  }, [isPremium, customMixes.length, router, suggestedMixName]);
 
   const handleRenameMix = useCallback((mix: (typeof customMixes)[0]) => {
     setEditingMixId(mix.id);
@@ -304,6 +326,12 @@ export default function MixerScreen() {
       setEditingMixId(null);
       setShowSaveDialog(false);
       showToast(t('mixer.mixRenamed'), 'success');
+      return;
+    }
+
+    if (!isPremium && customMixes.length >= FREE_MAX_SAVED_MIXES) {
+      setShowSaveDialog(false);
+      router.push('/paywall');
       return;
     }
 
@@ -330,14 +358,20 @@ export default function MixerScreen() {
     addCustomMix,
     updateCustomMix,
     editingMixId,
+    isPremium,
+    customMixes.length,
+    router,
     showToast,
     t,
   ]);
 
   const handleLoadMix = useCallback(async (mix: (typeof customMixes)[0]) => {
-    // A mix saved while subscribed must not keep playing locked sounds after
-    // the subscription lapses — the same gate the picker and Player apply.
-    if (!isPremium && mix.channels.some((c) => isLockedPreset(c.presetId))) {
+    // Free tier allows 1 channel and unlocked sounds only.
+    if (
+      !isPremium &&
+      (mix.channels.length > FREE_MAX_MIXER_CHANNELS ||
+        mix.channels.some((c) => isLockedPreset(c.presetId)))
+    ) {
       router.push('/paywall');
       return;
     }
@@ -434,10 +468,19 @@ export default function MixerScreen() {
               {SUGGESTED_MIXES.map((mix) => {
                 const presets = mixPresets(mix);
                 const contents = presets.map((p) => t(p.nameKey).split(' (')[0]).join(' + ');
+                const mixLocked =
+                  !isPremium &&
+                  (mix.channels.length > FREE_MAX_MIXER_CHANNELS ||
+                    mix.channels.some((c) => isLockedPreset(c.presetId)));
                 return (
                   <TouchableOpacity
                     key={mix.intentKey}
                     onPress={() => {
+                      if (mixLocked) {
+                        haptics.select();
+                        router.push('/paywall');
+                        return;
+                      }
                       haptics.commit();
                       playerController.mixerLoadChannels(mix.channels);
                     }}
@@ -447,7 +490,11 @@ export default function MixerScreen() {
                       { borderBottomColor: colors.cardBorder },
                     ]}
                     accessibilityRole="button"
-                    accessibilityLabel={`${t(mix.intentKey)}, ${contents}`}
+                    accessibilityLabel={
+                      mixLocked
+                        ? `${t(mix.intentKey)}, ${contents}, ${t('paywall.locked')}`
+                        : `${t(mix.intentKey)}, ${contents}`
+                    }
                   >
                     <Image
                       source={artwork.source(presetThumb(mix.channels[0].presetId))}
@@ -474,7 +521,12 @@ export default function MixerScreen() {
                         { backgroundColor: withAlpha(colors.accent, BADGE_ALPHA) },
                       ]}
                     >
-                      <Ionicons name="play" size={16} color={colors.accent} style={{ marginLeft: 2 }} />
+                      <Ionicons
+                        name={mixLocked ? 'lock-closed-outline' : 'play'}
+                        size={16}
+                        color={colors.accent}
+                        style={mixLocked ? undefined : { marginLeft: 2 }}
+                      />
                     </View>
                   </TouchableOpacity>
                 );
@@ -590,18 +642,28 @@ export default function MixerScreen() {
 
           {!isEmpty && (
             <TouchableOpacity
-              onPress={() => setShowPresetPicker(true)}
+              onPress={handleRequestAddSound}
               activeOpacity={0.6}
               disabled={isFull}
               style={styles.addRow}
               accessibilityRole="button"
               accessibilityState={{ disabled: isFull }}
               accessibilityLabel={
-                isFull ? t('mixer.channelsFull') : t('mixer.addSound')
+                isFull
+                  ? t('mixer.channelsFull')
+                  : isSecondChannelLocked
+                    ? `${t('mixer.addSound')}, ${t('paywall.locked')}`
+                    : t('mixer.addSound')
               }
             >
               <Ionicons
-                name={isFull ? 'information-circle-outline' : 'add'}
+                name={
+                  isFull
+                    ? 'information-circle-outline'
+                    : isSecondChannelLocked
+                      ? 'lock-closed-outline'
+                      : 'add'
+                }
                 size={20}
                 color={isFull ? colors.textSecondary : colors.accent}
               />

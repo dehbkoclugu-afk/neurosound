@@ -187,7 +187,8 @@
     "setTimer": "Setează temporizatorul",
     "headphonesBinaural": "Sunt necesare căști: fiecare ureche trebuie să audă propriul sunet.",
     "bedMode": "Mod noapte",
-    "bedModeExit": "Atinge pentru a reveni"
+    "bedModeExit": "Atinge pentru a reveni",
+    "previewBanner": "Previzualizare 15 s · {{seconds}} s rămase — Deblochează"
   },
   "settings": {
     "title": "Setări",
@@ -278,7 +279,19 @@
     "step2Desc": "Ritmurile binaurale trimit un sunet diferit în fiecare ureche, așa că necesită căști. Păstrează un volum confortabil și ia pauze. Această aplicație nu este un produs medical.",
     "next": "Înainte",
     "start": "Începe",
-    "skip": "Omite"
+    "skip": "Omite",
+    "goalTitle": "Pentru ce vei folosi cel mai mult 852Hz?",
+    "goalSubtitle": "Alege obiectivul principal și ascultă imediat un mix cu 3 straturi.",
+    "goalSleep": "Somn profund",
+    "goalSleepDesc": "Adormi mai repede și odihnește-te fără întreruperi",
+    "goalFocus": "Focus și ADHD",
+    "goalFocusDesc": "Estompează distragerile și păstrează-ți concentrarea",
+    "goalRelax": "Stres și relaxare",
+    "goalRelaxDesc": "Eliberează tensiunea zilei și liniștește-ți mintea",
+    "previewTitle": "Mixul tău personalizat cu 3 straturi",
+    "previewSubtitle": "Trei straturi de sunet sunt redate împreună chiar acum.",
+    "previewSeconds": "Previzualizare live · {{seconds}} s",
+    "continue": "Continuă"
   },
   "paywall": {
     "locked": "Premium",

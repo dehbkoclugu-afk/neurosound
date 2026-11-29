@@ -187,7 +187,8 @@
     "setTimer": "Imposta il timer",
     "headphonesBinaural": "Servono le cuffie: ogni orecchio deve sentire il proprio suono.",
     "bedMode": "Modalità letto",
-    "bedModeExit": "Tocca per tornare"
+    "bedModeExit": "Tocca per tornare",
+    "previewBanner": "Anteprima 15 s · {{seconds}} s rimasti — Sblocca tutto"
   },
   "settings": {
     "title": "Impostazioni",
@@ -278,7 +279,19 @@
     "step2Desc": "I battiti binaurali inviano un suono diverso a ciascun orecchio, quindi servono le cuffie. Tieni un volume confortevole e fai delle pause. Questa app non è un prodotto medico.",
     "next": "Avanti",
     "start": "Inizia",
-    "skip": "Salta"
+    "skip": "Salta",
+    "goalTitle": "Per cosa userai soprattutto 852Hz?",
+    "goalSubtitle": "Scegli il tuo obiettivo per ascoltare subito un mix a 3 livelli.",
+    "goalSleep": "Sonno profondo",
+    "goalSleepDesc": "Addormentati più in fretta e riposa senza interruzioni",
+    "goalFocus": "Focus e ADHD",
+    "goalFocusDesc": "Copri le distrazioni e mantieni la concentrazione",
+    "goalRelax": "Stress e relax",
+    "goalRelaxDesc": "Sciogli la tensione della giornata e calma la mente",
+    "previewTitle": "Il tuo mix sonoro a 3 livelli",
+    "previewSubtitle": "Tre livelli sonori stanno suonando insieme dal vivo proprio ora.",
+    "previewSeconds": "Anteprima dal vivo · {{seconds}} s",
+    "continue": "Continua"
   },
   "paywall": {
     "locked": "Premium",

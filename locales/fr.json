@@ -187,7 +187,8 @@
     "setTimer": "Régler la minuterie",
     "headphonesBinaural": "Casque nécessaire : chaque oreille doit entendre son propre son.",
     "bedMode": "Mode lit",
-    "bedModeExit": "Touchez pour revenir"
+    "bedModeExit": "Touchez pour revenir",
+    "previewBanner": "Aperçu de 15 s · {{seconds}} s restantes — Débloquer"
   },
   "settings": {
     "title": "Réglages",
@@ -278,7 +279,19 @@
     "step2Desc": "Les battements binauraux envoient un son différent à chaque oreille et nécessitent donc un casque. Gardez un volume confortable et faites des pauses. Cette app n'est pas un produit médical.",
     "next": "Suivant",
     "start": "Commencer",
-    "skip": "Passer"
+    "skip": "Passer",
+    "goalTitle": "Pour quoi utiliserez-vous surtout 852Hz ?",
+    "goalSubtitle": "Choisissez votre objectif pour écouter aussitôt un mix à 3 couches.",
+    "goalSleep": "Sommeil profond",
+    "goalSleepDesc": "Endormez-vous plus vite et dormez paisiblement",
+    "goalFocus": "Concentration & TDAH",
+    "goalFocusDesc": "Masquez les distractions et restez concentré",
+    "goalRelax": "Stress & détente",
+    "goalRelaxDesc": "Relâchez la tension de la journée et apaisez l’esprit",
+    "previewTitle": "Votre mix sonore à 3 couches",
+    "previewSubtitle": "Trois couches sonores jouent ensemble en direct en ce moment.",
+    "previewSeconds": "Aperçu en direct · {{seconds}} s",
+    "continue": "Continuer"
   },
   "paywall": {
     "locked": "Premium",

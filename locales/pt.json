@@ -187,7 +187,8 @@
     "setTimer": "Definir timer",
     "headphonesBinaural": "Fones necessários: cada ouvido precisa ouvir seu próprio som.",
     "bedMode": "Modo cama",
-    "bedModeExit": "Toque para voltar"
+    "bedModeExit": "Toque para voltar",
+    "previewBanner": "Prévia de 15 s · restam {{seconds}} s — Desbloquear"
   },
   "settings": {
     "title": "Ajustes",
@@ -278,7 +279,19 @@
     "step2Desc": "As batidas binaurais enviam um som diferente para cada ouvido, por isso precisam de fones. Mantenha o volume confortável e faça pausas. Este app não é um produto médico.",
     "next": "Avançar",
     "start": "Começar",
-    "skip": "Pular"
+    "skip": "Pular",
+    "goalTitle": "Para que você mais vai usar o 852Hz?",
+    "goalSubtitle": "Escolha seu objetivo para ouvir agora mesmo uma mistura de 3 camadas.",
+    "goalSleep": "Sono profundo",
+    "goalSleepDesc": "Pegue no sono mais rápido e descanse a noite toda",
+    "goalFocus": "Foco e TDAH",
+    "goalFocusDesc": "Bloqueie distrações e mantenha a concentração profunda",
+    "goalRelax": "Estresse e relaxamento",
+    "goalRelaxDesc": "Alivie a tensão do dia e desacelere a mente",
+    "previewTitle": "Sua mistura personalizada de 3 camadas",
+    "previewSubtitle": "Três camadas de som estão tocando juntas ao vivo agora.",
+    "previewSeconds": "Prévia ao vivo · {{seconds}} s",
+    "continue": "Continuar"
   },
   "paywall": {
     "locked": "Premium",

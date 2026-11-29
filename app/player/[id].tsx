@@ -57,7 +57,11 @@ import { presetArt, presetThumb } from '@/lib/artAssets';
 import { useArtwork } from '@/hooks/use-artwork';
 import * as haptics from '@/lib/haptics';
 import { getPresetById, FrequencyPreset } from '@/lib/frequencies';
-import { isLockedPreset } from '@/lib/premium';
+import {
+  FREE_MAX_MIXER_CHANNELS,
+  LOCKED_PREVIEW_SECONDS,
+  isLockedPreset,
+} from '@/lib/premium';
 import { useIsPremium, usePremiumReady } from '@/stores/premiumStore';
 import * as playerController from '@/lib/audio/playerController';
 
@@ -102,6 +106,7 @@ export default function PlayerScreen() {
   const [preset, setPreset] = useState<FrequencyPreset | null>(null);
   const [showTimerModal, setShowTimerModal] = useState(false);
   const [showBedMode, setShowBedMode] = useState(false);
+  const [previewLeft, setPreviewLeft] = useState<number>(LOCKED_PREVIEW_SECONDS);
   const showToast = useToastStore((s) => s.show);
   const autoplayedId = useRef<string | null>(null);
   const heartScale = useRef(new Animated.Value(1)).current;
@@ -109,27 +114,60 @@ export default function PlayerScreen() {
   const scrollY = useRef(new Animated.Value(0)).current;
   const signatureOpacity = useRef(new Animated.Value(SIGNATURE_OPACITY)).current;
 
+  const isLocked = !!id && !isPremium && isLockedPreset(id);
+  const isLockedRef = useRef(isLocked);
+  isLockedRef.current = isLocked;
+
+  const unlockViaPaywall = useCallback(() => {
+    playerController.disposePreset();
+    router.replace('/paywall');
+  }, [router]);
+
   useEffect(() => {
-    // Wait for the cached entitlement, or a paying user flashes the paywall.
+    // Wait for the cached entitlement, or a paying user flashes a preview banner.
     if (!id || !premiumReady) return;
-    // Every route to a sound ends here, so this is the one paywall gate.
-    if (isLockedPreset(id) && !isPremium) {
-      router.replace('/paywall');
-      return;
-    }
     const loadedPreset = getPresetById(id);
     if (loadedPreset) {
       setPreset(loadedPreset);
+      setPreviewLeft(LOCKED_PREVIEW_SECONDS);
       playerController.loadPreset(loadedPreset);
-      addRecentlyPlayed(id);
-      // Tapping a sound means wanting to hear it. Once per sound: this effect
-      // re-runs when the entitlement refreshes, which must not undo a pause.
+      if (!isLockedPreset(id) || isPremium) {
+        addRecentlyPlayed(id);
+      }
+      // Tapping a sound means wanting to hear it (full playback if unlocked,
+      // 15-second preview if locked).
       if (autoplayedId.current !== id) {
         autoplayedId.current = id;
         if (from !== 'mini' && !useAudioStore.getState().isPlaying) playerController.play();
       }
     }
-  }, [id, from, addRecentlyPlayed, premiumReady, isPremium, router]);
+  }, [id, from, addRecentlyPlayed, premiumReady, isPremium]);
+
+  // Locked sound 15-second preview countdown -> auto-opens Paywall when finished.
+  useEffect(() => {
+    if (!isLocked || !isPlaying) return;
+    const interval = setInterval(() => {
+      setPreviewLeft((prev) => {
+        if (prev <= 1) {
+          clearInterval(interval);
+          unlockViaPaywall();
+          return 0;
+        }
+        return prev - 1;
+      });
+    }, 1000);
+    return () => clearInterval(interval);
+  }, [isLocked, isPlaying, unlockViaPaywall]);
+
+  // Never leave a locked preview playing in MiniPlayer when the modal closes.
+  useEffect(
+    () => () => {
+      if (isLockedRef.current) {
+        playerController.disposePreset();
+      }
+    },
+    [],
+  );
 
   useEffect(() => {
     playerController.syncVolume();
@@ -180,6 +218,14 @@ export default function PlayerScreen() {
 
   const handleAddToMixer = useCallback(async () => {
     if (!preset) return;
+    if (isLocked) {
+      unlockViaPaywall();
+      return;
+    }
+    if (!isPremium && useAudioStore.getState().mixerChannels.length >= FREE_MAX_MIXER_CHANNELS) {
+      router.push('/paywall');
+      return;
+    }
     const added = await playerController.mixerAddChannel(preset);
     if (!added) {
       Alert.alert(t('mixer.maxChannels'), t('mixer.maxChannelsDesc'));
@@ -187,7 +233,7 @@ export default function PlayerScreen() {
     }
     haptics.save();
     showToast(t('mixer.addedToMixer'), 'success');
-  }, [preset, t, showToast]);
+  }, [preset, isLocked, isPremium, unlockViaPaywall, router, t, showToast]);
 
   const isFavorite = id ? favoriteIds.includes(id) : false;
   const timerActive =
@@ -195,6 +241,10 @@ export default function PlayerScreen() {
 
   const handleFavoriteToggle = useCallback(() => {
     if (!id) return;
+    if (isLocked) {
+      unlockViaPaywall();
+      return;
+    }
     if (favoriteIds.includes(id)) {
       haptics.commit();
       removeFavorite(id);
@@ -219,12 +269,15 @@ export default function PlayerScreen() {
         useNativeDriver: true,
       }),
     ]).start();
-  }, [id, favoriteIds, addFavorite, removeFavorite, reduceMotion, heartScale]);
+  }, [id, isLocked, unlockViaPaywall, favoriteIds, addFavorite, removeFavorite, reduceMotion, heartScale]);
 
   const handleClose = useCallback(() => {
+    if (isLocked) {
+      playerController.disposePreset();
+    }
     if (router.canGoBack()) router.back();
     else router.replace('/(tabs)');
-  }, [router]);
+  }, [isLocked, router]);
 
   if (!preset) {
     // Still waiting on the entitlement (or about to redirect to the paywall):
@@ -383,6 +436,28 @@ export default function PlayerScreen() {
             </Text>
           )}
 
+          {isLocked && (
+            <TouchableOpacity
+              onPress={unlockViaPaywall}
+              activeOpacity={0.8}
+              style={[
+                styles.previewBanner,
+                {
+                  backgroundColor: withAlpha(colors.accent, 0.14),
+                  borderColor: colors.accent,
+                },
+              ]}
+              accessibilityRole="button"
+              accessibilityLabel={t('player.previewBanner', { seconds: previewLeft })}
+            >
+              <Ionicons name="lock-closed" size={16} color={colors.accent} />
+              <Text style={[styles.previewBannerText, { color: colors.text }]}>
+                {t('player.previewBanner', { seconds: previewLeft })}
+              </Text>
+              <Ionicons name="chevron-forward" size={16} color={colors.accent} />
+            </TouchableOpacity>
+          )}
+
           {/* Play, with the sleep timer's state beside it in words: the
               countdown when one is set, "won't stop" when not. */}
           <View style={styles.ctrl}>
@@ -448,7 +523,7 @@ export default function PlayerScreen() {
           </View>
 
           <TouchableOpacity
-            onPress={() => setShowTimerModal(true)}
+            onPress={() => (isLocked ? unlockViaPaywall() : setShowTimerModal(true))}
             style={[
               styles.timerButton,
               {
@@ -483,7 +558,7 @@ export default function PlayerScreen() {
             </TouchableOpacity>
 
             <TouchableOpacity
-              onPress={() => setShowBedMode(true)}
+              onPress={() => (isLocked ? unlockViaPaywall() : setShowBedMode(true))}
               style={[
                 styles.secondaryAction,
                 { backgroundColor: colors.backgroundSecondary, borderColor: colors.cardBorder },
@@ -702,6 +777,22 @@ const styles = StyleSheet.create({
   description: {
     ...Typography.footnote,
     marginTop: Spacing.xs,
+  },
+  previewBanner: {
+    marginTop: Spacing.md,
+    minHeight: ControlSize.row,
+    borderRadius: Radius.card,
+    borderWidth: 1,
+    paddingHorizontal: Spacing.md,
+    paddingVertical: Spacing.sm,
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: Spacing.sm,
+  },
+  previewBannerText: {
+    ...Typography.footnote,
+    fontFamily: FontFamily.semibold,
+    flex: 1,
   },
   missingText: {
     ...Typography.body,

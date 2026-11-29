@@ -34,7 +34,7 @@ const styles = StyleSheet.create({
   collage: {
     flexDirection: 'row',
     overflow: 'hidden',
-    backgroundColor: '#1B1821',
+    backgroundColor: '#151412',
   },
   column: {
     flex: 1,

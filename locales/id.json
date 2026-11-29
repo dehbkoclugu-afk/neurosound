@@ -187,7 +187,8 @@
     "setTimer": "Atur timer",
     "headphonesBinaural": "Perlu headphone: tiap telinga harus mendengar suaranya sendiri.",
     "bedMode": "Mode tidur",
-    "bedModeExit": "Ketuk untuk kembali"
+    "bedModeExit": "Ketuk untuk kembali",
+    "previewBanner": "Pratinjau 15 dtk · sisa {{seconds}} dtk — Buka penuh"
   },
   "settings": {
     "title": "Pengaturan",
@@ -278,7 +279,19 @@
     "step2Desc": "Binaural beats mengirim suara berbeda ke tiap telinga, jadi perlu headphone. Jaga volume tetap nyaman dan beristirahatlah. Aplikasi ini bukan produk medis.",
     "next": "Lanjut",
     "start": "Mulai",
-    "skip": "Lewati"
+    "skip": "Lewati",
+    "goalTitle": "Untuk apa kamu paling sering menggunakan 852Hz?",
+    "goalSubtitle": "Pilih tujuanmu untuk langsung mendengar racikan 3 lapisan suara.",
+    "goalSleep": "Tidur Nyenyak",
+    "goalSleepDesc": "Lebih cepat terlelap dan istirahat tanpa gangguan",
+    "goalFocus": "Fokus & ADHD",
+    "goalFocusDesc": "Redam gangguan sekitar dan jaga konsentrasi penuh",
+    "goalRelax": "Stres & Relaksasi",
+    "goalRelaxDesc": "Lepaskan ketegangan hari ini dan tenangkan pikiran",
+    "previewTitle": "Racikan suara 3 lapisan untukmu",
+    "previewSubtitle": "Tiga lapisan suara sedang diputar bersamaan sekarang.",
+    "previewSeconds": "Pratinjau langsung · {{seconds}} dtk",
+    "continue": "Lanjutkan"
   },
   "paywall": {
     "locked": "Premium",

@@ -187,7 +187,7 @@ export default function IntentScreen() {
             // day it stops short of the page colour instead of fading into it.
             colors={
               artwork.scheme === 'light'
-                ? ['transparent', 'rgba(10,9,13,0.35)', 'rgba(10,9,13,0.75)']
+                ? ['transparent', 'rgba(12,12,11,0.35)', 'rgba(12,12,11,0.75)']
                 : ['transparent', 'rgba(0,0,0,0.45)', colors.background]
             }
             locations={[0.3, 0.72, 1]}
