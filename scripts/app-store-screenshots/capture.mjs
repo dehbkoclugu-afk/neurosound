@@ -96,11 +96,11 @@ for(let s=112;t.getBoundingClientRect().bottom>700&&s>64;s-=4)h.style.fontSize=s
 }
 
 const SHOTS = [
-  { shot: '01-home', route: '/' },
-  { shot: '02-explore', route: '/explore' },
-  { shot: '03-player', route: '/player/noise-rain' },
+  { shot: '01-home', route: '/', premium: false },
+  { shot: '02-explore', route: '/explore', premium: false },
+  { shot: '03-player', route: '/player/noise-rain', premium: false },
   // One tap on the first ready-made mix, so the shot shows a mix playing.
-  { shot: '04-mixer', route: '/mixer', act: `[...document.querySelectorAll('[aria-label]')].find(e => e.getAttribute('aria-label').includes(' + '))?.click()` },
+  { shot: '04-mixer', route: '/mixer', premium: true, act: `[...document.querySelectorAll('[role="button"], [aria-label]')].find(e => e.getAttribute('aria-label')?.includes('+'))?.click()` },
 ];
 
 const port = 9333;
@@ -137,11 +137,15 @@ try {
         expression: `localStorage.clear(); localStorage.setItem('neurosound-settings', ${JSON.stringify(JSON.stringify(settings))})`,
       });
       for (const s of SHOTS.filter((x) => !onlyShot || x.shot === onlyShot)) {
+        const prem = { state: { owned: Boolean(s.premium) }, version: 0 };
+        await send('Runtime.evaluate', {
+          expression: `localStorage.setItem('neurosound-premium', ${JSON.stringify(JSON.stringify(prem))})`,
+        });
         await send('Page.navigate', { url: origin + s.route });
-        await sleep(8000);
+        await sleep(3000);
         if (s.act) {
           await send('Runtime.evaluate', { expression: s.act });
-          await sleep(2500);
+          await sleep(2000);
         }
         const { data } = await send('Page.captureScreenshot', { format: 'jpeg', quality: 88 });
         fs.writeFileSync(path.join(playPhone, loc.dir, `${s.shot}.jpg`), Buffer.from(data, 'base64'));

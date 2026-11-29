@@ -19,7 +19,7 @@ $art.Dispose()
 
 # Darkens the left only, so the name is legible and the picture stays clear.
 $rect = New-Object System.Drawing.Rectangle 0, 0, $W, $H
-$fade = New-Object System.Drawing.Drawing2D.LinearGradientBrush $rect, ([System.Drawing.Color]::FromArgb(235, 10, 9, 13)), ([System.Drawing.Color]::FromArgb(0, 10, 9, 13)), 0.0
+$fade = New-Object System.Drawing.Drawing2D.LinearGradientBrush $rect, ([System.Drawing.Color]::FromArgb(238, 12, 12, 11)), ([System.Drawing.Color]::FromArgb(0, 12, 12, 11)), 0.0
 $blend = New-Object System.Drawing.Drawing2D.Blend
 $blend.Factors = [single[]]@(0, 0.15, 1)
 $blend.Positions = [single[]]@(0, 0.4, 1)

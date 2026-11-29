@@ -4,24 +4,29 @@
 852Hz: Sono, Binaural e Foco
 
 ## Short description
-Sons para dormir, ruído branco, batidas binaurais e 432 Hz. Funciona offline.
+Sons para dormir, ruído branco e marrom, binaural, 432 e 852 Hz. Offline.
 
 ## Full description
-Sons para dormir, som de chuva, ruído branco, marrom e rosa, batidas binaurais (delta, teta, alfa, beta, gama) e frequências Solfeggio como 432 Hz, 528 Hz e 852 Hz: um app tranquilo para sono, foco, meditação e relaxamento.
+852Hz reúne sons para dormir, chuva, ruído branco, ruído marrom, ruído rosa, batidas binaurais (Delta 2 Hz, Theta 6 Hz, Alpha 10 Hz, Beta 20 Hz, Gamma 40 Hz) e frequências Solfeggio (40 Hz, 111 Hz, 174 Hz, 285 Hz, 396 Hz, 417 Hz, 432 Hz, 528 Hz, 639 Hz, 741 Hz, 777 Hz, 852 Hz, 888 Hz, 963 Hz) em um app calmo para sono profundo, estudo, leitura, meditação e rotinas de foco amigáveis para TDAH.
 
-Relaxe com o som da chuva, combine até quatro sons e salve sua mixagem. Programe o temporizador para parar o áudio na hora que quiser.
+Toque um som isolado ou misture até quatro canais no mixer. O timer de sono reduz o áudio suavemente ao final e os controles na tela de bloqueio facilitam pausar ou retomar.
 
-Toque um som sozinho ou combine até quatro sons no mixer. Quando o tempo acaba, o timer de sono baixa o volume aos poucos e encerra a reprodução. Os controles na tela de bloqueio permitem pausar e retomar sem abrir o app de novo.
+SONS AMBIENTES E RUÍDOS COLORIDOS
+• Chuva, Tempestade, Ondas do mar, Floresta, Riacho, Vento, Lareira, Ventilador, Ruído branco, Ruído rosa, Ruído marrom, Cabine de avião, Trem
 
-• Chuva, floresta, oceano e outros sons ambientes
-• Opções binaurais e de frequência única
-• Mixer de quatro canais montado por você
-• Timer de sono
-• Favoritos e mixagens salvas
+BATIDAS BINAURAIS E FREQUÊNCIAS SOLFEGGIO
+• Binaurais com fones: Delta (2 Hz), Theta (6 Hz), Alpha (10 Hz), Beta (20 Hz), Gamma (40 Hz)
+• Tons puros e Solfeggio: 40 Hz, 111 Hz, 174 Hz, 285 Hz, 396 Hz, 417 Hz, 432 Hz, 528 Hz, 639 Hz, 741 Hz, 777 Hz, 852 Hz, 888 Hz, 963 Hz
+
+RECURSOS PRINCIPAIS
+• Mixer de 4 canais com volumes individuais
+• Timer com fade-out suave e modo cabeceira escuro
+• Favoritos e misturas salvas
 • 21 idiomas no aplicativo
-• Sem conta, sem anúncios e sem SDK de análise
-• Funciona totalmente offline
+• 100% offline — sem conta, sem anúncios e sem SDK de rastreamento
 
-Os sons binaurais e as frequências mais graves exigem fones de ouvido; o alto-falante do celular não consegue reproduzi-los.
+GRÁTIS E 852Hz PREMIUM
+• Grátis: Chuva, Ruído branco, Ondas do mar, Alpha (10 Hz), 432 Hz, 1 canal, 1 mix salvo, timer de 15/30 min e prévia de 15 s.
+• 852Hz Premium (mensal, anual com 7 dias grátis ou vitalício): libera todos os 31 sons (852 Hz, 528 Hz, Ruído marrom, Ruído rosa), mixer de 4 canais, mixes ilimitados e timers longos.
 
-O 852Hz não oferece diagnóstico, tratamento nem promessas de resultado médico. Mantenha o volume em um nível confortável.
+Fones de ouvido são necessários para batidas binaurais e graves. O 852Hz não oferece diagnóstico, tratamento nem promessas médicas. Use em volume confortável.

@@ -4,24 +4,29 @@
 852Hz: Dormir, Binaural, Foco
 
 ## Short description
-Sonidos para dormir, ruido blanco, ondas binaurales y 432 Hz. Sin conexión.
+Sonidos para dormir, ruido blanco y marrón, binaural, 432 y 852 Hz. Offline.
 
 ## Full description
-Sonidos para dormir, sonido de lluvia, ruido blanco, marrón y rosa, ondas binaurales (delta, theta, alfa, beta, gamma) y frecuencias Solfeggio como 432 Hz, 528 Hz y 852 Hz: una app tranquila para dormir, concentrarte, meditar y relajarte.
+852Hz reúne sonidos para dormir, lluvia, ruido blanco, ruido marrón, ruido rosa, ondas binaurales (Delta 2 Hz, Theta 6 Hz, Alpha 10 Hz, Beta 20 Hz, Gamma 40 Hz) y frecuencias Solfeggio (40 Hz, 111 Hz, 174 Hz, 285 Hz, 396 Hz, 417 Hz, 432 Hz, 528 Hz, 639 Hz, 741 Hz, 777 Hz, 852 Hz, 888 Hz, 963 Hz) en una app serena para sueño profundo, estudio, lectura, meditación y rutinas de concentración amigables con TDAH.
 
-Relájate con la lluvia, mezcla hasta cuatro sonidos y guárdalos. Usa el temporizador para que el audio se detenga cuando quieras.
+Reproduce un sonido solo o mezcla hasta cuatro pistas en el mezclador. El temporizador de sueño reduce el volumen suavemente al terminar y los controles en pantalla bloqueada permiten pausar sin reabrir la app.
 
-Reproduce un sonido solo o combina hasta cuatro en el mezclador. Cuando se acaba el tiempo, el temporizador baja el volumen poco a poco y detiene la reproducción. Los controles de la pantalla de bloqueo te dejan pausar y reanudar sin volver a abrir la app.
+SONIDOS AMBIENTALES Y RUIDO DE COLOR
+• Lluvia, Tormenta, Olas del mar, Bosque, Arroyo, Viento, Chimenea, Ventilador, Ruido blanco, Ruido rosa, Ruido marrón, Cabina de avión, Tren
 
-• Lluvia, bosque, océano y otros sonidos ambientales
-• Opciones binaurales y de frecuencia única
-• Mezclador de cuatro canales hecho por ti
-• Temporizador para dormir
+ONDAS BINAURALES Y FRECUENCIAS SOLFEGGIO
+• Ritmos binaurales con auriculares: Delta (2 Hz), Theta (6 Hz), Alpha (10 Hz), Beta (20 Hz), Gamma (40 Hz)
+• Frecuencias puras y Solfeggio: 40 Hz, 111 Hz, 174 Hz, 285 Hz, 396 Hz, 417 Hz, 432 Hz, 528 Hz, 639 Hz, 741 Hz, 777 Hz, 852 Hz, 888 Hz, 963 Hz
+
+FUNCIONES PRINCIPALES
+• Mezclador de 4 canales con control individual
+• Temporizador con apagado gradual y modo noche
 • Favoritos y mezclas guardadas
 • 21 idiomas en la aplicación
-• Sin cuenta, sin anuncios y sin SDK de analítica
-• Funciona totalmente sin conexión
+• 100 % sin conexión — sin cuenta, sin anuncios ni SDK de análisis
 
-Los sonidos binaurales y las frecuencias graves necesitan auriculares; el altavoz del móvil no puede reproducirlos.
+GRATIS Y 852Hz PREMIUM
+• Gratis: Lluvia, Ruido blanco, Olas del mar, Alpha (10 Hz), 432 Hz, 1 canal, 1 mezcla guardada, temporizador de 15/30 min y vista previa de 15 s.
+• 852Hz Premium (mensual, anual con prueba gratis de 7 días o de por vida): desbloquea los 31 sonidos (852 Hz, 528 Hz, Ruido marrón, Ruido rosa, Delta/Theta/Beta/Gamma), mezclador de 4 canales, mezclas ilimitadas y temporizadores largos.
 
-852Hz no ofrece diagnóstico, tratamiento ni promesas de resultados médicos. Mantén el volumen a un nivel cómodo.
+Las ondas binaurales y tonos graves requieren auriculares. 852Hz no ofrece diagnóstico, tratamiento ni promesas médicas. Mantén un volumen cómodo.

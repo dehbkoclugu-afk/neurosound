@@ -4,24 +4,29 @@
 852Hz: Tidur, Binaural, Fokus
 
 ## Short description
-Suara tidur, white noise, binaural beats, dan 432 Hz. Berfungsi offline.
+Suara tidur, white & brown noise, binaural beats, 432 & 852 Hz. Offline.
 
 ## Full description
-Suara tidur, suara hujan, white noise, brown noise, pink noise, binaural beats (delta, theta, alfa, beta, gamma), dan frekuensi Solfeggio seperti 432 Hz, 528 Hz, dan 852 Hz: satu aplikasi tenang untuk tidur, fokus, meditasi, dan relaksasi.
+852Hz menyatukan suara tidur, suara hujan, white noise, brown noise, pink noise, binaural beats (Delta 2 Hz, Theta 6 Hz, Alpha 10 Hz, Beta 20 Hz, Gamma 40 Hz), dan frekuensi Solfeggio (40 Hz, 111 Hz, 174 Hz, 285 Hz, 396 Hz, 417 Hz, 432 Hz, 528 Hz, 639 Hz, 741 Hz, 777 Hz, 852 Hz, 888 Hz, 963 Hz) dalam satu aplikasi tenang untuk tidur nyenyak, belajar, membaca, meditasi, serta rutinitas fokus ramah ADHD.
 
-Tenangkan diri dengan suara hujan. Gabungkan hingga empat suara, simpan racikan, dan atur timer untuk menghentikan audio.
+Putar satu suara sendiri atau gabungkan hingga empat kanal di mixer. Timer tidur mengecilkan volume secara perlahan dan kontrol layar kunci memudahkan jeda atau putar ulang.
 
-Putar satu suara sendirian, atau gabungkan hingga empat suara di mixer. Timer tidur menurunkan volume perlahan lalu menghentikannya saat waktu habis. Kontrol di layar kunci memungkinkanmu mengatur pemutaran tanpa membuka aplikasi lagi.
+SUARA ALAM & NOISE BERWARNA
+• Hujan, Badai Petir, Ombak Laut, Hutan, Aliran Sungai, Angin, Perapian, Kipas Angin, White Noise, Pink Noise, Brown Noise, Kabin Pesawat, Kereta
 
-• Hujan, hutan, laut, dan suara ambien lainnya
-• Pilihan binaural dan nada frekuensi tunggal
-• Mixer suara empat kanal
-• Timer tidur
-• Favorit dan mix tersimpan
+BINAURAL BEATS & FREKUENSI SOLFEGGIO
+• Binaural beats dengan headphone: Delta (2 Hz), Theta (6 Hz), Alpha (10 Hz), Beta (20 Hz), Gamma (40 Hz)
+• Nada murni & Solfeggio: 40 Hz, 111 Hz, 174 Hz, 285 Hz, 396 Hz, 417 Hz, 432 Hz, 528 Hz, 639 Hz, 741 Hz, 777 Hz, 852 Hz, 888 Hz, 963 Hz
+
+FITUR UTAMA
+• Mixer 4 kanal dengan pengatur volume terpisah
+• Timer tidur lembut dan mode malam gelap
+• Favorit dan campuran tersimpan
 • 21 bahasa aplikasi
-• Tanpa akun, iklan, atau SDK analitik
-• Bekerja sepenuhnya luring
+• 100% offline — tanpa akun, tanpa iklan, tanpa SDK analitik
 
-Suara binaural dan nada berfrekuensi rendah memerlukan headphone; speaker ponsel tidak mampu menghasilkannya.
+GRATIS & 852Hz PREMIUM
+• Gratis: Hujan, White Noise, Ombak Laut, Alpha (10 Hz), 432 Hz, 1 kanal, 1 campuran tersimpan, timer 15/30 mnt, dan pratinjau 15 dtk.
+• 852Hz Premium (bulanan, tahunan dengan uji coba gratis 7 hari, atau selamanya): membuka seluruh 31 suara termasuk 852 Hz, 528 Hz, Brown Noise, Pink Noise, mixer 4 kanal, dan timer panjang.
 
-852Hz tidak memberikan diagnosis, pengobatan, atau klaim hasil medis. Jaga volume pada tingkat yang nyaman.
+Headphone diperlukan untuk binaural beats dan frekuensi rendah. 852Hz tidak memberikan diagnosis, perawatan, atau klaim medis. Gunakan volume yang nyaman.

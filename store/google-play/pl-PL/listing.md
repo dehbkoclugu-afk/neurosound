@@ -4,24 +4,29 @@
 852Hz: Sen, Binaural, Fokus
 
 ## Short description
-Dźwięki do snu, biały szum, dudnienia binauralne i 432 Hz. Działa offline.
+Dźwięki do snu, biały i brązowy szum, binaural, 432 i 852 Hz. Działa offline.
 
 ## Full description
-Dźwięki do snu, odgłosy deszczu, biały, brązowy i różowy szum, dudnienia binauralne (delta, theta, alfa, beta, gamma) oraz częstotliwości Solfeggio, takie jak 432 Hz, 528 Hz i 852 Hz: spokojna aplikacja do snu, skupienia, medytacji i relaksu.
+852Hz łączy dźwięki do snu, deszcz, biały szum, brązowy szum, różowy szum, dudnienia binauralne (Delta 2 Hz, Theta 6 Hz, Alpha 10 Hz, Beta 20 Hz, Gamma 40 Hz) oraz częstotliwości Solfeggio (40 Hz, 111 Hz, 174 Hz, 285 Hz, 396 Hz, 417 Hz, 432 Hz, 528 Hz, 639 Hz, 741 Hz, 777 Hz, 852 Hz, 888 Hz, 963 Hz) w spokojnej aplikacji do głębokiego snu, nauki, czytania, medytacji i skupienia (przyjaznej przy ADHD).
 
-Wycisz się przy deszczu. Połącz do czterech dźwięków, zapisz miks i ustaw wyłącznik czasowy, żeby dźwięk ucichł o wybranej porze.
+Odtwarzaj pojedynczy dźwięk lub połącz do czterech ścieżek w mikserze. Wyłącznik czasowy łagodnie wycisza dźwięk, a sterowanie z ekranu blokady działa bez otwierania aplikacji.
 
-Odtwórz jeden dźwięk osobno albo połącz w mikserze do czterech. Gdy czas się kończy, minutnik snu łagodnie ścisza i zatrzymuje odtwarzanie. Sterowanie z ekranu blokady pozwala zatrzymać dźwięk bez ponownego otwierania aplikacji.
+DŹWIĘKI NATURY I KOLOROWY SZUM
+• Deszcz, Burza, Fale oceanu, Las, Strumień, Wiatr, Kominek, Wentylator, Biały szum, Różowy szum, Brązowy szum, Kabina samolotu, Pociąg
 
-• Deszcz, las, ocean i inne dźwięki otoczenia
-• Dudnienia binauralne i tony o jednej częstotliwości
-• Czterokanałowy mikser złożony przez ciebie
-• Minutnik snu
+DUDNIENIA BINAURALNE I CZĘSTOTLIWOŚCI SOLFEGGIO
+• Dudnienia binauralne na słuchawki: Delta (2 Hz), Theta (6 Hz), Alpha (10 Hz), Beta (20 Hz), Gamma (40 Hz)
+• Czyste tony i Solfeggio: 40 Hz, 111 Hz, 174 Hz, 285 Hz, 396 Hz, 417 Hz, 432 Hz, 528 Hz, 639 Hz, 741 Hz, 777 Hz, 852 Hz, 888 Hz, 963 Hz
+
+FUNKCJE APLIKACJI
+• 4-kanałowy mikser dźwięków z osobną głośnością
+• Minutnik snu z łagodnym wyciszaniem i tryb nocny
 • Ulubione i zapisane miksy
-• 21 języków w aplikacji
-• Bez konta, bez reklam, bez SDK analitycznego
-• Działa całkowicie offline
+• 21 języków aplikacji
+• W pełni offline — bez konta, bez reklam, bez SDK analitycznych
 
-Dudnienia binauralne i niskie częstotliwości wymagają słuchawek; głośnik telefonu ich nie odtworzy.
+DARMOWA WERSJA I 852Hz PREMIUM
+• Za darmo: Deszcz, Biały szum, Fale oceanu, Alpha (10 Hz), 432 Hz, 1 kanał, 1 zapisany miks, minutnik 15/30 min oraz 15-sekundowy odsłuch.
+• 852Hz Premium (miesięcznie, rocznie z 7-dniowym okresem próbnym lub bezterminowo): odblokowuje wszystkie 31 dźwięków (852 Hz, 528 Hz, Brązowy szum, Różowy szum), mikser 4-kanałowy, nielimitowane miksy i długie timery.
 
-852Hz nie stawia diagnoz, nie leczy i nie obiecuje efektów medycznych. Utrzymuj głośność na wygodnym poziomie.
+Słuchawki są wymagane dla dudnień binauralnych i niskich częstotliwości. 852Hz nie stanowi diagnozy, terapii ani obietnicy medycznej. Utrzymuj komfortową głośność.

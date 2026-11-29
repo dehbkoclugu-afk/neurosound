@@ -33,13 +33,13 @@ async function render(locale, shot, title, subtitle) {
 <link href="https://fonts.googleapis.com/css2?${fontQuery}&display=block" rel="stylesheet">
 <style>
   html,body{margin:0;width:1080px;height:1920px;overflow:hidden}
-  body{background:radial-gradient(900px 700px at 50% 0%, #1B2A3D 0%, #080B10 70%);
-    font-family:'Nunito Sans',${fallback ? `'${fallback}',` : ''}sans-serif;color:#F2F5F8}
+  body{background:radial-gradient(900px 700px at 50% 0%, #262018 0%, #0C0C0B 72%);
+    font-family:'Nunito Sans',${fallback ? `'${fallback}',` : ''}sans-serif;color:#F4F1EA}
   .text{position:absolute;top:120px;left:80px;right:80px;text-align:center;word-break:keep-all;overflow-wrap:anywhere}
   h1{font-weight:800;font-size:92px;line-height:1.12;letter-spacing:-1.5px;margin:0 0 28px}
-  p{font-weight:600;font-size:42px;line-height:1.35;color:#A6B0BD;margin:0}
+  p{font-weight:600;font-size:42px;line-height:1.35;color:#B8AFA2;margin:0}
   .phone{position:absolute;left:50%;transform:translateX(-50%);top:560px;width:760px;height:1460px;
-    border-radius:64px;overflow:hidden;border:10px solid #1E2733;box-shadow:0 40px 120px rgba(0,0,0,.6), 0 0 0 2px #2E3A4A}
+    border-radius:64px;overflow:hidden;border:10px solid #24211C;box-shadow:0 40px 120px rgba(0,0,0,.65), 0 0 0 2px #3A352C}
   .phone img{width:100%;display:block}
 </style></head><body>
 <div class="text"><h1>${esc(title)}</h1><p>${esc(subtitle)}</p></div>

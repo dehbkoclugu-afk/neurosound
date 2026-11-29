@@ -4,24 +4,29 @@
 852Hz: Sommeil, Sons Binauraux
 
 ## Short description
-Sons pour dormir, bruit blanc, sons binauraux et 432 Hz. Fonctionne hors ligne.
+Sons pour dormir, bruit blanc et brun, binaural, 432 & 852 Hz. Hors ligne.
 
 ## Full description
-Sons pour dormir, bruit de pluie, bruit blanc, brun et rose, sons binauraux (delta, thêta, alpha, bêta, gamma) et fréquences Solfège comme 432 Hz, 528 Hz et 852 Hz : une appli apaisante pour le sommeil, la concentration, la méditation et la détente.
+852Hz réunit sons pour dormir, pluie, bruit blanc, bruit brun, bruit rose, battements binauraux (Delta 2 Hz, Theta 6 Hz, Alpha 10 Hz, Beta 20 Hz, Gamma 40 Hz) et fréquences Solfège (40 Hz, 111 Hz, 174 Hz, 285 Hz, 396 Hz, 417 Hz, 432 Hz, 528 Hz, 639 Hz, 741 Hz, 777 Hz, 852 Hz, 888 Hz, 963 Hz) dans une application calme pour le sommeil profond, les études, la lecture, la méditation et la concentration (adaptée aux routines TDAH).
 
-Écoutez la pluie, mixez jusqu’à quatre sons et retrouvez vos mixes préférés. Réglez la minuterie pour couper le son à l’heure voulue.
+Écoutez un son seul ou superposez jusqu'à quatre pistes dans le mixeur. La minuterie de sommeil baisse le volume en douceur et les commandes sur l'écran verrouillé restent accessibles à tout moment.
 
-Écoutez un son seul ou combinez jusqu'à quatre sons dans le mixeur. À la fin du décompte, le minuteur baisse doucement le volume puis arrête la lecture. Les commandes de l'écran de verrouillage permettent de mettre en pause sans rouvrir l'application.
+SONS D'AMBIANCE ET BRUITS COLORÉS
+• Pluie, Orage, Vagues de l'océan, Forêt, Ruisseau, Vent, Cheminée, Ventilateur, Bruit blanc, Bruit rose, Bruit brun, Cabine d'avion, Train
 
-• Pluie, forêt, océan et autres sons d'ambiance
-• Battements binauraux et tonalités à fréquence unique
-• Mixeur quatre pistes composé par vous
-• Minuteur de sommeil
-• Favoris et mélanges enregistrés
-• 21 langues dans l'application
-• Aucun compte, aucune publicité, aucun SDK d'analyse
-• Fonctionne entièrement hors ligne
+BATTEMENTS BINAURAUX ET FRÉQUENCES SOLFÈGE
+• Sons binauraux au casque : Delta (2 Hz), Theta (6 Hz), Alpha (10 Hz), Beta (20 Hz), Gamma (40 Hz)
+• Tons purs et Solfège : 40 Hz, 111 Hz, 174 Hz, 285 Hz, 396 Hz, 417 Hz, 432 Hz, 528 Hz, 639 Hz, 741 Hz, 777 Hz, 852 Hz, 888 Hz, 963 Hz
 
-Les battements binauraux et les fréquences graves nécessitent un casque ; le haut-parleur du téléphone ne peut pas les restituer.
+POUR DORMIR, ÉTUDIER ET SE DÉTENDRE
+• Mixeur 4 pistes avec volumes indépendants
+• Minuterie progressive et mode chevet sombre
+• Favoris et mix enregistrés
+• 21 langues disponibles
+• 100 % hors ligne — sans compte, sans publicité, sans SDK de suivi
 
-852Hz ne fournit ni diagnostic, ni traitement, ni promesse de résultat médical. Gardez le volume à un niveau confortable.
+GRATUIT ET 852Hz PREMIUM
+• Gratuit : Pluie, Bruit blanc, Vagues de l'océan, Alpha (10 Hz), 432 Hz, lecture 1 piste, 1 mix enregistré, minuterie 15/30 min et aperçu de 15 s.
+• 852Hz Premium (mensuel, annuel avec 7 jours d'essai gratuit ou à vie) : débloque les 31 sons (852 Hz, 528 Hz, Bruit brun, Bruit rose), le mixeur 4 pistes, les mix illimités et les minuteries longues.
+
+Casque requis pour les sons binauraux et basses fréquences. 852Hz ne fournit ni diagnostic, ni traitement, ni promesse médicale. Gardez un volume confortable.

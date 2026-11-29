@@ -1,0 +1,296 @@
+{
+  "en-US": {
+    "yearly": [
+      "852Hz Premium Annual",
+      "All frequencies and full 4-channel mixer, billed yearly"
+    ],
+    "monthly": [
+      "852Hz Premium Monthly",
+      "All frequencies and full 4-channel mixer, billed monthly"
+    ],
+    "lifetime": [
+      "852Hz Premium Lifetime",
+      "All frequencies and full mixer, one-time purchase"
+    ]
+  },
+  "tr-TR": {
+    "yearly": [
+      "852Hz Premium Yıllık",
+      "Tüm frekanslar ve 4 kanallı mikser, yıllık plan"
+    ],
+    "monthly": [
+      "852Hz Premium Aylık",
+      "Tüm frekanslar ve 4 kanallı mikser, aylık plan"
+    ],
+    "lifetime": [
+      "852Hz Premium Ömür Boyu",
+      "Tüm frekanslar ve mikser, tek seferlik satın alım"
+    ]
+  },
+  "de-DE": {
+    "yearly": [
+      "Premium Jährlich",
+      "Alle Frequenzen und voller Mixer, jährlich"
+    ],
+    "monthly": [
+      "Premium Monatlich",
+      "Alle Frequenzen und voller Mixer, monatlich"
+    ],
+    "lifetime": [
+      "Premium Einmalig",
+      "Alle Frequenzen und Mixer, Einmalkauf"
+    ]
+  },
+  "fr-FR": {
+    "yearly": [
+      "Premium Annuel",
+      "Toutes les fréquences et le mixeur, annuel"
+    ],
+    "monthly": [
+      "Premium Mensuel",
+      "Toutes les fréquences et le mixeur, mensuel"
+    ],
+    "lifetime": [
+      "Premium À vie",
+      "Toutes les fréquences et mixeur, achat unique"
+    ]
+  },
+  "es-ES": {
+    "yearly": [
+      "Premium Anual",
+      "Todas las frecuencias y mezclador, anual"
+    ],
+    "monthly": [
+      "Premium Mensual",
+      "Todas las frecuencias y mezclador, mensual"
+    ],
+    "lifetime": [
+      "Premium De por vida",
+      "Todas las frecuencias, pago único"
+    ]
+  },
+  "pt-BR": {
+    "yearly": [
+      "Premium Anual",
+      "Todas as frequências e mixer completo, anual"
+    ],
+    "monthly": [
+      "Premium Mensal",
+      "Todas as frequências e mixer, mensal"
+    ],
+    "lifetime": [
+      "Premium Vitalício",
+      "Todas as frequências e mixer, compra única"
+    ]
+  },
+  "it-IT": {
+    "yearly": [
+      "Premium Annuale",
+      "Tutte le frequenze e il mixer, annuale"
+    ],
+    "monthly": [
+      "Premium Mensile",
+      "Tutte le frequenze e il mixer, mensile"
+    ],
+    "lifetime": [
+      "Premium A vita",
+      "Tutte le frequenze e mixer, acquisto unico"
+    ]
+  },
+  "nl-NL": {
+    "yearly": [
+      "Premium Jaarlijks",
+      "Alle frequenties en volledige mixer, per jaar"
+    ],
+    "monthly": [
+      "Premium Maandelijks",
+      "Alle frequenties en volledige mixer, per maand"
+    ],
+    "lifetime": [
+      "Premium Levenslang",
+      "Alle frequenties en mixer, eenmalige aankoop"
+    ]
+  },
+  "ru-RU": {
+    "yearly": [
+      "Premium на год",
+      "Все частоты и полный микшер, раз в год"
+    ],
+    "monthly": [
+      "Premium на месяц",
+      "Все частоты и полный микшер, раз в месяц"
+    ],
+    "lifetime": [
+      "Premium навсегда",
+      "Все частоты и микшер, разовая покупка"
+    ]
+  },
+  "uk": {
+    "yearly": [
+      "Premium на рік",
+      "Усі частоти та повний мікшер, щороку"
+    ],
+    "monthly": [
+      "Premium на місяць",
+      "Усі частоти та повний мікшер, щомісяця"
+    ],
+    "lifetime": [
+      "Premium назавжди",
+      "Усі частоти та мікшер, разова покупка"
+    ]
+  },
+  "pl-PL": {
+    "yearly": [
+      "Premium Roczny",
+      "Wszystkie częstotliwości i mikser, co rok"
+    ],
+    "monthly": [
+      "Premium Miesięczny",
+      "Wszystkie częstotliwości i mikser, co miesiąc"
+    ],
+    "lifetime": [
+      "Premium Na zawsze",
+      "Wszystkie częstotliwości i mikser, jednorazowo"
+    ]
+  },
+  "ro": {
+    "yearly": [
+      "Premium Anual",
+      "Toate frecvențele și mixerul complet, anual"
+    ],
+    "monthly": [
+      "Premium Lunar",
+      "Toate frecvențele și mixerul complet, lunar"
+    ],
+    "lifetime": [
+      "Premium Pe viață",
+      "Toate frecvențele și mixerul, plată unică"
+    ]
+  },
+  "sv-SE": {
+    "yearly": [
+      "Premium Årsvis",
+      "Alla frekvenser och hela mixern, årsvis"
+    ],
+    "monthly": [
+      "Premium Månadsvis",
+      "Alla frekvenser och hela mixern, månadsvis"
+    ],
+    "lifetime": [
+      "Premium Livstid",
+      "Alla frekvenser och mixern, engångsköp"
+    ]
+  },
+  "ja-JP": {
+    "yearly": [
+      "Premium 年額プラン",
+      "全周波数とフルミキサーが使える年額プラン"
+    ],
+    "monthly": [
+      "Premium 月額プラン",
+      "全周波数とフルミキサーが使える月額プラン"
+    ],
+    "lifetime": [
+      "Premium 買い切り",
+      "全周波数とフルミキサーを1回の購入で解除"
+    ]
+  },
+  "ko-KR": {
+    "yearly": [
+      "Premium 연간 구독",
+      "모든 주파수와 전체 믹서 이용, 연간 결제"
+    ],
+    "monthly": [
+      "Premium 월간 구독",
+      "모든 주파수와 전체 믹서 이용, 월간 결제"
+    ],
+    "lifetime": [
+      "Premium 평생 소장",
+      "모든 주파수와 전체 믹서, 1회 결제"
+    ]
+  },
+  "zh-CN": {
+    "yearly": [
+      "Premium 年度订阅",
+      "解锁全部频率与完整混音器，按年订阅"
+    ],
+    "monthly": [
+      "Premium 月度订阅",
+      "解锁全部频率与完整混音器，按月订阅"
+    ],
+    "lifetime": [
+      "Premium 永久买断",
+      "一次购买解锁全部频率与混音器"
+    ]
+  },
+  "hi-IN": {
+    "yearly": [
+      "Premium वार्षिक",
+      "सभी फ़्रीक्वेंसी और पूरा मिक्सर, वार्षिक"
+    ],
+    "monthly": [
+      "Premium मासिक",
+      "सभी फ़्रीक्वेंसी और पूरा मिक्सर, मासिक"
+    ],
+    "lifetime": [
+      "Premium लाइफ़टाइम",
+      "सभी फ़्रीक्वेंसी और मिक्सर, एक बार खरीदें"
+    ]
+  },
+  "bn-BD": {
+    "yearly": [
+      "Premium বার্ষিক",
+      "সব ফ্রিকোয়েন্সি ও সম্পূর্ণ মিক্সার, বার্ষিক"
+    ],
+    "monthly": [
+      "Premium মাসিক",
+      "সব ফ্রিকোয়েন্সি ও সম্পূর্ণ মিক্সার, মাসিক"
+    ],
+    "lifetime": [
+      "Premium আজীবন",
+      "সব ফ্রিকোয়েন্সি ও মিক্সার, একবার কেনা"
+    ]
+  },
+  "id": {
+    "yearly": [
+      "Premium Tahunan",
+      "Semua frekuensi dan mixer penuh, tahunan"
+    ],
+    "monthly": [
+      "Premium Bulanan",
+      "Semua frekuensi dan mixer penuh, bulanan"
+    ],
+    "lifetime": [
+      "Premium Selamanya",
+      "Semua frekuensi dan mixer, sekali beli"
+    ]
+  },
+  "vi": {
+    "yearly": [
+      "Premium Hàng năm",
+      "Mở khóa mọi tần số và bộ phối âm, theo năm"
+    ],
+    "monthly": [
+      "Premium Hàng tháng",
+      "Mở khóa mọi tần số và bộ phối âm, theo tháng"
+    ],
+    "lifetime": [
+      "Premium Trọn đời",
+      "Mở khóa mọi tần số và phối âm, mua một lần"
+    ]
+  },
+  "th": {
+    "yearly": [
+      "Premium รายปี",
+      "ปลดล็อกทุกความถี่และมิกเซอร์เต็มรูปแบบ รายปี"
+    ],
+    "monthly": [
+      "Premium รายเดือน",
+      "ปลดล็อกทุกความถี่และมิกเซอร์ รายเดือน"
+    ],
+    "lifetime": [
+      "Premium ตลอดชีพ",
+      "ปลดล็อกทุกความถี่และมิกเซอร์ ซื้อครั้งเดียว"
+    ]
+  }
+}

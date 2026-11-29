@@ -17,7 +17,12 @@
  */
 
 import { createSign } from 'node:crypto';
+import { existsSync, readFileSync } from 'node:fs';
+import { join } from 'node:path';
+import { fileURLToPath } from 'node:url';
 
+const ROOT = fileURLToPath(new URL('..', import.meta.url));
+const NOTES_FILE = join(ROOT, 'store/google-play/release-notes.json');
 const PACKAGE = process.env.PACKAGE_NAME || 'com.dehbkoclugu.neurosound';
 const DRY_RUN = process.env.DRY_RUN !== '0';
 const TRACK = process.env.TRACK || 'internal';
@@ -118,9 +123,15 @@ async function main() {
 
     // A completed release reaches everyone; anything less is inProgress with a
     // fraction. Sending userFraction with "completed" is rejected.
+    const releaseNotes = existsSync(NOTES_FILE)
+      ? Object.entries(JSON.parse(readFileSync(NOTES_FILE, 'utf8'))).map(([language, text]) => ({
+          language,
+          text: String(text).slice(0, 500),
+        }))
+      : undefined;
     const release = ROLLOUT >= 100
-      ? { versionCodes: [String(versionCode)], status: 'completed' }
-      : { versionCodes: [String(versionCode)], status: 'inProgress', userFraction: ROLLOUT / 100 };
+      ? { versionCodes: [String(versionCode)], status: 'completed', ...(releaseNotes ? { releaseNotes } : {}) }
+      : { versionCodes: [String(versionCode)], status: 'inProgress', userFraction: ROLLOUT / 100, ...(releaseNotes ? { releaseNotes } : {}) };
 
     console.log(`${DRY_RUN ? 'would set' : 'setting'} ${TRACK} → version ${versionCode} at ${ROLLOUT}%`);
 

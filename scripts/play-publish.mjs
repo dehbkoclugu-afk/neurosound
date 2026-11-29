@@ -357,6 +357,69 @@ store/google-play/assets/.`);
       const done = await call(token, 'POST', `${API}/applications/${PACKAGE}/edits/${edit.id}:commit`);
       console.log(`\ncommitted edit ${done.id}`);
     }
+
+    // Best-effort 21-locale sync for subscriptions & lifetime in-app product
+    // (runs outside the store-listing edit so missing financial permissions
+    // never block store listings or screenshots).
+    const iapPath = join(STORE, 'iap-listings.json');
+    if (!SCREENSHOTS_ONLY && existsSync(iapPath)) {
+      const iapMap = JSON.parse(readFileSync(iapPath, 'utf8'));
+      for (const [subKey, productId] of [['yearly', 'premium_yearly'], ['monthly', 'premium_monthly']]) {
+        try {
+          const sub = await call(token, 'GET', `${API}/applications/${PACKAGE}/subscriptions/${productId}`);
+          const byLang = new Map((sub.listings ?? []).map((item) => [item.languageCode, item]));
+          let added = 0;
+          for (const [lang, copy] of Object.entries(iapMap)) {
+            if (!byLang.has(lang) && copy?.[subKey]) {
+              byLang.set(lang, {
+                languageCode: lang,
+                title: String(copy[subKey][0]).slice(0, 55),
+                description: String(copy[subKey][1]).slice(0, 80),
+              });
+              added++;
+            }
+          }
+          if (added > 0 && !DRY_RUN) {
+            await call(
+              token,
+              'PATCH',
+              `${API}/applications/${PACKAGE}/subscriptions/${productId}?regionsVersion.version=2022/02&updateMask=listings`,
+              { json: { packageName: PACKAGE, productId, listings: [...byLang.values()] } },
+            );
+            console.log(`  ${productId}: added ${added} localized subscription listings`);
+          } else {
+            console.log(`  ${productId}: ${byLang.size - added} existing listings (${added} to add)`);
+          }
+        } catch (e) {
+          console.log(`  ${productId} listing sync skipped: ${e.message.split('\n')[0]}`);
+        }
+      }
+      try {
+        const sku = 'premium_lifetime';
+        const prod = await call(token, 'GET', `${API}/applications/${PACKAGE}/inappproducts/${sku}`);
+        const prodListings = { ...(prod.listings ?? {}) };
+        let added = 0;
+        for (const [lang, copy] of Object.entries(iapMap)) {
+          if (!prodListings[lang] && copy?.lifetime) {
+            prodListings[lang] = {
+              title: String(copy.lifetime[0]).slice(0, 55),
+              description: String(copy.lifetime[1]).slice(0, 80),
+            };
+            added++;
+          }
+        }
+        if (added > 0 && !DRY_RUN) {
+          await call(token, 'PATCH', `${API}/applications/${PACKAGE}/inappproducts/${sku}`, {
+            json: { packageName: PACKAGE, sku, listings: prodListings },
+          });
+          console.log(`  ${sku}: added ${added} localized in-app product listings`);
+        } else {
+          console.log(`  ${sku}: ${Object.keys(prodListings).length - added} existing listings (${added} to add)`);
+        }
+      } catch (e) {
+        console.log(`  premium_lifetime listing sync skipped: ${e.message.split('\n')[0]}`);
+      }
+    }
   } catch (e) {
     await call(token, 'DELETE', `${API}/applications/${PACKAGE}/edits/${edit.id}`).catch(() => {});
     for (const f of failures) console.error(`  - ${f}`);

@@ -4,24 +4,29 @@
 852Hz: Slaap, Binaural, Focus
 
 ## Short description
-Slaapgeluiden, witte ruis, binaurale beats en 432 Hz. Werkt offline.
+Slaapgeluiden, witte & bruine ruis, binaurale beats, 432 & 852 Hz. Offline.
 
 ## Full description
-Slaapgeluiden, regengeluiden, witte, bruine en roze ruis, binaurale beats (delta, theta, alfa, bèta, gamma) en Solfeggio-frequenties zoals 432 Hz, 528 Hz en 852 Hz: één rustige app voor slaap, focus, meditatie en ontspanning.
+852Hz combineert slaapgeluiden, regengeluiden, witte ruis, bruine ruis, roze ruis, binaurale beats (Delta 2 Hz, Theta 6 Hz, Alpha 10 Hz, Beta 20 Hz, Gamma 40 Hz) en Solfeggio-frequenties (40 Hz, 111 Hz, 174 Hz, 285 Hz, 396 Hz, 417 Hz, 432 Hz, 528 Hz, 639 Hz, 741 Hz, 777 Hz, 852 Hz, 888 Hz, 963 Hz) in één rustige app voor diepe slaap, studie, lezen, meditatie en ADHD-vriendelijke focusroutines.
 
-Kom tot rust met regen, mix maximaal vier geluiden en bewaar je mix. Stel in wanneer het geluid vanzelf stopt.
+Speel één geluid af of meng tot vier kanalen in de mixer. De slaaptimer dempt het geluid geleidelijk en via het vergrendelscherm bedien je het afspelen direct.
 
-Speel één geluid apart af of combineer er tot vier in de mixer. Als de tijd om is, draait de slaaptimer het volume rustig omlaag en stopt de weergave. Met de bediening op het vergrendelscherm pauzeer je zonder de app opnieuw te openen.
+OMGEVINGSGELUIDEN & GEKLEURDE RUIS
+• Regen, Onweersbui, Oceaangolven, Bos, Beek, Wind, Open haard, Ventilator, Witte ruis, Roze ruis, Bruine ruis, Vliegtuigcabine, Trein
 
-• Regen, bos, oceaan en andere omgevingsgeluiden
-• Binaurale beats en tonen met één frequentie
-• Mixer met vier kanalen, door jou samengesteld
-• Slaaptimer
+BINAURALE BEATS & SOLFEGGIO-FREQUENTIES
+• Binaurale beats (koptelefoon): Delta (2 Hz), Theta (6 Hz), Alpha (10 Hz), Beta (20 Hz), Gamma (40 Hz)
+• Zuivere tonen & Solfeggio: 40 Hz, 111 Hz, 174 Hz, 285 Hz, 396 Hz, 417 Hz, 432 Hz, 528 Hz, 639 Hz, 741 Hz, 777 Hz, 852 Hz, 888 Hz, 963 Hz
+
+BELANGRIJKSTE FUNCTIES
+• 4-kanaals geluidsmixer met eigen volumeschuiven
+• Slaaptimer met zachte fade-out en nachtmodus
 • Favorieten en opgeslagen mixen
-• 21 talen in de app
-• Geen account, geen advertenties, geen analytics-SDK
-• Werkt volledig offline
+• 21 app-talen
+• Volledig offline — geen account, geen reclame, geen analytics-SDK
 
-Binaurale beats en lage tonen vragen een koptelefoon; een telefoonspeaker kan ze niet weergeven.
+GRATIS & 852Hz PREMIUM
+• Gratis: Regen, Witte ruis, Oceaangolven, Alpha (10 Hz), 432 Hz, 1 kanaal, 1 mix, timer van 15/30 min en 15 sec voorbeeld.
+• 852Hz Premium (maandelijks, jaarlijks met 7 dagen gratis proef of levenslang): ontgrendelt alle 31 geluiden incl. 852 Hz, 528 Hz, Bruine ruis, Roze ruis, 4-kanaals mixer en lange timers.
 
-852Hz stelt geen diagnose, biedt geen behandeling en belooft geen medisch resultaat. Houd het volume op een prettig niveau.
+Koptelefoon vereist voor binaurale beats en lage tonen. 852Hz biedt geen diagnose, behandeling of medische claims. Houd het volume aangenaam.

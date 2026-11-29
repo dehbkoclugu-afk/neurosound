@@ -1,27 +1,32 @@
 # 852Hz
 
 ## App name
-852Hz: Ngủ Ngon, Binaural
+852Hz: Ngủ, Binaural & Focus
 
 ## Short description
-Âm thanh ngủ ngon, tiếng ồn trắng, sóng binaural, 432 Hz. Dùng ngoại tuyến.
+Âm thanh ngủ, tiếng ồn trắng & nâu, binaural, 432 & 852 Hz. Ngoại tuyến.
 
 ## Full description
-Âm thanh ngủ ngon, tiếng mưa, tiếng ồn trắng, nâu và hồng, sóng binaural (delta, theta, alpha, beta, gamma) cùng tần số Solfeggio như 432 Hz, 528 Hz và 852 Hz: một ứng dụng êm dịu cho giấc ngủ, tập trung, thiền và thư giãn.
+852Hz kết hợp âm thanh dễ ngủ, tiếng mưa, tiếng ồn trắng, tiếng ồn nâu, tiếng ồn hồng, sóng binaural (Delta 2 Hz, Theta 6 Hz, Alpha 10 Hz, Beta 20 Hz, Gamma 40 Hz) và tần số Solfeggio (40 Hz, 111 Hz, 174 Hz, 285 Hz, 396 Hz, 417 Hz, 432 Hz, 528 Hz, 639 Hz, 741 Hz, 777 Hz, 852 Hz, 888 Hz, 963 Hz) trong một ứng dụng yên tĩnh cho giấc ngủ sâu, học tập, đọc sách, thiền định và thói quen tập trung thân thiện ADHD.
 
-Thư giãn với tiếng mưa, trộn tối đa bốn âm thanh và lưu bản phối. Dùng hẹn giờ để dừng phát vào lúc bạn muốn.
+Phát riêng một âm thanh hoặc phối tối đa bốn kênh trong bộ trộn. Hẹn giờ ngủ giảm âm lượng êm ái khi hết giờ và điều khiển ngay trên màn hình khóa.
 
-Phát một âm thanh riêng lẻ, hoặc trộn tối đa bốn âm thanh trong bàn trộn. Khi hết giờ, bộ hẹn giờ ngủ hạ dần âm lượng rồi dừng hẳn. Điều khiển trên màn hình khóa giúp bạn bật tắt mà không cần mở lại ứng dụng.
+ÂM THANH THIÊN NHIÊN & TIẾNG ỒN MÀU
+• Mưa, Giông bão, Sóng biển, Rừng, Suối, Gió, Lò sưởi, Quạt máy, Nhiễu trắng, Nhiễu hồng, Nhiễu nâu, Khoang máy bay, Tàu hỏa
 
-• Mưa, rừng, biển và nhiều âm thanh môi trường khác
-• Tùy chọn nhịp binaural và nốt đơn tần
-• Bàn trộn bốn kênh do bạn tự tạo
-• Hẹn giờ ngủ
-• Mục yêu thích và bản trộn đã lưu
-• 21 ngôn ngữ giao diện
-• Không tài khoản, không quảng cáo, không SDK phân tích
-• Chạy hoàn toàn ngoại tuyến
+SÓNG BINAURAL & TẦN SỐ SOLFEGGIO
+• Nhịp binaural qua tai nghe: Delta (2 Hz), Theta (6 Hz), Alpha (10 Hz), Beta (20 Hz), Gamma (40 Hz)
+• Âm thuần & Solfeggio: 40 Hz, 111 Hz, 174 Hz, 285 Hz, 396 Hz, 417 Hz, 432 Hz, 528 Hz, 639 Hz, 741 Hz, 777 Hz, 852 Hz, 888 Hz, 963 Hz
 
-Nhịp binaural và các nốt tần số thấp cần tai nghe; loa điện thoại không tái tạo được chúng.
+TÍNH NĂNG NỔI BẬT
+• Bộ trộn âm 4 kênh với thanh âm lượng độc lập
+• Hẹn giờ tắt dần nhẹ nhàng và chế độ đầu giường tối
+• Yêu thích và bản phối đã lưu
+• Hỗ trợ 21 ngôn ngữ
+• Hoạt động ngoại tuyến 100% — không tài khoản, không quảng cáo, không SDK theo dõi
 
-852Hz không chẩn đoán, không điều trị và không đưa ra tuyên bố về kết quả y tế. Hãy giữ âm lượng ở mức dễ chịu.
+MIỄN PHÍ & 852Hz PREMIUM
+• Miễn phí: Mưa, Nhiễu trắng, Sóng biển, Alpha (10 Hz), 432 Hz, phát 1 kênh, lưu 1 bản phối, hẹn giờ 15/30 phút và nghe thử 15 giây.
+• 852Hz Premium (tháng, năm kèm 7 ngày dùng thử miễn phí hoặc trọn đời): mở khóa toàn bộ 31 âm thanh gồm 852 Hz, 528 Hz, Nhiễu nâu, Nhiễu hồng, bộ trộn 4 kênh và hẹn giờ dài.
+
+Cần dùng tai nghe cho sóng binaural và tần số thấp. 852Hz không chẩn đoán, điều trị hay cam kết kết quả y khoa. Hãy giữ âm lượng dễ chịu.
