@@ -97,6 +97,10 @@ interface PresetsState {
   lastSession: { endedAt: number; seconds: number } | null;
   recordListening: (seconds: number) => void;
   recordSessionStart: () => void;
+  /** In-app review prompts shown so far, and when the last one was. */
+  reviewAskCount: number;
+  reviewAskedAt: number | null;
+  markReviewAsked: (at: number) => void;
 
   reset: () => void;
 }
@@ -110,6 +114,8 @@ const initialState = {
   listenedSeconds: 0,
   sessionCount: 0,
   recentlyPlayed: [],
+  reviewAskCount: 0,
+  reviewAskedAt: null as number | null,
 };
 
 export const usePresetsStore = create<PresetsState>()(
@@ -193,6 +199,9 @@ export const usePresetsStore = create<PresetsState>()(
 
       recordSessionStart: () =>
         set((state) => ({ sessionCount: state.sessionCount + 1 })),
+
+      markReviewAsked: (at) =>
+        set((state) => ({ reviewAskCount: state.reviewAskCount + 1, reviewAskedAt: at })),
 
       reset: () => set(initialState),
     }),
