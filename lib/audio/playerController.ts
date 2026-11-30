@@ -13,6 +13,7 @@ import { Asset } from 'expo-asset';
 import i18n from '@/i18n';
 import { useAudioStore, MixerChannelState } from '@/stores/audioStore';
 import { usePresetsStore } from '@/stores/presetsStore';
+import { maybeAskForReview } from '../reviewPrompt';
 import { useSettingsStore } from '@/stores/settingsStore';
 import { usePremiumStore } from '@/stores/premiumStore';
 import { PRESET_ART, PRESET_LOCK_ART } from '../artAssets';
@@ -339,7 +340,9 @@ function endListening(): void {
   if (listeningStartedAt === null) return;
   const seconds = (Date.now() - listeningStartedAt) / 1000;
   listeningStartedAt = null;
-  if (seconds >= 1) usePresetsStore.getState().recordListening(Math.round(seconds));
+  if (seconds < 1) return;
+  usePresetsStore.getState().recordListening(Math.round(seconds));
+  void maybeAskForReview(seconds);
 }
 
 let playToken = 0;
