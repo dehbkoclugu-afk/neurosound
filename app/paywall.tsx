@@ -51,6 +51,7 @@ import { upper, formatPercent } from '@/lib/upper';
 import { useIsPremium, usePremiumStore } from '@/stores/premiumStore';
 import { useToastStore } from '@/stores/toastStore';
 import * as haptics from '@/lib/haptics';
+import { setPurchaseIntent } from '@/lib/meta-measurement';
 import * as playerController from '@/lib/audio/playerController';
 import { useAudioStore } from '@/stores/audioStore';
 import { useSettingsStore } from '@/stores/settingsStore';
@@ -65,6 +66,7 @@ interface Plan {
   hasTrial: boolean;
   /** Numeric recurring price in the store's currency, when the store gives one. */
   amount?: number;
+  currency?: string;
 }
 
 const PLAN_ORDER: PlanKey[] = ['yearly', 'monthly', 'lifetime'];
@@ -88,6 +90,7 @@ type StoreProduct = {
   subscriptionOfferDetailsAndroid?: unknown;
   introductoryPricePaymentModeIOS?: string;
   price?: number;
+  currency?: string;
 };
 
 const APPLE_EULA = 'https://www.apple.com/legal/internet-services/itunes/dev/stdeula/';
@@ -108,6 +111,7 @@ export function toPlan(product: StoreProduct): Plan | null {
       price: product.displayPrice,
       hasTrial: product.introductoryPricePaymentModeIOS === 'free-trial',
       amount: product.price,
+      currency: product.currency,
     };
   }
   const offers = (product.subscriptionOfferDetailsAndroid ?? []) as Offer[];
@@ -125,6 +129,7 @@ export function toPlan(product: StoreProduct): Plan | null {
     amount: phases.length
       ? Number(phases[phases.length - 1].priceAmountMicros) / 1_000_000
       : product.price,
+    currency: product.currency,
   };
 }
 
@@ -311,6 +316,12 @@ export default function PaywallScreen() {
     haptics.commit();
     purchaseInitiated.current = true;
     setBusy(true);
+    setPurchaseIntent({
+      sku: plan.sku,
+      trial: plan.hasTrial,
+      amount: plan.amount,
+      currency: plan.currency,
+    });
     try {
       if (plan.key === 'lifetime') {
         await requestPurchase({

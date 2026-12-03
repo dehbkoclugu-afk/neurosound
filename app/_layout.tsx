@@ -3,7 +3,8 @@ import { Stack } from 'expo-router';
 import { StatusBar } from 'expo-status-bar';
 import * as SplashScreen from 'expo-splash-screen';
 import { useEffect } from 'react';
-import { Platform } from 'react-native';
+import { configureMeasurement } from '@/lib/meta-measurement';
+import { AppState, Platform } from 'react-native';
 import * as NavigationBar from 'expo-navigation-bar';
 import 'react-native-reanimated';
 import { I18nextProvider } from 'react-i18next';
@@ -51,6 +52,16 @@ export default function RootLayout() {
     if (fontsReady) {
       SplashScreen.hideAsync().catch(() => {});
     }
+  }, [fontsReady]);
+
+  useEffect(() => {
+    if (!fontsReady) return;
+    const start = () => { void configureMeasurement().catch(() => {}); };
+    const timer = setTimeout(start, 1200);
+    const listener = AppState.addEventListener('change', state => {
+      if (state === 'active') start();
+    });
+    return () => { clearTimeout(timer); listener.remove(); };
   }, [fontsReady]);
 
   // The scrim is gone (plugins/withoutNavigationBarScrim), so the buttons have to

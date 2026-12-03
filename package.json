@@ -11,7 +11,8 @@
     "test": "jest",
     "verify:android-config": "node scripts/verify-android-config.mjs",
     "verify:workflows": "node scripts/verify-workflows.mjs",
-    "verify:store-assets": "node scripts/verify-store-assets.mjs"
+    "verify:store-assets": "node scripts/verify-store-assets.mjs",
+    "postinstall": "node scripts/defer-meta-init.cjs"
   },
   "dependencies": {
     "@expo-google-fonts/nunito-sans": "^0.4.2",
@@ -45,12 +46,14 @@
     "expo-store-review": "~9.0.9",
     "expo-symbols": "~1.0.8",
     "expo-system-ui": "~6.0.9",
+    "expo-tracking-transparency": "~6.0.8",
     "expo-web-browser": "~15.0.11",
     "i18next": "^23.11.0",
     "react": "19.1.0",
     "react-dom": "19.1.0",
     "react-i18next": "^14.1.0",
     "react-native": "0.81.5",
+    "react-native-fbsdk-next": "^13.4.3",
     "react-native-gesture-handler": "~2.28.0",
     "react-native-purchases": "^11.0.4",
     "react-native-reanimated": "~4.1.1",

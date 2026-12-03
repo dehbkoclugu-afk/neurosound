@@ -18,6 +18,7 @@ import {
 
 import i18n from '@/i18n';
 import { ALL_SKUS } from '@/lib/premium';
+import { logPurchaseEvent } from '@/lib/meta-measurement';
 import { recordPurchase, startRevenueCat } from '@/lib/revenuecat';
 import { usePremiumStore } from '@/stores/premiumStore';
 import { useToastStore } from '@/stores/toastStore';
@@ -72,6 +73,7 @@ function PremiumSyncNative() {
       }
       if (!isPremiumPurchase(purchase)) return;
       usePremiumStore.getState().setOwned(true);
+      logPurchaseEvent(purchase.productId);
       // RevenueCat has to see an iOS transaction before it is finished.
       recordPurchase(purchase.productId)
         .then(() => finishTransaction({ purchase, isConsumable: false }))
