@@ -2,7 +2,7 @@
   "expo": {
     "name": "852Hz",
     "slug": "neurosound",
-    "version": "1.0.4",
+    "version": "1.0.5",
     "orientation": "portrait",
     "icon": "./assets/images/icon.png",
     "scheme": "neurosound",
@@ -41,9 +41,36 @@
         ]
       },
       "privacyManifests": {
-        "NSPrivacyTracking": false,
-        "NSPrivacyTrackingDomains": [],
-        "NSPrivacyCollectedDataTypes": [],
+        "NSPrivacyTracking": true,
+        "NSPrivacyTrackingDomains": [
+          "graph.facebook.com"
+        ],
+        "NSPrivacyCollectedDataTypes": [
+          {
+            "NSPrivacyCollectedDataType": "NSPrivacyCollectedDataTypeDeviceID",
+            "NSPrivacyCollectedDataTypeLinked": true,
+            "NSPrivacyCollectedDataTypeTracking": true,
+            "NSPrivacyCollectedDataTypePurposes": [
+              "NSPrivacyCollectedDataTypePurposeDeveloperAdvertising"
+            ]
+          },
+          {
+            "NSPrivacyCollectedDataType": "NSPrivacyCollectedDataTypePurchaseHistory",
+            "NSPrivacyCollectedDataTypeLinked": true,
+            "NSPrivacyCollectedDataTypeTracking": true,
+            "NSPrivacyCollectedDataTypePurposes": [
+              "NSPrivacyCollectedDataTypePurposeDeveloperAdvertising"
+            ]
+          },
+          {
+            "NSPrivacyCollectedDataType": "NSPrivacyCollectedDataTypeProductInteraction",
+            "NSPrivacyCollectedDataTypeLinked": true,
+            "NSPrivacyCollectedDataTypeTracking": true,
+            "NSPrivacyCollectedDataTypePurposes": [
+              "NSPrivacyCollectedDataTypePurposeDeveloperAdvertising"
+            ]
+          }
+        ],
         "NSPrivacyAccessedAPITypes": [
           {
             "NSPrivacyAccessedAPIType": "NSPrivacyAccessedAPICategoryUserDefaults",
@@ -80,7 +107,8 @@
         "android.permission.RECORD_AUDIO",
         "android.permission.READ_EXTERNAL_STORAGE",
         "android.permission.WRITE_EXTERNAL_STORAGE",
-        "android.permission.SYSTEM_ALERT_WINDOW"
+        "android.permission.SYSTEM_ALERT_WINDOW",
+        "com.google.android.gms.permission.AD_ID"
       ],
       "adaptiveIcon": {
         "backgroundColor": "#000000",
@@ -100,12 +128,12 @@
       [
         "expo-splash-screen",
         {
-          "image": "./assets/images/splash-icon.png",
+          "image": "./assets/images/android-icon-foreground.png",
           "imageWidth": 200,
           "resizeMode": "contain",
-          "backgroundColor": "#F7F2E7",
+          "backgroundColor": "#000000",
           "dark": {
-            "backgroundColor": "#15130F"
+            "backgroundColor": "#000000"
           }
         }
       ],
@@ -121,6 +149,7 @@
       "expo-font",
       "./plugins/withoutMicrophoneService",
       "./plugins/withoutNavigationBarScrim",
+      "./plugins/withAndroidReleaseMinification",
       "expo-quick-actions",
       [
         "expo-alternate-app-icons",
@@ -142,6 +171,19 @@
             }
           }
         ]
+      ],
+      [
+        "react-native-fbsdk-next",
+        {
+          "appID": "2510540912688768",
+          "clientToken": "898473f31cfff9f2e76bf349c3c0e6d3",
+          "displayName": "852Hz Sleep & Focus Sounds",
+          "scheme": "fb2510540912688768",
+          "isAutoInitEnabled": false,
+          "autoLogAppEventsEnabled": false,
+          "advertiserIDCollectionEnabled": false,
+          "iosUserTrackingPermission": "Allow 852Hz to share app opens and device information with Meta to measure which ads led to installs."
+        }
       ]
     ],
     "experiments": {

@@ -1,4 +1,5 @@
 import React from 'react';
+import { configureMeasurement } from '@/lib/meta-measurement';
 import { View, Text, ScrollView, StyleSheet, TouchableOpacity, Platform } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { useRouter } from 'expo-router';
@@ -11,7 +12,7 @@ import { contentColumn } from '@/constants/layout';
 
 // App never leaves 1.0.0 without a version bump, so this doubles as the
 // policy's own "last updated" date without a second constant to keep in sync.
-const LAST_UPDATED = '2026-11-04T12:00:00';
+const LAST_UPDATED = '2026-12-01T12:00:00';
 
 // Bodies are read with { context: Platform.OS }: `dataBody_ios` and
 // `networkBody_ios` name Apple and iCloud; any platform without its own
@@ -67,6 +68,14 @@ export default function PrivacyScreen() {
             </Text>
           </View>
         ))}
+        {Platform.OS !== 'web' && (
+          <TouchableOpacity accessibilityRole="button" style={{ paddingVertical: Spacing.md }}
+            onPress={() => { void configureMeasurement(true).catch(() => {}); }}>
+            <Text style={[styles.sectionTitle, { color: colors.text }]}>
+              {i18n.language.startsWith('tr') ? 'Reklam ölçümü tercihini değiştir' : 'Change ad measurement preference'}
+            </Text>
+          </TouchableOpacity>
+        )}
       </ScrollView>
     </SafeAreaView>
   );
