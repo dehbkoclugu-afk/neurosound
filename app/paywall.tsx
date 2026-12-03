@@ -72,12 +72,12 @@ interface Plan {
 const PLAN_ORDER: PlanKey[] = ['yearly', 'monthly', 'lifetime'];
 const BENEFITS = ['benefitLibrary', 'benefitMix', 'benefitOffline'] as const;
 const PREVIEW_IDS = [
-  'noise-brown',
+  'noise-forest',
   'noise-fire',
   'binaural-gamma',
   'binaural-delta',
-  'solfeggio-528',
-  'solfeggio-852',
+  'solfeggio-639',
+  'solfeggio-963',
 ];
 
 const UNLOCK_STEP_MS = 170;

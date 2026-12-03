@@ -19,23 +19,20 @@ describe('premium gating', () => {
     }
   });
 
-  it('keeps only the 5 core Free Tier sounds unlocked (Rain, White Noise, Ocean, Alpha, 432 Hz)', () => {
+  it('keeps the 8 Free Tier sounds unlocked (Rain, White/Brown Noise, Ocean, Alpha, 432/528/852 Hz)', () => {
     const freeIds = allPresets.filter((p) => !isLockedPreset(p.id)).map((p) => p.id);
     expect(new Set(freeIds)).toEqual(FREE_PRESET_IDS);
-    expect(freeIds).toHaveLength(5);
+    expect(freeIds).toHaveLength(8);
   });
 
-  it('locks Brown/Pink noise, Delta/Theta/Beta/Gamma binaural, and 852/528 Hz Solfeggio', () => {
+  it('locks Pink noise, Delta/Theta/Beta/Gamma binaural, and 963 Hz Solfeggio', () => {
     for (const id of [
-      'noise-brown',
       'noise-pink',
       'noise-thunder',
       'binaural-delta',
       'binaural-theta',
       'binaural-beta',
       'binaural-gamma',
-      'solfeggio-852',
-      'solfeggio-528',
       'solfeggio-963',
     ]) {
       expect(isLockedPreset(id)).toBe(true);
@@ -48,8 +45,9 @@ describe('premium gating', () => {
     expect(isLockedTimerOption(null, false)).toBe(false);
     expect(isLockedTimerOption(15, false)).toBe(false);
     expect(isLockedTimerOption(30, false)).toBe(false);
-    expect(isLockedTimerOption(45, false)).toBe(true);
-    expect(isLockedTimerOption(60, false)).toBe(true);
+    expect(isLockedTimerOption(45, false)).toBe(false);
+    expect(isLockedTimerOption(60, false)).toBe(false);
+    expect(isLockedTimerOption(90, false)).toBe(true);
     expect(isLockedTimerOption(480, false)).toBe(true);
     expect(isLockedTimerOption(480, true)).toBe(false);
   });
