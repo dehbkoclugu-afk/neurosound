@@ -2,7 +2,7 @@
   "expo": {
     "name": "852Hz",
     "slug": "neurosound",
-    "version": "1.0.6",
+    "version": "1.0.7",
     "orientation": "portrait",
     "icon": "./assets/images/icon.png",
     "scheme": "neurosound",
@@ -149,7 +149,6 @@
       "expo-font",
       "./plugins/withoutMicrophoneService",
       "./plugins/withoutNavigationBarScrim",
-      "./plugins/withAndroidReleaseMinification",
       "expo-quick-actions",
       [
         "expo-alternate-app-icons",
