@@ -7,7 +7,7 @@ const key = '852hz.meta-measurement.v1';
 let started = false;
 let pending = false;
 
-type PurchaseIntent = { sku: string; trial: boolean; amount?: number; currency?: string };
+type PurchaseIntent = { variant?: 'standard' | 'offer'; discounted?: boolean; sku: string; trial: boolean; amount?: number; currency?: string };
 let intent: PurchaseIntent | null = null;
 
 /** Paywall calls this right before asking the store, so the purchase listener
@@ -25,7 +25,7 @@ export function logPurchaseEvent(productId: string) {
   intent = null;
   try {
     const { AppEventsLogger } = require('react-native-fbsdk-next') as typeof import('react-native-fbsdk-next');
-    const params = { fb_content_id: productId, fb_currency: bought.currency ?? 'USD' };
+    const params = { paywall: bought.variant ?? 'standard', discounted: bought.discounted ? 'yes' : 'no', fb_content_id: productId, fb_currency: bought.currency ?? 'USD' };
     if (bought.trial) AppEventsLogger.logEvent('StartTrial', 0, params);
     else if (bought.amount && bought.currency) AppEventsLogger.logPurchase(bought.amount, bought.currency, params);
   } catch {

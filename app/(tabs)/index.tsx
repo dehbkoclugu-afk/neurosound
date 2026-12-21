@@ -21,6 +21,7 @@ import { useRouter, Redirect } from 'expo-router';
 import { useTranslation } from 'react-i18next';
 import { Ionicons } from '@expo/vector-icons';
 
+import { useLoyaltyPrompt } from '@/hooks/use-loyalty-prompt';
 import { useThemeColors } from '@/hooks/use-theme-colors';
 import { Spacing, Typography, Radius } from '@/constants/theme';
 import * as playerController from '@/lib/audio/playerController';
@@ -65,6 +66,7 @@ export default function HomeScreen() {
   const artwork = useArtwork();
   const isPremium = useIsPremium();
   const premiumReady = usePremiumReady();
+  useLoyaltyPrompt(premiumReady && hasSeenOnboarding && !isPremium);
   const miniPlayerInset = useMiniPlayerInset();
   const isPresetPlaying = useIsPresetPlaying();
   const [showAllFavorites, setShowAllFavorites] = useState(false);
