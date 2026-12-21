@@ -18,12 +18,15 @@ import {
   Linking,
 } from 'react-native';
 import { SafeAreaView, useSafeAreaInsets } from 'react-native-safe-area-context';
-import { useLocalSearchParams, useRouter } from 'expo-router';
+import { useLocalSearchParams, useNavigation, useRouter } from 'expo-router';
 import { useTranslation } from 'react-i18next';
+import { LinearGradient } from 'expo-linear-gradient';
 import { Ionicons } from '@expo/vector-icons';
 import { fetchProducts, requestPurchase, ErrorCode } from 'expo-iap';
 import Animated, { FadeIn, ZoomOut } from 'react-native-reanimated';
 
+import { halfPrice, normalOffer } from '@/lib/loyalty';
+import { eligibleForOffer } from '@/lib/loyaltyEligibility';
 import { useThemeColors } from '@/hooks/use-theme-colors';
 import { useArtwork } from '@/hooks/use-artwork';
 import {
@@ -63,6 +66,7 @@ interface Plan {
   sku: string;
   price: string;
   offerToken?: string;
+  renewal?: string;
   hasTrial: boolean;
   /** Numeric recurring price in the store's currency, when the store gives one. */
   amount?: number;
@@ -96,47 +100,38 @@ type StoreProduct = {
 const APPLE_EULA = 'https://www.apple.com/legal/internet-services/itunes/dev/stdeula/';
 const ANDROID_TERMS_URL = 'https://dehbkoclugu-afk.github.io/neurosound/terms.html';
 
-type Offer = {
-  offerToken: string;
-  pricingPhases: { pricingPhaseList: { formattedPrice: string; priceAmountMicros: string }[] };
-};
-
 export function toPlan(product: StoreProduct): Plan | null {
   const key = PLAN_ORDER.find((k) => PREMIUM_SKUS[k] === product.id);
   if (!key) return null;
-  if (Platform.OS === 'ios') {
+  if (Platform.OS === 'ios' || key === 'lifetime') {
     return {
       key,
       sku: product.id,
       price: product.displayPrice,
-      hasTrial: product.introductoryPricePaymentModeIOS === 'free-trial',
+      hasTrial: key !== 'lifetime' && product.introductoryPricePaymentModeIOS === 'free-trial',
       amount: product.price,
       currency: product.currency,
     };
   }
-  const offers = (product.subscriptionOfferDetailsAndroid ?? []) as Offer[];
-  const trial = offers.find((o) =>
-    o.pricingPhases.pricingPhaseList.some((p) => p.priceAmountMicros === '0'),
+  const offer = normalOffer(
+    (product.subscriptionOfferDetailsAndroid ?? []) as Parameters<typeof normalOffer>[0],
+    key === 'yearly' ? 'P1Y' : 'P1M',
   );
-  const offer = trial ?? offers[0];
-  const phases = offer?.pricingPhases.pricingPhaseList ?? [];
+  if (!offer) return null;
+  const phases = offer.pricingPhases.pricingPhaseList;
+  const recurring = phases[phases.length - 1];
   return {
-    key,
-    sku: product.id,
-    price: phases[phases.length - 1]?.formattedPrice ?? product.displayPrice,
-    offerToken: offer?.offerToken,
-    hasTrial: !!trial,
-    amount: phases.length
-      ? Number(phases[phases.length - 1].priceAmountMicros) / 1_000_000
-      : product.price,
-    currency: product.currency,
+    key, sku: product.id, price: recurring.formattedPrice, offerToken: offer.offerToken,
+    hasTrial: phases.length === 2, amount: Number(recurring.priceAmountMicros) / 1e6,
+    currency: recurring.priceCurrencyCode,
   };
 }
 
 export default function PaywallScreen() {
   const { t } = useTranslation();
   const router = useRouter();
-  const params = useLocalSearchParams<{ onboarding?: string }>();
+  const navigation = useNavigation();
+  const params = useLocalSearchParams<{ onboarding?: string; offer?: string }>();
   const isOnboarding = params.onboarding === '1';
   const insets = useSafeAreaInsets();
   const colors = useThemeColors();
@@ -147,7 +142,10 @@ export default function PaywallScreen() {
   const reduceMotion = useSettingsStore((s) => s.reduceMotion);
 
   const [plans, setPlans] = useState<Plan[] | null>(null);
-  const [selected, setSelected] = useState<PlanKey>('yearly');
+  const [selected, setSelected] = useState<PlanKey | 'offer'>('yearly');
+  const [discount, setDiscount] = useState<Plan | null>(null);
+  const [page, setPage] = useState(0);
+  const [width, setWidth] = useState(0);
   const [busy, setBusy] = useState(false);
   const [retryTick, setRetryTick] = useState(0);
   const [closeVisible, setCloseVisible] = useState(!isOnboarding || reduceMotion);
@@ -201,6 +199,8 @@ export default function PaywallScreen() {
     }
     let cancelled = false;
     setPlans(null);
+    setDiscount(null);
+    setSelected('yearly');
     if (!iapConnected) {
       const timeout = setTimeout(() => {
         if (!cancelled) setPlans([]);
@@ -214,13 +214,23 @@ export default function PaywallScreen() {
       fetchProducts({ skus: SUBSCRIPTION_SKUS, type: 'subs' }),
       fetchProducts({ skus: [PREMIUM_SKUS.lifetime], type: 'in-app' }),
     ])
-      .then((lists) => {
+      .then(async (lists) => {
         if (cancelled) return;
         const found = lists
           .flatMap((list) => (list ?? []) as StoreProduct[])
           .map(toPlan)
           .filter((p): p is Plan => p !== null)
           .sort((a, b) => PLAN_ORDER.indexOf(a.key) - PLAN_ORDER.indexOf(b.key));
+        const offer = !isOnboarding && Platform.OS === 'android'
+          ? lists[0]?.map(halfPrice).find(Boolean) : undefined;
+        if (offer && await Promise.race([
+          eligibleForOffer(), new Promise<boolean>(resolve => setTimeout(() => resolve(false), 3000)),
+        ])) {
+          if (cancelled) return;
+          setDiscount({ key: 'yearly', ...offer });
+          setSelected('offer');
+        }
+        if (cancelled) return;
         setPlans(found);
         if (found.length && !found.some((p) => p.key === 'yearly')) {
           setSelected(found[0].key);
@@ -232,7 +242,7 @@ export default function PaywallScreen() {
     return () => {
       cancelled = true;
     };
-  }, [iapConnected, retryTick]);
+  }, [iapConnected, retryTick, isOnboarding]);
 
   const togglePreview = (preset: FrequencyPreset) => {
     haptics.select();
@@ -306,23 +316,38 @@ export default function PaywallScreen() {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [isPremium]);
 
-  const plan = plans?.find((p) => p.key === selected);
+  const offerSelected = selected === 'offer';
+  const plan = offerSelected ? discount : plans?.find((p) => p.key === selected);
   const yearly = plans?.find((p) => p.key === 'yearly')?.amount;
   const monthly = plans?.find((p) => p.key === 'monthly')?.amount;
   const yearlySaving = yearly && monthly ? 1 - yearly / (monthly * 12) : 0;
 
   const handleBuy = async () => {
-    if (!plan || busy) return;
+    if (!plan || busy || isPremium) return;
     haptics.commit();
     purchaseInitiated.current = true;
     setBusy(true);
-    setPurchaseIntent({
-      sku: plan.sku,
-      trial: plan.hasTrial,
-      amount: plan.amount,
-      currency: plan.currency,
-    });
     try {
+      let token = plan.offerToken;
+      if (plan.renewal) {
+        const fresh = await fetchProducts({ skus: [plan.sku], type: 'subs' });
+        const current = fresh?.map(halfPrice).find(Boolean);
+        if (!current || current.price !== plan.price || current.renewal !== plan.renewal ||
+            current.currency !== plan.currency || current.amount !== plan.amount ||
+            !(await eligibleForOffer())) {
+          purchaseInitiated.current = false;
+          showToast(t('paywall.unavailable'), 'info');
+          setRetryTick(n => n + 1);
+          return;
+        }
+        if (!navigation.isFocused()) return;
+        token = current.offerToken;
+      }
+      setPurchaseIntent({
+        sku: plan.sku, trial: plan.hasTrial, amount: plan.amount, currency: plan.currency,
+        variant: discount ? 'offer' : 'standard',
+        discounted: !!plan.renewal,
+      });
       if (plan.key === 'lifetime') {
         await requestPurchase({
           type: 'in-app',
@@ -334,8 +359,8 @@ export default function PaywallScreen() {
           request: {
             google: {
               skus: [plan.sku],
-              subscriptionOffers: plan.offerToken
-                ? [{ sku: plan.sku, offerToken: plan.offerToken }]
+              subscriptionOffers: token
+                ? [{ sku: plan.sku, offerToken: token }]
                 : undefined,
             },
             apple: { sku: plan.sku },
@@ -343,6 +368,7 @@ export default function PaywallScreen() {
         });
       }
     } catch (e) {
+      purchaseInitiated.current = false;
       if ((e as { code?: string })?.code !== ErrorCode.UserCancelled) {
         showToast(t('paywall.error'), 'error');
       }
@@ -371,6 +397,7 @@ export default function PaywallScreen() {
 
   const ctaTitle = !plan
     ? t('paywall.cta')
+    : plan.renewal ? t('paywall.offerCta')
     : plan.hasTrial
       ? t('paywall.ctaTrial')
       : plan.key === 'lifetime'
@@ -410,18 +437,51 @@ export default function PaywallScreen() {
         showsVerticalScrollIndicator={false}
       >
         <View style={[styles.headerBlock, contentColumn]}>
-          <Text style={[styles.title, { color: colors.text }]} accessibilityRole="header">
-            {t('paywall.title')}
-          </Text>
-          <Text style={[styles.subtitle, { color: colors.textSecondary }]}>
-            {t('paywall.subtitle')}
-          </Text>
+          <View onLayout={e => { setWidth(e.nativeEvent.layout.width); setPage(0); }}>
+            {width > 0 && (
+              <ScrollView
+                key={width}
+                horizontal pagingEnabled showsHorizontalScrollIndicator={false}
+                onMomentumScrollEnd={e => setPage(Math.round(e.nativeEvent.contentOffset.x / width))}
+              >
+                {BENEFITS.map((key, index) => (
+                  <ArtBackground
+                    key={key}
+                    variant="card"
+                    source={artwork.source(presetArt(PREVIEW_IDS[index]))}
+                    style={[styles.feature, { width }]}
+                  >
+                    <Ionicons
+                      name={index === 0 ? 'headset-outline' : index === 1 ? 'options-outline' : 'cloud-offline-outline'}
+                      size={24} color={artwork.foreground.primary}
+                    />
+                    <Text style={[styles.title, { color: artwork.foreground.primary }]} accessibilityRole="header">
+                      {index === 0 ? t('paywall.title') : t('paywall.' + key)}
+                    </Text>
+                    {index === 0 && (
+                      <Text style={[styles.subtitle, { color: artwork.foreground.primary }]}>
+                        {t('paywall.benefitLibrary')}
+                      </Text>
+                    )}
+                  </ArtBackground>
+                ))}
+              </ScrollView>
+            )}
+          </View>
+          <View style={styles.dots}>
+            {BENEFITS.map((key, i) => (
+              <View key={key} style={[styles.dot, {
+                width: i === page ? 22 : 6,
+                backgroundColor: i === page ? colors.accent : colors.cardBorder,
+              }]} />
+            ))}
+          </View>
         </View>
 
         <View style={[styles.body, styles.plansBody, contentColumn]}>
           {plans === null ? (
             <ActivityIndicator color={colors.accent} style={styles.loader} />
-          ) : plans.length === 0 ? (
+          ) : plans.length === 0 && !discount ? (
             <View style={styles.unavailable}>
               <Text style={[styles.unavailableText, { color: colors.textSecondary }]}>
                 {t('paywall.unavailable')}
@@ -441,12 +501,65 @@ export default function PaywallScreen() {
           ) : (
             <>
               <View style={styles.plans} accessibilityRole="radiogroup">
+                {params.offer === '1' && !discount && (
+                  <Text style={[styles.unavailableText, { color: colors.textSecondary }]}>
+                    {t('paywall.offerGone')}
+                  </Text>
+                )}
+                {discount && (
+                  <TouchableOpacity
+                    accessibilityRole="radio"
+                    accessibilityState={{ selected: offerSelected }}
+                    accessibilityLabel={t('paywall.offerTitle') + '. ' + t('paywall.offerTerms', {
+                      first: discount.price, renewal: discount.renewal,
+                    })}
+                    disabled={busy}
+                    onPress={() => { haptics.select(); setSelected('offer'); }}
+                    style={[styles.offerCard, {
+                      borderColor: offerSelected ? colors.accent : colors.cardBorder,
+                      backgroundColor: colors.card,
+                    }]}
+                  >
+                    <LinearGradient
+                      colors={[
+                        withAlpha(colors.accent, offerSelected ? 0.24 : 0.08),
+                        withAlpha(colors.accent, offerSelected ? 0.05 : 0.01),
+                      ]}
+                      start={{ x: 0, y: 0 }}
+                      end={{ x: 1, y: 0.8 }}
+                      style={styles.offerRow}
+                    >
+                      <Ionicons
+                        name={offerSelected ? 'radio-button-on' : 'radio-button-off'}
+                        size={22}
+                        color={offerSelected ? colors.accent : colors.textSecondary}
+                      />
+                      <View style={styles.offerContent}>
+                        <View style={[styles.offerBadge, { backgroundColor: colors.accent }]}>
+                          <Ionicons name="pricetag" size={14} color={colors.background} />
+                          <Text style={[styles.offerTitle, { color: colors.background }]}>
+                            {t('paywall.offerTitle')}
+                          </Text>
+                        </View>
+                        <View style={styles.offerPrices}>
+                          <Text style={[styles.offerPrice, { color: colors.text }]}>
+                            {discount.price}
+                          </Text>
+                          <Text style={[styles.originalPrice, { color: colors.textSecondary }]}>
+                            {discount.renewal}
+                          </Text>
+                        </View>
+                      </View>
+                    </LinearGradient>
+                  </TouchableOpacity>
+                )}
                 {plans.map((p) => {
                   const active = p.key === selected;
                   const featured = p.key === 'yearly';
                   return (
                     <TouchableOpacity
                       key={p.key}
+                      disabled={busy}
                       onPress={() => {
                         haptics.select();
                         setSelected(p.key);
@@ -472,7 +585,7 @@ export default function PaywallScreen() {
                           <Text style={[styles.planName, { color: colors.text }]}>
                             {t(`paywall.plan.${p.key}`)}
                           </Text>
-                          {featured && (
+                          {featured && !discount && (
                             <View style={[styles.bestValue, { backgroundColor: colors.accent }]}>
                               <Text style={[styles.bestValueText, { color: colors.background }]}>
                                 {upper(
@@ -633,7 +746,7 @@ export default function PaywallScreen() {
       >
         {plan && (
           <Text style={[styles.terms, { color: colors.text }]}>
-            {plan.hasTrial
+            {plan.renewal ? t('paywall.offerTerms', { first: plan.price, renewal: plan.renewal }) : plan.hasTrial
               ? t('paywall.trialTerms', {
                   price: t(`paywall.price.${plan.key}`, { price: plan.price }),
                 })
@@ -723,8 +836,46 @@ const styles = StyleSheet.create({
   kicker: {
     ...Typography.label,
   },
+  feature: {
+    minHeight: 156,
+    borderRadius: Radius.card,
+    padding: Spacing.md,
+    paddingRight: Spacing.xl,
+    justifyContent: 'flex-end',
+    gap: Spacing.xs,
+  },
+  dots: { flexDirection: 'row', gap: 5, justifyContent: 'center', paddingTop: 4 },
+  dot: { height: 6, borderRadius: 3 },
+  offerCard: { borderWidth: 2, borderRadius: Radius.card, overflow: 'hidden' },
+  offerRow: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    paddingHorizontal: Spacing.md,
+    paddingVertical: 12,
+    gap: Spacing.sm,
+  },
+  offerContent: { flex: 1, gap: Spacing.xs },
+  offerBadge: {
+    alignSelf: 'flex-start',
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: 6,
+    paddingVertical: Spacing.xs,
+    paddingHorizontal: Spacing.sm,
+    borderRadius: 6,
+    maxWidth: '100%',
+  },
+  offerTitle: { fontFamily: FontFamily.bold, fontSize: 15, lineHeight: 20, flexShrink: 1 },
+  offerPrices: { flexDirection: 'row', alignItems: 'center', flexWrap: 'wrap', columnGap: 12 },
+  offerPrice: { fontFamily: FontFamily.priceSemibold, fontSize: 28, lineHeight: 35, flexShrink: 1 },
+  originalPrice: {
+    fontFamily: FontFamily.priceRegular,
+    fontSize: 17,
+    textDecorationLine: 'line-through',
+    flexShrink: 1,
+  },
   title: {
-    ...Typography.largeTitle,
+    ...Typography.title,
   },
   subtitle: {
     ...Typography.body,
@@ -888,6 +1039,8 @@ const styles = StyleSheet.create({
     fontFamily: FontFamily.semibold,
   },
   planPrice: {
+    maxWidth: '48%',
+    textAlign: 'right',
     ...Typography.body,
     fontFamily: FontFamily.priceSemibold,
   },

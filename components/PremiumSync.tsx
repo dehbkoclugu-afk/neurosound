@@ -16,6 +16,7 @@ import {
   type Purchase,
 } from 'expo-iap';
 
+import { rememberFirstOpen } from '@/lib/loyaltyEligibility';
 import i18n from '@/i18n';
 import { ALL_SKUS } from '@/lib/premium';
 import { logPurchaseEvent } from '@/lib/meta-measurement';
@@ -63,6 +64,7 @@ export async function restorePremium(): Promise<boolean> {
 
 function PremiumSyncNative() {
   useEffect(startRevenueCat, []);
+  useEffect(() => { void rememberFirstOpen().catch(() => {}); }, []);
 
   const { connected } = useIAP({
     onPurchaseSuccess: (purchase) => {

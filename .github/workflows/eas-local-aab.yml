@@ -1,11 +1,10 @@
-# Production AAB built on the GitHub runner with `eas build --local`, so it
-# does not use the EAS Free plan's monthly cloud build quota. Signs with the
-# same remote keystore as cloud builds, then submits to Play's internal track
-# (eas.json submit profile); move it on with the "Play release" workflow.
 name: EAS local AAB
 
 on:
   workflow_dispatch:
+
+permissions:
+  contents: read
 
 concurrency:
   group: play-release
@@ -34,6 +33,14 @@ jobs:
           df -h /
 
       - run: npm ci
+      - name: Verify production checkout
+        run: |
+          test ! -e .github/qa/fixtures.py
+          grep -F "import { fetchProducts, requestPurchase, ErrorCode } from 'expo-iap'" app/paywall.tsx
+          test "$(node -p "require('./app.json').expo.version")" = "1.0.8"
+          npx tsc --noEmit
+          npm test -- --ci --runInBand
+          npx expo lint
 
       - name: Build AAB locally
         env:
@@ -41,21 +48,15 @@ jobs:
           EAS_BUILD_NO_EXPO_GO_WARNING: 'true'
         run: npx eas-cli build --platform android --profile production --local --non-interactive --output 852hz.aab
 
+      - name: Verify Android signing and package
+        run: |
+          jarsigner -verify 852hz.aab | grep -F "jar verified"
+          sha256sum 852hz.aab
+          unzip -p 852hz.aab base/assets/index.android.bundle > "$RUNNER_TEMP/app.bundle"
+          grep -aFq '852hz-3d-half-year1' "$RUNNER_TEMP/app.bundle"
+          ! grep -aFq 'Screenshots only' "$RUNNER_TEMP/app.bundle"
       - uses: actions/upload-artifact@v4
         with:
           name: 852hz-aab
           path: 852hz.aab
-
-      - name: Submit to Play internal track
-        env:
-          EXPO_TOKEN: ${{ secrets.EXPO_TOKEN }}
-          GOOGLE_PLAY_SERVICE_ACCOUNT_JSON: ${{ secrets.GOOGLE_PLAY_SERVICE_ACCOUNT_JSON }}
-        run: |
-          set -euo pipefail
-          printf '%s' "$GOOGLE_PLAY_SERVICE_ACCOUNT_JSON" > play-service-account.json
-          chmod 600 play-service-account.json
-          npx eas-cli submit --platform android --profile production --path 852hz.aab --non-interactive
-
-      - name: Remove temporary Play credential
-        if: always()
-        run: rm -f play-service-account.json
+          retention-days: 3
