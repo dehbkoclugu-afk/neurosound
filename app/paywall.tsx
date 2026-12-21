@@ -20,6 +20,7 @@ import {
 import { SafeAreaView, useSafeAreaInsets } from 'react-native-safe-area-context';
 import { useLocalSearchParams, useNavigation, useRouter } from 'expo-router';
 import { useTranslation } from 'react-i18next';
+import { LinearGradient } from 'expo-linear-gradient';
 import { Ionicons } from '@expo/vector-icons';
 import { fetchProducts, requestPurchase, ErrorCode } from 'expo-iap';
 import Animated, { FadeIn, ZoomOut } from 'react-native-reanimated';
@@ -315,7 +316,8 @@ export default function PaywallScreen() {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [isPremium]);
 
-  const plan = selected === 'offer' ? discount : plans?.find((p) => p.key === selected);
+  const offerSelected = selected === 'offer';
+  const plan = offerSelected ? discount : plans?.find((p) => p.key === selected);
   const yearly = plans?.find((p) => p.key === 'yearly')?.amount;
   const monthly = plans?.find((p) => p.key === 'monthly')?.amount;
   const yearlySaving = yearly && monthly ? 1 - yearly / (monthly * 12) : 0;
@@ -507,23 +509,48 @@ export default function PaywallScreen() {
                 {discount && (
                   <TouchableOpacity
                     accessibilityRole="radio"
-                    accessibilityState={{ selected: selected === 'offer' }}
+                    accessibilityState={{ selected: offerSelected }}
+                    accessibilityLabel={t('paywall.offerTitle') + '. ' + t('paywall.offerTerms', {
+                      first: discount.price, renewal: discount.renewal,
+                    })}
                     disabled={busy}
                     onPress={() => { haptics.select(); setSelected('offer'); }}
-                    style={[styles.plan, {
-                      borderColor: selected === 'offer' ? colors.accent : colors.cardBorder,
-                      backgroundColor: withAlpha(colors.accent, selected === 'offer' ? 0.16 : 0.04),
+                    style={[styles.offerCard, {
+                      borderColor: offerSelected ? colors.accent : colors.cardBorder,
+                      backgroundColor: colors.card,
                     }]}
                   >
-                    <Ionicons name={selected === 'offer' ? 'radio-button-on' : 'radio-button-off'}
-                      size={22} color={colors.accent} />
-                    <View style={styles.planText}>
-                      <Text style={[styles.planName, { color: colors.text }]}>{t('paywall.offerTitle')}</Text>
-                      <Text style={[styles.offerDetails, { color: colors.text }]}>
-                        {t('paywall.offerTerms', { first: discount.price, renewal: discount.renewal })}
-                      </Text>
-                    </View>
-                    <Ionicons name="pricetag-outline" size={21} color={colors.accent} />
+                    <LinearGradient
+                      colors={[
+                        withAlpha(colors.accent, offerSelected ? 0.24 : 0.08),
+                        withAlpha(colors.accent, offerSelected ? 0.05 : 0.01),
+                      ]}
+                      start={{ x: 0, y: 0 }}
+                      end={{ x: 1, y: 0.8 }}
+                      style={styles.offerRow}
+                    >
+                      <Ionicons
+                        name={offerSelected ? 'radio-button-on' : 'radio-button-off'}
+                        size={22}
+                        color={offerSelected ? colors.accent : colors.textSecondary}
+                      />
+                      <View style={styles.offerContent}>
+                        <View style={[styles.offerBadge, { backgroundColor: colors.accent }]}>
+                          <Ionicons name="pricetag" size={14} color={colors.background} />
+                          <Text style={[styles.offerTitle, { color: colors.background }]}>
+                            {t('paywall.offerTitle')}
+                          </Text>
+                        </View>
+                        <View style={styles.offerPrices}>
+                          <Text style={[styles.offerPrice, { color: colors.text }]}>
+                            {discount.price}
+                          </Text>
+                          <Text style={[styles.originalPrice, { color: colors.textSecondary }]}>
+                            {discount.renewal}
+                          </Text>
+                        </View>
+                      </View>
+                    </LinearGradient>
                   </TouchableOpacity>
                 )}
                 {plans.map((p) => {
@@ -819,7 +846,34 @@ const styles = StyleSheet.create({
   },
   dots: { flexDirection: 'row', gap: 5, justifyContent: 'center', paddingTop: 4 },
   dot: { height: 6, borderRadius: 3 },
-  offerDetails: { ...Typography.footnote, fontFamily: FontFamily.priceRegular },
+  offerCard: { borderWidth: 2, borderRadius: Radius.card, overflow: 'hidden' },
+  offerRow: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    paddingHorizontal: Spacing.md,
+    paddingVertical: 12,
+    gap: Spacing.sm,
+  },
+  offerContent: { flex: 1, gap: Spacing.xs },
+  offerBadge: {
+    alignSelf: 'flex-start',
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: 6,
+    paddingVertical: Spacing.xs,
+    paddingHorizontal: Spacing.sm,
+    borderRadius: 6,
+    maxWidth: '100%',
+  },
+  offerTitle: { fontFamily: FontFamily.bold, fontSize: 15, lineHeight: 20, flexShrink: 1 },
+  offerPrices: { flexDirection: 'row', alignItems: 'center', flexWrap: 'wrap', columnGap: 12 },
+  offerPrice: { fontFamily: FontFamily.priceSemibold, fontSize: 28, lineHeight: 35, flexShrink: 1 },
+  originalPrice: {
+    fontFamily: FontFamily.priceRegular,
+    fontSize: 17,
+    textDecorationLine: 'line-through',
+    flexShrink: 1,
+  },
   title: {
     ...Typography.title,
   },

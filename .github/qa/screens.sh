@@ -23,3 +23,5 @@ grep -q 'Ücretsiz denemeyi başlat' shots/view-0.xml
 grep -q 'İlk yıl %50 indirim' shots/view-1.xml
 grep -q '250,00' shots/view-1.xml
 grep -q '499,99' shots/view-1.xml
+grep -q 'Tüm frekansları aç' shots/view-0.xml
+grep -q 'Tüm frekansları aç' shots/view-1.xml
