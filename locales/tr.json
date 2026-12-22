@@ -240,7 +240,7 @@
     "dataBody": "Favorileriniz, kaydettiğiniz karışımlar ve tercihleriniz cihazınızda yerel olarak saklanır. Android bulut yedeklemesi kapalıdır. Bu veriler bize veya üçüncü taraflara gönderilmez; uygulamayı kaldırdığınızda ya da Verileri sıfırla seçeneğini kullandığınızda silinir.",
     "dataBody_ios": "Favorilerin, kayıtlı karışımların ve tercihlerin (tema, dil, ses düzeyi, erişilebilirlik ayarları) cihazında yerel olarak saklanır; iCloud yedeklemesi açıksa bu yedeğe dahil olabilir. Bu veriler bize asla gönderilmez ve uygulamayı kaldırdığında silinir.",
     "networkTitle": "Ağ erişimi",
-    "networkBody": "Ödemeleri mağaza işler. İsteğe bağlı reklam ölçümü Meta’ya bağlanır. Tercihini buradan değiştirebilirsin.",
+    "networkBody": "Ödemeleri mağaza işler. İsteğe bağlı reklam ölçümü Meta’ya bağlanır. Tercihini buradan değiştirebilirsin. Android’de indirim gösterimleri, tıklamalar ve indirimli alımlar her kurulum için bir kez Firebase’e gönderilir. Hesap veya ödeme bilgisi gönderilmez.",
     "networkBody_ios": "Ödemeleri mağaza işler. İsteğe bağlı reklam ölçümü Meta’ya bağlanır. Tercihini buradan değiştirebilirsin.",
     "accountsTitle": "Hesaplar ve kimlikler",
     "accountsBody": "Hesap gerekmez. İzin verdiğinde Meta, yüklemeleri reklamlarla ilişkilendirmek için teknik tanımlayıcıları kullanabilir.",

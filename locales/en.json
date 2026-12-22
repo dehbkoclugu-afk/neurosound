@@ -240,7 +240,7 @@
     "dataBody": "Your favourites, saved mixes, and preferences (theme, language, volume, accessibility settings) are saved locally on your device. Android cloud backup is disabled. This data is never sent to us or anyone else and is deleted if you uninstall the app or use Reset data in Settings.",
     "dataBody_ios": "Your favourites, saved mixes, and preferences (theme, language, volume, accessibility settings) are saved locally on your device and may be included in your iCloud backup if you have it turned on. This data is never sent to us and is deleted if you uninstall the app.",
     "networkTitle": "Network access",
-    "networkBody": "The store handles billing. Optional ad measurement connects to Meta. You can change your choice here.",
+    "networkBody": "The store handles billing. Optional ad measurement connects to Meta. You can change your choice here. Android sends offer views, clicks and discounted purchases to Firebase once per installation without account or payment details.",
     "networkBody_ios": "The store handles billing. Optional ad measurement connects to Meta. You can change your choice here.",
     "accountsTitle": "Accounts and identifiers",
     "accountsBody": "No account is required. With your permission, Meta may use technical identifiers to attribute installs.",

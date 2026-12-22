@@ -23,7 +23,7 @@ import { Ionicons } from '@expo/vector-icons';
 
 import { useLoyaltyPrompt } from '@/hooks/use-loyalty-prompt';
 import { useThemeColors } from '@/hooks/use-theme-colors';
-import { Spacing, Typography, Radius } from '@/constants/theme';
+import { Spacing, Typography, Radius, FontFamily } from '@/constants/theme';
 import * as playerController from '@/lib/audio/playerController';
 import * as haptics from '@/lib/haptics';
 import { useSettingsStore } from '@/stores/settingsStore';
@@ -66,7 +66,7 @@ export default function HomeScreen() {
   const artwork = useArtwork();
   const isPremium = useIsPremium();
   const premiumReady = usePremiumReady();
-  useLoyaltyPrompt(premiumReady && hasSeenOnboarding && !isPremium);
+  const loyalty = useLoyaltyPrompt(premiumReady && hasSeenOnboarding && !isPremium);
   const miniPlayerInset = useMiniPlayerInset();
   const isPresetPlaying = useIsPresetPlaying();
   const [showAllFavorites, setShowAllFavorites] = useState(false);
@@ -195,6 +195,28 @@ export default function HomeScreen() {
     <SafeAreaView edges={['top', 'left', 'right']}
       style={[styles.container, { backgroundColor: colors.background }]}
     >
+      {loyalty && (
+        <View style={[contentColumn, { paddingHorizontal: 16, paddingVertical: 6 }]}>
+          <TouchableOpacity
+            accessibilityRole="button"
+            accessibilityLabel={t('paywall.offerTitle') + '. ' + t('paywall.offerTerms', {
+              first: loyalty.price, renewal: loyalty.renewal,
+            })}
+            onLayout={loyalty.onLayout}
+            onPress={loyalty.onPress}
+            style={[styles.offerButton, { backgroundColor: colors.accent }]}
+          >
+            <Ionicons name="pricetag" size={19} color={colors.background} />
+            <Text style={{ flex: 1, fontFamily: FontFamily.semibold, fontSize: 15, color: colors.background }}>
+              {t('paywall.offerTitle')}
+            </Text>
+            <Text style={{ fontFamily: FontFamily.priceSemibold, fontSize: 15, color: colors.background }}>
+              {loyalty.price}
+            </Text>
+            <Ionicons name="chevron-forward" size={17} color={colors.background} />
+          </TouchableOpacity>
+        </View>
+      )}
       <ScrollView
         style={styles.scrollView}
         contentContainerStyle={[
@@ -394,6 +416,10 @@ export default function HomeScreen() {
 }
 
 const styles = StyleSheet.create({
+  offerButton: {
+    flexDirection: 'row', alignItems: 'center', gap: 9, minHeight: 48,
+    borderRadius: 16, paddingHorizontal: 14, paddingVertical: 10,
+  },
   container: {
     flex: 1,
   },

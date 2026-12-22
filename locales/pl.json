@@ -240,7 +240,7 @@
     "dataBody": "Twoje ulubione, zapisane miksy i preferencje (motyw, język, głośność, ustawienia dostępności) są zapisywane lokalnie na urządzeniu. Kopia zapasowa w chmurze Androida jest wyłączona. Te dane nigdy nie trafiają do nas ani do nikogo innego i znikają po odinstalowaniu aplikacji lub użyciu opcji Zresetuj dane w Ustawieniach.",
     "dataBody_ios": "Ulubione, zapisane miksy i preferencje (motyw, język, głośność, dostępność) są przechowywane lokalnie na urządzeniu i mogą trafić do kopii zapasowej iCloud, jeśli jest włączona. Te dane nigdy nie są do nas wysyłane i są usuwane po odinstalowaniu aplikacji.",
     "networkTitle": "Dostęp do sieci",
-    "networkBody": "Płatności obsługuje sklep. Opcjonalny pomiar reklam łączy się z Meta.",
+    "networkBody": "Płatności obsługuje sklep. Opcjonalny pomiar reklam łączy się z Meta. Android wysyła do Firebase wyświetlenia oferty, kliknięcia i zakupy ze zniżką raz na instalację, bez danych konta i płatności.",
     "networkBody_ios": "Płatności obsługuje sklep. Opcjonalny pomiar reklam łączy się z Meta.",
     "accountsTitle": "Konta i identyfikatory",
     "accountsBody": "Konto nie jest wymagane. Za Twoją zgodą Meta może używać identyfikatorów technicznych.",

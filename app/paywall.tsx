@@ -54,6 +54,7 @@ import { upper, formatPercent } from '@/lib/upper';
 import { useIsPremium, usePremiumStore } from '@/stores/premiumStore';
 import { useToastStore } from '@/stores/toastStore';
 import * as haptics from '@/lib/haptics';
+import { offerCheckout } from '@/lib/offerMetrics';
 import { setPurchaseIntent } from '@/lib/meta-measurement';
 import * as playerController from '@/lib/audio/playerController';
 import { useAudioStore } from '@/stores/audioStore';
@@ -131,7 +132,7 @@ export default function PaywallScreen() {
   const { t } = useTranslation();
   const router = useRouter();
   const navigation = useNavigation();
-  const params = useLocalSearchParams<{ onboarding?: string; offer?: string }>();
+  const params = useLocalSearchParams<{ onboarding?: string; offer?: string; origin?: string }>();
   const isOnboarding = params.onboarding === '1';
   const insets = useSafeAreaInsets();
   const colors = useThemeColors();
@@ -343,6 +344,9 @@ export default function PaywallScreen() {
         if (!navigation.isFocused()) return;
         token = current.offerToken;
       }
+      if (Platform.OS === 'android') {
+        await offerCheckout(plan.renewal ? params.origin || 'other' : undefined);
+      }
       setPurchaseIntent({
         sku: plan.sku, trial: plan.hasTrial, amount: plan.amount, currency: plan.currency,
         variant: discount ? 'offer' : 'standard',
@@ -368,6 +372,7 @@ export default function PaywallScreen() {
         });
       }
     } catch (e) {
+      if (Platform.OS === 'android') void offerCheckout();
       purchaseInitiated.current = false;
       if ((e as { code?: string })?.code !== ErrorCode.UserCancelled) {
         showToast(t('paywall.error'), 'error');

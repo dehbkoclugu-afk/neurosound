@@ -240,7 +240,7 @@
     "dataBody": "Favorit, mix tersimpan, dan preferensimu (tema, bahasa, volume, pengaturan aksesibilitas) disimpan secara lokal di perangkatmu. Cadangan cloud Android dinonaktifkan. Data ini tidak pernah dikirim kepada kami atau siapa pun, dan terhapus saat kamu mencopot aplikasi atau memakai Atur ulang data di Pengaturan.",
     "dataBody_ios": "Favorit, mix tersimpan, dan preferensi (tema, bahasa, volume, aksesibilitas) disimpan secara lokal di perangkat dan dapat ikut dalam cadangan iCloud jika diaktifkan. Data ini tidak pernah dikirim kepada kami dan dihapus jika Anda menghapus aplikasi.",
     "networkTitle": "Akses jaringan",
-    "networkBody": "Pembayaran ditangani oleh toko aplikasi. Pengukuran iklan opsional terhubung ke Meta.",
+    "networkBody": "Pembayaran ditangani oleh toko aplikasi. Pengukuran iklan opsional terhubung ke Meta. Android mengirim tayangan penawaran, klik dan pembelian diskon ke Firebase sekali per instalasi tanpa rincian akun atau pembayaran.",
     "networkBody_ios": "Pembayaran ditangani oleh toko aplikasi. Pengukuran iklan opsional terhubung ke Meta.",
     "accountsTitle": "Akun dan pengenal",
     "accountsBody": "Akun tidak diperlukan. Dengan izin Anda, Meta dapat menggunakan pengenal teknis.",

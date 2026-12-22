@@ -240,7 +240,7 @@
     "dataBody": "Dina favoriter, sparade mixar och inställningar (tema, språk, volym, tillgänglighetsval) sparas lokalt på din enhet. Androids molnsäkerhetskopiering är avstängd. Uppgifterna skickas aldrig till oss eller någon annan och försvinner om du avinstallerar appen eller använder Nollställ data i inställningarna.",
     "dataBody_ios": "Dina favoriter, sparade mixar och inställningar (tema, språk, volym, tillgänglighet) sparas lokalt på enheten och kan ingå i din iCloud-säkerhetskopia om den är påslagen. Uppgifterna skickas aldrig till oss och raderas om du avinstallerar appen.",
     "networkTitle": "Nätverksåtkomst",
-    "networkBody": "Butiken hanterar betalningar. Den valfria annonsmätningen ansluter till Meta.",
+    "networkBody": "Butiken hanterar betalningar. Den valfria annonsmätningen ansluter till Meta. Android skickar visningar, klick och rabattköp till Firebase en gång per installation utan konto- eller betalningsuppgifter.",
     "networkBody_ios": "Butiken hanterar betalningar. Den valfria annonsmätningen ansluter till Meta.",
     "accountsTitle": "Konton och identifierare",
     "accountsBody": "Inget konto krävs. Meta kan använda tekniska identifierare med ditt tillstånd.",

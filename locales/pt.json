@@ -240,7 +240,7 @@
     "dataBody": "Favoritos, mixagens e ajustes ficam armazenados localmente. O backup em nuvem do Android está desativado. Os dados não são enviados para nós nem para terceiros e são apagados ao desinstalar ou redefinir o app.",
     "dataBody_ios": "Seus favoritos, mixes salvos e preferências (tema, idioma, volume, acessibilidade) ficam salvos localmente no dispositivo e podem ser incluídos no backup do iCloud, se estiver ativado. Esses dados nunca são enviados para nós e são apagados se você desinstalar o app.",
     "networkTitle": "Acesso à rede",
-    "networkBody": "A loja processa os pagamentos. A medição opcional se conecta à Meta.",
+    "networkBody": "A loja processa os pagamentos. A medição opcional se conecta à Meta. O Android envia ao Firebase visualizações, cliques e compras com desconto uma vez por instalação, sem dados de conta ou pagamento.",
     "networkBody_ios": "A loja processa os pagamentos. A medição opcional se conecta à Meta.",
     "accountsTitle": "Contas e identificadores",
     "accountsBody": "Nenhuma conta é necessária. Com sua permissão, a Meta pode usar identificadores técnicos.",

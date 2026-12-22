@@ -19,6 +19,7 @@ import {
 import { rememberFirstOpen } from '@/lib/loyaltyEligibility';
 import i18n from '@/i18n';
 import { ALL_SKUS } from '@/lib/premium';
+import { flushOffers, offerCheckout, offerPurchased } from '@/lib/offerMetrics';
 import { logPurchaseEvent } from '@/lib/meta-measurement';
 import { recordPurchase, startRevenueCat } from '@/lib/revenuecat';
 import { usePremiumStore } from '@/stores/premiumStore';
@@ -42,7 +43,8 @@ export async function syncPremium(): Promise<boolean> {
           ('isAcknowledgedAndroid' in p && p.isAcknowledgedAndroid === false)
       )
       .map((purchase) =>
-        recordPurchase(purchase.productId)
+        Promise.resolve(Platform.OS === 'android' ? offerPurchased(purchase) : undefined)
+          .then(() => recordPurchase(purchase.productId))
           .then(() => finishTransaction({ purchase, isConsumable: false }))
           .catch(() => {})
       )
@@ -75,6 +77,7 @@ function PremiumSyncNative() {
       }
       if (!isPremiumPurchase(purchase)) return;
       usePremiumStore.getState().setOwned(true);
+      if (Platform.OS === 'android') void offerPurchased(purchase);
       logPurchaseEvent(purchase.productId);
       // RevenueCat has to see an iOS transaction before it is finished.
       recordPurchase(purchase.productId)
@@ -82,6 +85,7 @@ function PremiumSyncNative() {
         .catch(() => {});
     },
     onPurchaseError: (error) => {
+      if (Platform.OS === 'android') void offerCheckout();
       if (error?.code === ErrorCode.UserCancelled) return;
       useToastStore.getState().show(i18n.t('paywall.error'), 'error');
     },
@@ -90,6 +94,7 @@ function PremiumSyncNative() {
   useEffect(() => {
     usePremiumStore.getState().setConnected(connected);
     // Offline or Play unavailable: keep the cached entitlement as it is.
+    void flushOffers();
     if (connected) syncPremium().catch(() => {});
   }, [connected]);
 
