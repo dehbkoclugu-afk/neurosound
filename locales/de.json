@@ -240,7 +240,7 @@
     "dataBody": "Deine Favoriten, Mixe und Einstellungen werden lokal auf deinem Gerät gespeichert. Android-Cloud-Backups sind deaktiviert. Die Daten werden weder an uns noch an Dritte gesendet und beim Deinstallieren oder Zurücksetzen gelöscht.",
     "dataBody_ios": "Deine Favoriten, gespeicherten Mixe und Einstellungen (Design, Sprache, Lautstärke, Bedienungshilfen) werden lokal auf deinem Gerät gespeichert und können in dein iCloud-Backup aufgenommen werden, wenn es aktiviert ist. Diese Daten werden nie an uns gesendet und beim Deinstallieren der App gelöscht.",
     "networkTitle": "Netzwerkzugriff",
-    "networkBody": "Der Store verarbeitet Zahlungen. Die optionale Werbemessung verbindet sich mit Meta.",
+    "networkBody": "Der Store verarbeitet Zahlungen. Die optionale Werbemessung verbindet sich mit Meta. Android sendet Angebotsaufrufe, Klicks und Rabattkäufe einmal pro Installation ohne Konto- oder Zahlungsdaten an Firebase.",
     "networkBody_ios": "Der Store verarbeitet Zahlungen. Die optionale Werbemessung verbindet sich mit Meta.",
     "accountsTitle": "Konten und Kennungen",
     "accountsBody": "Ein Konto ist nicht erforderlich. Meta kann mit deiner Zustimmung technische Kennungen verwenden.",

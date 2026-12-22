@@ -41,3 +41,12 @@ change(p, 'const iapConnected = usePremiumStore((s) => s.connected);','const iap
 change(p, 'eligibleForOffer()', "Promise.resolve(params.offer === '1')")
 change(p, '[iapConnected, retryTick, isOnboarding]', '[iapConnected, retryTick, isOnboarding, params.offer]')
 
+
+h='hooks/use-loyalty-prompt.ts'
+mock=Path(p).read_text().split("const ErrorCode = { UserCancelled: 'cancel' };")[1].split("const iapConnected = true;")[0]
+mock=mock[mock.index('function fetchProducts'):].split("\n}\n",1)[0]+"\n}\n"
+change(h, "import { fetchProducts } from 'expo-iap';", mock)
+change(h, 'const connected = usePremiumStore(s => s.connected);','const connected = true;')
+change(h, 'await eligibleForOffer()', 'true')
+change(h, 'let shown = false;', 'let shown = true;')
+change('lib/offerMetrics.ts', 'if (sending.has(event)) return;', 'return;')

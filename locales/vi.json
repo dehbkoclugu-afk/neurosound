@@ -240,7 +240,7 @@
     "dataBody": "Mục yêu thích, bản trộn đã lưu và tùy chọn của bạn (chủ đề, ngôn ngữ, âm lượng, cài đặt trợ năng) được lưu ngay trên thiết bị. Sao lưu đám mây của Android đã bị tắt. Dữ liệu này không bao giờ được gửi cho chúng tôi hay bất kỳ ai, và sẽ mất khi bạn gỡ ứng dụng hoặc dùng Đặt lại dữ liệu trong Cài đặt.",
     "dataBody_ios": "Mục yêu thích, bản phối đã lưu và tùy chọn (giao diện, ngôn ngữ, âm lượng, trợ năng) được lưu cục bộ trên thiết bị và có thể nằm trong bản sao lưu iCloud nếu bạn bật tính năng này. Dữ liệu này không bao giờ được gửi cho chúng tôi và sẽ bị xóa khi bạn gỡ ứng dụng.",
     "networkTitle": "Truy cập mạng",
-    "networkBody": "Cửa hàng xử lý thanh toán. Tính năng đo lường quảng cáo tùy chọn sẽ kết nối với Meta.",
+    "networkBody": "Cửa hàng xử lý thanh toán. Tính năng đo lường quảng cáo tùy chọn sẽ kết nối với Meta. Android gửi lượt xem, nhấp và mua ưu đãi đến Firebase một lần mỗi lượt cài đặt, không gồm thông tin tài khoản hay thanh toán.",
     "networkBody_ios": "Cửa hàng xử lý thanh toán. Tính năng đo lường quảng cáo tùy chọn sẽ kết nối với Meta.",
     "accountsTitle": "Tài khoản và định danh",
     "accountsBody": "Không cần tài khoản. Meta có thể dùng mã định danh kỹ thuật khi bạn đồng ý.",

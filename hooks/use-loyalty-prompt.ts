@@ -1,4 +1,5 @@
-import { useEffect } from 'react';
+import { homeOffer } from '@/lib/offerMetrics';
+import { useEffect, useState } from 'react';
 import { Alert, AppState, Platform } from 'react-native';
 import { useIsFocused } from '@react-navigation/native';
 import AsyncStorage from '@react-native-async-storage/async-storage';
@@ -20,14 +21,31 @@ export function useLoyaltyPrompt(ready: boolean) {
   const playing = useAudioStore(s => s.isPlaying || s.isMixerPlaying);
   const router = useRouter();
   const { t } = useTranslation();
+  const [active, setActive] = useState(AppState.currentState === 'active');
+  const [offer, setOffer] = useState<ReturnType<typeof halfPrice>>();
+  const enabled = Platform.OS === 'android' && active && focused && ready && connected;
   useEffect(() => {
-    if (Platform.OS !== 'android' || shown || !ready || !focused || !connected || playing) return;
+    const listener = AppState.addEventListener('change', state => setActive(state === 'active'));
+    return () => listener.remove();
+  }, []);
+
+  useEffect(() => {
+    if (!enabled) { setOffer(undefined); return; }
     let cancelled = false;
     const check = async () => {
-      if (await AsyncStorage.getItem(promptKey) || !(await eligibleForOffer())) return;
+      if (!(await eligibleForOffer()) || cancelled) return;
       const products = await fetchProducts({ skus: [PREMIUM_SKUS.yearly], type: 'subs' });
-      const offer = products?.map(halfPrice).find(Boolean);
-      if (!offer || cancelled || shown || AppState.currentState !== 'active') return;
+      if (!cancelled) setOffer(products?.map(halfPrice).find(Boolean));
+    };
+    void check().catch(() => {});
+    return () => { cancelled = true; };
+  }, [enabled]);
+
+  useEffect(() => {
+    if (!enabled || !offer || playing || shown) return;
+    let cancelled = false;
+    const prompt = async () => {
+      if (await AsyncStorage.getItem(promptKey) || cancelled || shown || AppState.currentState !== 'active') return;
       shown = true;
       Alert.alert(
         '852Hz Premium · ' + t('paywall.offerTitle'),
@@ -35,13 +53,25 @@ export function useLoyaltyPrompt(ready: boolean) {
         [
           { text: t('common.close'), style: 'cancel' },
           { text: t('paywall.cta'), onPress: () => {
-            if (!cancelled) router.push({ pathname: '/paywall', params: { offer: '1' } });
+            if (!cancelled) router.push({ pathname: '/paywall', params: { offer: '1', origin: 'popup' } });
           } },
         ], { cancelable: true },
       );
       await AsyncStorage.setItem(promptKey, '1');
     };
-    const timer = setTimeout(() => { void check().catch(() => {}); }, 3500);
+    const timer = setTimeout(() => { void prompt().catch(() => {}); }, 3500);
     return () => { cancelled = true; clearTimeout(timer); };
-  }, [ready, focused, connected, playing, router, t]);
+  }, [enabled, offer, playing, router, t]);
+
+  if (!enabled || !offer) return;
+  return {
+    ...offer,
+    onLayout: () => { void homeOffer(); },
+    onPress: () => {
+      shown = true;
+      void AsyncStorage.setItem(promptKey, '1').catch(() => {});
+      void homeOffer(true);
+      router.push({ pathname: '/paywall', params: { offer: '1', origin: 'home' } });
+    },
+  };
 }

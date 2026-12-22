@@ -240,7 +240,7 @@
     "dataBody": "Favoritele, mixurile salvate și preferințele tale (temă, limbă, volum, setări de accesibilitate) sunt păstrate local pe dispozitiv. Copia de rezervă în cloud a Android este dezactivată. Aceste date nu ajung niciodată la noi sau la altcineva și dispar dacă dezinstalezi aplicația sau folosești Resetează datele în Setări.",
     "dataBody_ios": "Favoritele, mixurile salvate și preferințele (temă, limbă, volum, accesibilitate) sunt stocate local pe dispozitiv și pot fi incluse în backupul iCloud, dacă este activat. Aceste date nu ne sunt trimise niciodată și sunt șterse dacă dezinstalezi aplicația.",
     "networkTitle": "Acces la rețea",
-    "networkBody": "Magazinul procesează plățile. Măsurarea opțională se conectează la Meta.",
+    "networkBody": "Magazinul procesează plățile. Măsurarea opțională se conectează la Meta. Android trimite la Firebase afișările ofertei, clicurile și cumpărăturile cu reducere o dată pe instalare, fără date de cont sau de plată.",
     "networkBody_ios": "Magazinul procesează plățile. Măsurarea opțională se conectează la Meta.",
     "accountsTitle": "Conturi și identificatori",
     "accountsBody": "Nu ai nevoie de cont. Meta poate folosi identificatori tehnici cu acordul tău.",

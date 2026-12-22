@@ -240,7 +240,7 @@
     "dataBody": "Vos favoris, mix et réglages sont stockés localement. La sauvegarde cloud Android est désactivée. Les données ne nous sont pas envoyées, ni à des tiers, et sont supprimées lors de la désinstallation ou de la réinitialisation.",
     "dataBody_ios": "Vos favoris, mix enregistrés et préférences (thème, langue, volume, accessibilité) sont stockés localement sur votre appareil et peuvent être inclus dans votre sauvegarde iCloud si elle est activée. Ces données ne nous sont jamais envoyées et sont supprimées si vous désinstallez l’app.",
     "networkTitle": "Accès au réseau",
-    "networkBody": "La boutique traite les paiements. La mesure publicitaire facultative communique avec Meta.",
+    "networkBody": "La boutique traite les paiements. La mesure publicitaire facultative communique avec Meta. Android envoie à Firebase les vues, clics et achats en promotion une fois par installation, sans données de compte ni de paiement.",
     "networkBody_ios": "La boutique traite les paiements. La mesure publicitaire facultative communique avec Meta.",
     "accountsTitle": "Comptes et identifiants",
     "accountsBody": "Aucun compte requis. Avec votre accord, Meta peut utiliser des identifiants techniques.",

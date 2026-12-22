@@ -240,7 +240,7 @@
     "dataBody": "Je favorieten, opgeslagen mixen en voorkeuren (thema, taal, volume, toegankelijkheidsinstellingen) worden lokaal op je toestel bewaard. De cloudback-up van Android staat uit. Deze gegevens gaan nooit naar ons of naar iemand anders en verdwijnen als je de app verwijdert of Gegevens wissen gebruikt in Instellingen.",
     "dataBody_ios": "Je favorieten, opgeslagen mixen en voorkeuren (thema, taal, volume, toegankelijkheid) worden lokaal op je apparaat bewaard en kunnen in je iCloud-reservekopie terechtkomen als die aanstaat. Deze gegevens worden nooit naar ons gestuurd en worden verwijderd als je de app verwijdert.",
     "networkTitle": "Netwerktoegang",
-    "networkBody": "De winkel verwerkt betalingen. Optionele advertentiemeting maakt verbinding met Meta.",
+    "networkBody": "De winkel verwerkt betalingen. Optionele advertentiemeting maakt verbinding met Meta. Android stuurt weergaven, klikken en aankopen met korting eenmaal per installatie naar Firebase zonder account- of betaalgegevens.",
     "networkBody_ios": "De winkel verwerkt betalingen. Optionele advertentiemeting maakt verbinding met Meta.",
     "accountsTitle": "Accounts en identificatoren",
     "accountsBody": "Een account is niet nodig. Met je toestemming kan Meta technische identificatiegegevens gebruiken.",

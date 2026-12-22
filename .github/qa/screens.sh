@@ -7,6 +7,24 @@ adb shell wm density 420
 adb shell cmd uimode night yes
 adb logcat -c
 trap 'adb logcat -d -s ReactNativeJS:E AndroidRuntime:E | tail -80' EXIT
+adb shell am start -W -n "$pkg/.MainActivity"
+sleep 10
+adb exec-out screencap -p > shots/home.png
+adb shell uiautomator dump /sdcard/home.xml
+adb pull /sdcard/home.xml shots/home.xml
+coords=$(python3 - <<'PY'
+import re,xml.etree.ElementTree as ET
+button=next(n for n in ET.parse('shots/home.xml').iter('node') if '%50 indirim' in n.get('content-desc',''))
+x,y,r,b=map(int,re.findall(r'\d+',button.get('bounds')))
+print((x+r)//2,(y+b)//2)
+PY
+)
+adb shell input tap $coords
+sleep 4
+adb shell uiautomator dump /sdcard/offer.xml
+adb pull /sdcard/offer.xml shots/offer.xml
+grep -q '250,00' shots/offer.xml
+grep -q '499,99' shots/offer.xml
 for mode in 0 1; do
   adb shell am force-stop "$pkg"
   adb shell am start -W -a android.intent.action.VIEW -d "neurosound://paywall?offer=$mode" -n "$pkg/.MainActivity"

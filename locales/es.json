@@ -240,7 +240,7 @@
     "dataBody": "Tus favoritos, mezclas y preferencias se guardan localmente. La copia de seguridad en la nube de Android está desactivada. Los datos no se envían a nosotros ni a terceros y se eliminan al desinstalar o restablecer la app.",
     "dataBody_ios": "Tus favoritos, mezclas guardadas y preferencias (tema, idioma, volumen, ajustes de accesibilidad) se guardan localmente en tu dispositivo y pueden incluirse en tu copia de seguridad de iCloud si la tienes activada. Estos datos nunca se nos envían y se eliminan si desinstalas la app.",
     "networkTitle": "Acceso a la red",
-    "networkBody": "La tienda procesa los pagos. La medición opcional se conecta a Meta.",
+    "networkBody": "La tienda procesa los pagos. La medición opcional se conecta a Meta. Android envía a Firebase vistas de la oferta, clics y compras con descuento una vez por instalación, sin datos de cuenta ni de pago.",
     "networkBody_ios": "La tienda procesa los pagos. La medición opcional se conecta a Meta.",
     "accountsTitle": "Cuentas e identificadores",
     "accountsBody": "No necesitas una cuenta. Meta puede usar identificadores técnicos con tu permiso.",
