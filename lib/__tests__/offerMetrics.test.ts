@@ -1,6 +1,6 @@
 import type { Purchase } from 'expo-iap';
 import AsyncStorage from '@react-native-async-storage/async-storage';
-import { homeOffer, offerCheckout, offerPurchased } from '../offerMetrics';
+import { trackOffer, homeOffer, offerCheckout, offerPurchased } from '../offerMetrics';
 
 jest.mock('expo-modules-core', () => ({ uuid: { v4: () => 'a'.repeat(32) } }));
 
@@ -47,4 +47,13 @@ test('retry reuses the same document', async () => {
   await homeOffer();
   expect(send).toHaveBeenCalledTimes(2);
   expect(send.mock.calls[0][1].body).toEqual(send.mock.calls[1][1].body);
+});
+
+test('one record per reason with no user or billing payload', async () => {
+  await trackOffer('under_72h');
+  await trackOffer('under_72h');
+  await trackOffer('eligible');
+  expect(purchases()).toEqual(['under_72h', 'eligible']);
+  expect(JSON.parse(String(send.mock.calls[0][1].body)).writes[0].update.fields)
+    .toEqual({ event: { stringValue: 'under_72h' } });
 });

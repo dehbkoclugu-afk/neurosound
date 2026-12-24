@@ -8,7 +8,13 @@ import { PREMIUM_SKUS } from './premium';
 const prefix = '852hz.metrics.' + OFFER_ID + '.';
 const intent = prefix + 'intent';
 const database = 'projects/cey-studios-traffic/databases/(default)/documents';
-const events = ['home_seen', 'home_click', 'home_purchase', 'popup_purchase', 'other_purchase'] as const;
+const diagnostics = [
+  'offer_checked', 'age_passed', 'eligible', 'play_offer', 'price_valid', 'popup_seen',
+  'under_72h', 'missing_age', 'owned_access', 'legacy_access', 'active_access', 'store_access', 'pending_payment',
+  'play_offline', 'rc_error', 'ownership_error', 'product_error', 'not_ready', 'check_error',
+  'missing_yearly', 'missing_offer', 'missing_base', 'bad_token', 'bad_phases', 'bad_recurrence', 'bad_renewal', 'bad_currency', 'bad_price',
+] as const;
+const events = [...diagnostics, 'home_seen', 'home_click', 'home_purchase', 'popup_purchase', 'other_purchase'] as const;
 type Metric = typeof events[number];
 const sending = new Set<Metric>();
 let queue = Promise.resolve();
@@ -53,6 +59,10 @@ async function record(event: Metric, retryOnly = false) {
 export function flushOffers() {
   if (Platform.OS !== 'android') return;
   return serialize(async () => { for (const event of events) await record(event, true); });
+}
+
+export function trackOffer(event: typeof diagnostics[number]) {
+  return serialize(() => record(event));
 }
 
 export function homeOffer(clicked = false) {

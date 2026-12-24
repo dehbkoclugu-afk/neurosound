@@ -25,35 +25,48 @@ export function normalOffer(offers: Offer[], period: string) {
   }) ?? valid.find(o => !o.offerId && o.pricingPhases.pricingPhaseList.length === 1);
 }
 
-export function halfPrice(product: {id: string; subscriptionOfferDetailsAndroid?: unknown}) {
-  if (product.id !== PREMIUM_SKUS.yearly) return;
-  const offers = (product.subscriptionOfferDetailsAndroid ?? []) as Offer[];
-  const base = offers.find(o => !o.offerId && !o.installmentPlanDetails &&
-    o.pricingPhases.pricingPhaseList.length === 1 &&
-    o.pricingPhases.pricingPhaseList[0].billingPeriod === 'P1Y' &&
-    o.pricingPhases.pricingPhaseList[0].recurrenceMode === 1);
-  if (!base) return;
-  const full = base.pricingPhases.pricingPhaseList[0];
-  const offer = offers.find(o => o.offerId === OFFER_ID && o.basePlanId === base.basePlanId);
-  if (!offer?.offerToken || offer.installmentPlanDetails) return;
-  const phases = offer.pricingPhases.pricingPhaseList;
-  if (phases.length !== 2) return;
+type AnnualProduct = { id: string; subscriptionOfferDetailsAndroid?: unknown };
+
+export function inspectPrice(product?: AnnualProduct) {
+  if (product?.id !== PREMIUM_SKUS.yearly) return 'missing_yearly';
+  const offers = product.subscriptionOfferDetailsAndroid;
+  if (!Array.isArray(offers)) return 'missing_offer';
+  const offer = (offers as Offer[]).find(o => o?.offerId === OFFER_ID);
+  if (!offer) return 'missing_offer';
+  if (!offer.offerToken?.trim() || offer.installmentPlanDetails) return 'bad_token';
+  const base = (offers as Offer[]).find(o => o && !o.offerId && !o.installmentPlanDetails &&
+    o.basePlanId === offer.basePlanId && o.basePlanId === 'yearly' &&
+    o.pricingPhases?.pricingPhaseList?.length === 1);
+  const full = base?.pricingPhases.pricingPhaseList[0];
+  if (!full || full.billingPeriod !== 'P1Y' || full.recurrenceMode !== 1) return 'missing_base';
+  const phases = offer.pricingPhases?.pricingPhaseList;
+  if (phases?.length !== 2) return 'bad_phases';
   const [first, renewal] = phases;
+  if (first?.billingPeriod !== 'P1Y' || renewal?.billingPeriod !== 'P1Y') return 'bad_phases';
+  // One discounted year, followed by an indefinitely recurring full-price year.
+  const once = first.recurrenceMode === 3 && first.billingCycleCount === 0;
+  const oneCycle = first.recurrenceMode === 2 && first.billingCycleCount === 1;
+  if (!once && !oneCycle) return 'bad_recurrence';
+  if (renewal.recurrenceMode !== 1 || renewal.priceAmountMicros !== full.priceAmountMicros)
+    return 'bad_renewal';
   const currency = full.priceCurrencyCode;
+  if (!/^[A-Z]{3}$/.test(currency) || first.priceCurrencyCode !== currency ||
+      renewal.priceCurrencyCode !== currency) return 'bad_currency';
   const amount = Number(first.priceAmountMicros);
   const regular = Number(full.priceAmountMicros);
-  if (!/^[A-Z]{3}$/.test(currency) || !Number.isSafeInteger(amount) ||
-      !Number.isSafeInteger(regular) || amount <= 0 || amount >= regular ||
-      !first.formattedPrice || !renewal.formattedPrice ||
-      first.billingPeriod !== 'P1Y' || first.billingCycleCount !== 1 ||
-      first.recurrenceMode !== 2 || renewal.billingPeriod !== 'P1Y' ||
-      renewal.recurrenceMode !== 1 || renewal.priceAmountMicros !== full.priceAmountMicros ||
-      first.priceCurrencyCode !== currency || renewal.priceCurrencyCode !== currency) return;
+  if (!Number.isSafeInteger(amount) || !Number.isSafeInteger(regular) ||
+      amount <= 0 || amount >= regular || !first.formattedPrice || !renewal.formattedPrice)
+    return 'bad_price';
   const digits = new Intl.NumberFormat('en', { style: 'currency', currency })
     .resolvedOptions().maximumFractionDigits ?? 2;
-  if (Math.abs(2 * amount - regular) > 10 ** (6 - digits)) return;
+  if (Math.abs(2 * amount - regular) > 10 ** (6 - digits)) return 'bad_price';
   return {
     sku: product.id, offerToken: offer.offerToken, price: first.formattedPrice,
     renewal: renewal.formattedPrice, currency, amount: amount / 1e6, hasTrial: false as const,
   };
+}
+
+export function halfPrice(product: AnnualProduct) {
+  const result = inspectPrice(product);
+  return typeof result === 'string' ? undefined : result;
 }

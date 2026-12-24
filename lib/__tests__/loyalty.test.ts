@@ -1,12 +1,12 @@
 import type { ProductSubscriptionAndroidOfferDetails as Offer } from 'expo-iap';
-import { AGE_MS, OFFER_ID, halfPrice, normalOffer, oldEnough } from '../loyalty';
+import { inspectPrice, AGE_MS, OFFER_ID, halfPrice, normalOffer, oldEnough } from '../loyalty';
 
 const phase = {
   billingCycleCount: 0, recurrenceMode: 1, priceCurrencyCode: 'TRY',
   billingPeriod: 'P1Y', priceAmountMicros: '999990000', formattedPrice: '999,99',
 };
 const base: Offer = {
-  basePlanId: 'annual', offerToken: 'base', offerTags: [],
+  basePlanId: 'yearly', offerToken: 'base', offerTags: [],
   pricingPhases: { pricingPhaseList: [phase] },
 };
 const first = { ...phase, billingCycleCount: 1, recurrenceMode: 2,
@@ -46,7 +46,7 @@ it('rejects free, wrong amount, currency, duration and recurrence', () => {
   for (const patch of [
     { priceAmountMicros: '0' }, { priceAmountMicros: '600000000' },
     { priceCurrencyCode: 'EUR' }, { billingPeriod: 'P1M' },
-    { billingCycleCount: 2 }, { recurrenceMode: 1 },
+    { billingCycleCount: 2 }, { recurrenceMode: 3 }, { billingCycleCount: 0 }, { recurrenceMode: 1 },
   ]) {
     expect(halfPrice(product(base, { ...sale,
       pricingPhases: { pricingPhaseList: [{ ...first, ...patch }, phase] },
@@ -57,4 +57,24 @@ it('rejects a renewal that differs from the base price', () => {
   expect(halfPrice(product(base, { ...sale, pricingPhases: {
     pricingPhaseList: [first, { ...phase, priceAmountMicros: '1000000000' }],
   } }))).toBeUndefined();
+});
+
+it('accepts a single charge followed by annual renewals alongside an unused trial', () => {
+  const oneTime = { ...first, billingCycleCount: 0, recurrenceMode: 3 };
+  const single = { ...sale, pricingPhases: { pricingPhaseList: [oneTime, phase] } };
+  expect(halfPrice(product(base, trial, single))).toEqual(halfPrice(product(base, sale)));
+  expect(normalOffer([base, trial, single], 'P1Y')).toBe(trial);
+  expect(inspectPrice(product(base, trial))).toBe('missing_offer');
+  expect(inspectPrice(product(single))).toBe('missing_base');
+  expect(inspectPrice(product(base, { ...single, pricingPhases: { pricingPhaseList: [oneTime] } })))
+    .toBe('bad_phases');
+  for (const [patch, reason] of [
+    [{ billingCycleCount: 1 }, 'bad_recurrence'],
+    [{ priceAmountMicros: '20000000' }, 'bad_price'],
+    [{ priceCurrencyCode: 'USD' }, 'bad_currency'],
+  ] as const) {
+    expect(inspectPrice(product(base, { ...single, pricingPhases: {
+      pricingPhaseList: [{ ...oneTime, ...patch }, phase],
+    } }))).toBe(reason);
+  }
 });

@@ -1,4 +1,4 @@
-import { eligibleForOffer } from '../loyaltyEligibility';
+import { eligibleForOffer, inspectEligibility } from '../loyaltyEligibility';
 import { AGE_MS } from '../loyalty';
 
 const mockInfo = jest.fn();
@@ -49,10 +49,33 @@ it('excludes legacy, owned and pending purchases', async () => {
   expect(await eligibleForOffer()).toBe(false);
 });
 it('fails closed on store or observer errors', async () => {
-  mockInfo.mockRejectedValueOnce(new Error('offline'));
+  mockInfo.mockRejectedValue(new Error('offline'));
   expect(await eligibleForOffer()).toBe(false);
-  mockOwned.mockRejectedValueOnce(new Error('offline'));
+  mockInfo.mockResolvedValue(customer);
+  mockOwned.mockRejectedValue(new Error('offline'));
   expect(await eligibleForOffer()).toBe(false);
+  mockInfo.mockResolvedValue(customer);
+  mockOwned.mockResolvedValue([]);
   mockPremium.mockReturnValueOnce({ connected: false, hasHydrated: true });
   expect(await eligibleForOffer()).toBe(false);
+});
+
+it('allows unused trial eligibility but excludes a running trial', async () => {
+  mockInfo.mockResolvedValue({ ...customer, allPurchasedProductIdentifiers: [] });
+  expect(await inspectEligibility()).toBe('eligible');
+  mockInfo.mockResolvedValue({ ...customer, entitlements: { active: { premium: { periodType: 'TRIAL' } } } });
+  expect(await inspectEligibility()).toBe('active_access');
+});
+it('recovers after temporary RevenueCat and Play errors', async () => {
+  mockInfo.mockRejectedValueOnce(new Error('offline'));
+  mockOwned.mockRejectedValueOnce(new Error('offline'));
+  expect(await inspectEligibility()).toBe('eligible');
+});
+it('distinguishes missing history, waiting and pending payment', async () => {
+  mockInfo.mockResolvedValueOnce({ ...customer, firstSeen: '' });
+  expect(await inspectEligibility()).toBe('missing_age');
+  mockInfo.mockResolvedValueOnce({ ...customer, firstSeen: new Date().toISOString() });
+  expect(await inspectEligibility()).toHaveProperty('waitMs');
+  mockOwned.mockResolvedValueOnce([{ productId: 'premium_yearly', purchaseState: 'pending' }]);
+  expect(await inspectEligibility()).toBe('pending_payment');
 });

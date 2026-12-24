@@ -26,6 +26,7 @@ import { fetchProducts, requestPurchase, ErrorCode } from 'expo-iap';
 import Animated, { FadeIn, ZoomOut } from 'react-native-reanimated';
 
 import { halfPrice, normalOffer } from '@/lib/loyalty';
+import { retryRead } from '@/lib/offerRetry';
 import { eligibleForOffer } from '@/lib/loyaltyEligibility';
 import { useThemeColors } from '@/hooks/use-theme-colors';
 import { useArtwork } from '@/hooks/use-artwork';
@@ -211,8 +212,9 @@ export default function PaywallScreen() {
         clearTimeout(timeout);
       };
     }
+    const subscriptions = () => fetchProducts({ skus: SUBSCRIPTION_SKUS, type: 'subs' });
     Promise.all([
-      fetchProducts({ skus: SUBSCRIPTION_SKUS, type: 'subs' }),
+      Platform.OS === 'android' ? retryRead(subscriptions, 4000, () => cancelled) : subscriptions(),
       fetchProducts({ skus: [PREMIUM_SKUS.lifetime], type: 'in-app' }),
     ])
       .then(async (lists) => {
@@ -225,7 +227,7 @@ export default function PaywallScreen() {
         const offer = !isOnboarding && Platform.OS === 'android'
           ? lists[0]?.map(halfPrice).find(Boolean) : undefined;
         if (offer && await Promise.race([
-          eligibleForOffer(), new Promise<boolean>(resolve => setTimeout(() => resolve(false), 3000)),
+          eligibleForOffer(() => cancelled, 1200), new Promise<boolean>(resolve => setTimeout(() => resolve(false), 6000)),
         ])) {
           if (cancelled) return;
           setDiscount({ key: 'yearly', ...offer });
@@ -331,7 +333,7 @@ export default function PaywallScreen() {
     try {
       let token = plan.offerToken;
       if (plan.renewal) {
-        const fresh = await fetchProducts({ skus: [plan.sku], type: 'subs' });
+        const fresh = await retryRead(() => fetchProducts({ skus: [plan.sku], type: 'subs' }));
         const current = fresh?.map(halfPrice).find(Boolean);
         if (!current || current.price !== plan.price || current.renewal !== plan.renewal ||
             current.currency !== plan.currency || current.amount !== plan.amount ||

@@ -66,7 +66,7 @@ export default function HomeScreen() {
   const artwork = useArtwork();
   const isPremium = useIsPremium();
   const premiumReady = usePremiumReady();
-  const loyalty = useLoyaltyPrompt(premiumReady && hasSeenOnboarding && !isPremium);
+  const loyalty = useLoyaltyPrompt(premiumReady && hasSeenOnboarding);
   const miniPlayerInset = useMiniPlayerInset();
   const isPresetPlaying = useIsPresetPlaying();
   const [showAllFavorites, setShowAllFavorites] = useState(false);

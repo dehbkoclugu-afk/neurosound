@@ -6,7 +6,7 @@
  */
 
 import { useEffect } from 'react';
-import { Platform } from 'react-native';
+import { AppState, Platform } from 'react-native';
 import {
   useIAP,
   getAvailablePurchases,
@@ -68,7 +68,7 @@ function PremiumSyncNative() {
   useEffect(startRevenueCat, []);
   useEffect(() => { void rememberFirstOpen().catch(() => {}); }, []);
 
-  const { connected } = useIAP({
+  const { connected, reconnect } = useIAP({
     onPurchaseSuccess: (purchase) => {
       if (!ALL_SKUS.includes(purchase.productId)) return;
       if (purchase.purchaseState === 'pending') {
@@ -90,6 +90,19 @@ function PremiumSyncNative() {
       useToastStore.getState().show(i18n.t('paywall.error'), 'error');
     },
   });
+
+  useEffect(() => {
+    if (Platform.OS !== 'android') return;
+    const retry = () => { if (!connected && AppState.currentState === 'active') void reconnect(); };
+    const timer = !connected ? setTimeout(retry, 6500) : undefined;
+    const subscription = AppState.addEventListener('change', state => {
+      if (state === 'active') {
+        void flushOffers();
+        retry();
+      }
+    });
+    return () => { clearTimeout(timer); subscription.remove(); };
+  }, [connected, reconnect]);
 
   useEffect(() => {
     usePremiumStore.getState().setConnected(connected);
