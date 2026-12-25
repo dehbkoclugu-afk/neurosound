@@ -37,7 +37,7 @@ jobs:
         run: |
           test ! -e .github/qa/fixtures.py
           grep -F "import { fetchProducts, requestPurchase, ErrorCode } from 'expo-iap'" app/paywall.tsx
-          test "$(node -p "require('./app.json').expo.version")" = "1.0.10"
+          test "$(node -p "require('./app.json').expo.version")" = "1.0.11"
           npx tsc --noEmit
           npm test -- --ci --runInBand
           npx expo lint
@@ -57,6 +57,10 @@ jobs:
           grep -aFq 'home_purchase' "$RUNNER_TEMP/app.bundle"
           grep -aFq 'offer_checked' "$RUNNER_TEMP/app.bundle"
           grep -aFq 'bad_recurrence' "$RUNNER_TEMP/app.bundle"
+          grep -aFq 'play_retry_tap' "$RUNNER_TEMP/app.bundle"
+          unzip -p 852hz.aab 'base/dex/*.dex' > "$RUNNER_TEMP/app.dex"
+          grep -aFq 'recordPlaySetupCode' "$RUNNER_TEMP/app.dex"
+          grep -aFq 'PLAY_SETUP_CODE=' "$RUNNER_TEMP/app.dex"
           ! grep -aFq 'Screenshots only' "$RUNNER_TEMP/app.bundle"
       - uses: actions/upload-artifact@v4
         with:

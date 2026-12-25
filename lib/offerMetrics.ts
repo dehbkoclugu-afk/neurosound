@@ -9,6 +9,13 @@ const prefix = '852hz.metrics.' + OFFER_ID + '.';
 const intent = prefix + 'intent';
 const database = 'projects/cey-studios-traffic/databases/(default)/documents';
 const diagnostics = [
+
+  'billing_network', 'billing_service', 'billing_unavailable', 'billing_disconnected',
+  'billing_timeout', 'billing_unsupported', 'billing_developer', 'billing_error',
+  'billing_cancelled', 'billing_item', 'billing_owned', 'billing_not_owned',
+  'billing_other', 'billing_unknown',
+  'paywall_wait', 'paywall_products_error', 'paywall_products_empty', 'play_retry_tap',
+  'play_retry_ok', 'play_retry_failed', 'play_retry_timeout', 'play_retry_prices',
   'offer_checked', 'age_passed', 'eligible', 'play_offer', 'price_valid', 'popup_seen',
   'under_72h', 'missing_age', 'owned_access', 'legacy_access', 'active_access', 'store_access', 'pending_payment',
   'play_offline', 'rc_error', 'ownership_error', 'product_error', 'not_ready', 'check_error',

@@ -55,7 +55,8 @@ import { upper, formatPercent } from '@/lib/upper';
 import { useIsPremium, usePremiumStore } from '@/stores/premiumStore';
 import { useToastStore } from '@/stores/toastStore';
 import * as haptics from '@/lib/haptics';
-import { offerCheckout } from '@/lib/offerMetrics';
+import { retryPlayConnection } from '@/lib/playConnection';
+import { offerCheckout, trackOffer } from '@/lib/offerMetrics';
 import { setPurchaseIntent } from '@/lib/meta-measurement';
 import * as playerController from '@/lib/audio/playerController';
 import { useAudioStore } from '@/stores/audioStore';
@@ -150,6 +151,23 @@ export default function PaywallScreen() {
   const [width, setWidth] = useState(0);
   const [busy, setBusy] = useState(false);
   const [retryTick, setRetryTick] = useState(0);
+  const [retrying, setRetrying] = useState(false);
+  const manualRetry = useRef(false);
+  const retryPlans = async () => {
+    if (Platform.OS === 'android') {
+      if (retrying || busy) return;
+      manualRetry.current = true;
+      setRetrying(true);
+      setPlans(null);
+      const ok = await retryPlayConnection();
+      setRetrying(false);
+      if (!ok && !usePremiumStore.getState().connected) {
+        setPlans([]);
+        return;
+      }
+    }
+    setRetryTick(n => n + 1);
+  };
   const [closeVisible, setCloseVisible] = useState(!isOnboarding || reduceMotion);
   const purchaseInitiated = useRef(false);
 
@@ -199,13 +217,21 @@ export default function PaywallScreen() {
       setPlans([]);
       return;
     }
+    if (retrying) return;
     let cancelled = false;
     setPlans(null);
     setDiscount(null);
     setSelected('yearly');
     if (!iapConnected) {
+      if (manualRetry.current) {
+        setPlans([]);
+        return;
+      }
       const timeout = setTimeout(() => {
-        if (!cancelled) setPlans([]);
+        if (!cancelled) {
+          if (Platform.OS === 'android') void trackOffer('paywall_wait');
+          setPlans([]);
+        }
       }, 8000);
       return () => {
         cancelled = true;
@@ -215,7 +241,9 @@ export default function PaywallScreen() {
     const subscriptions = () => fetchProducts({ skus: SUBSCRIPTION_SKUS, type: 'subs' });
     Promise.all([
       Platform.OS === 'android' ? retryRead(subscriptions, 4000, () => cancelled) : subscriptions(),
-      fetchProducts({ skus: [PREMIUM_SKUS.lifetime], type: 'in-app' }),
+      Platform.OS === 'android'
+        ? retryRead(() => fetchProducts({ skus: [PREMIUM_SKUS.lifetime], type: 'in-app' }), 4000, () => cancelled)
+        : fetchProducts({ skus: [PREMIUM_SKUS.lifetime], type: 'in-app' }),
     ])
       .then(async (lists) => {
         if (cancelled) return;
@@ -226,26 +254,35 @@ export default function PaywallScreen() {
           .sort((a, b) => PLAN_ORDER.indexOf(a.key) - PLAN_ORDER.indexOf(b.key));
         const offer = !isOnboarding && Platform.OS === 'android'
           ? lists[0]?.map(halfPrice).find(Boolean) : undefined;
-        if (offer && await Promise.race([
+        const showOffer = offer && await Promise.race([
           eligibleForOffer(() => cancelled, 1200), new Promise<boolean>(resolve => setTimeout(() => resolve(false), 6000)),
-        ])) {
+        ]);
+        if (offer && showOffer) {
           if (cancelled) return;
           setDiscount({ key: 'yearly', ...offer });
           setSelected('offer');
         }
         if (cancelled) return;
         setPlans(found);
+        if (Platform.OS === 'android') {
+          if (!found.length && !showOffer) void trackOffer('paywall_products_empty');
+          else if (manualRetry.current && (found.length || showOffer)) void trackOffer('play_retry_prices');
+          manualRetry.current = false;
+        }
         if (found.length && !found.some((p) => p.key === 'yearly')) {
           setSelected(found[0].key);
         }
       })
       .catch(() => {
-        if (!cancelled) setPlans([]);
+        if (!cancelled) {
+          if (Platform.OS === 'android') void trackOffer('paywall_products_error');
+          setPlans([]);
+        }
       });
     return () => {
       cancelled = true;
     };
-  }, [iapConnected, retryTick, isOnboarding]);
+  }, [iapConnected, retryTick, isOnboarding, retrying]);
 
   const togglePreview = (preset: FrequencyPreset) => {
     haptics.select();
@@ -495,7 +532,8 @@ export default function PaywallScreen() {
               </Text>
               {Platform.OS !== 'web' && (
                 <TouchableOpacity
-                  onPress={() => setRetryTick((n) => n + 1)}
+                  onPress={retryPlans}
+                  disabled={retrying || busy}
                   style={styles.restore}
                   accessibilityRole="button"
                 >

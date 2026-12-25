@@ -5,10 +5,11 @@
  * second listener and finish each purchase twice.
  */
 
-import { useEffect } from 'react';
+import { useEffect, useMemo } from 'react';
 import { AppState, Platform } from 'react-native';
 import {
   useIAP,
+  endConnection,
   getAvailablePurchases,
   finishTransaction,
   syncIOS,
@@ -16,6 +17,7 @@ import {
   type Purchase,
 } from 'expo-iap';
 
+import { createPlayConnection, registerPlayRetry, recordSetupFailure } from '@/lib/playConnection';
 import { rememberFirstOpen } from '@/lib/loyaltyEligibility';
 import i18n from '@/i18n';
 import { ALL_SKUS } from '@/lib/premium';
@@ -69,6 +71,7 @@ function PremiumSyncNative() {
   useEffect(() => { void rememberFirstOpen().catch(() => {}); }, []);
 
   const { connected, reconnect } = useIAP({
+    onError: Platform.OS === 'android' ? recordSetupFailure : undefined,
     onPurchaseSuccess: (purchase) => {
       if (!ALL_SKUS.includes(purchase.productId)) return;
       if (purchase.purchaseState === 'pending') {
@@ -91,9 +94,17 @@ function PremiumSyncNative() {
     },
   });
 
+  const connect = useMemo(() => createPlayConnection(endConnection, reconnect, ok => {
+    usePremiumStore.getState().setConnected(ok);
+  }), [reconnect]);
+
+  useEffect(() => {
+    if (Platform.OS === 'android') return registerPlayRetry(() => connect(true));
+  }, [connect]);
+
   useEffect(() => {
     if (Platform.OS !== 'android') return;
-    const retry = () => { if (!connected && AppState.currentState === 'active') void reconnect(); };
+    const retry = () => { if (!connected && AppState.currentState === 'active') void connect(false); };
     const timer = !connected ? setTimeout(retry, 6500) : undefined;
     const subscription = AppState.addEventListener('change', state => {
       if (state === 'active') {
@@ -102,7 +113,7 @@ function PremiumSyncNative() {
       }
     });
     return () => { clearTimeout(timer); subscription.remove(); };
-  }, [connected, reconnect]);
+  }, [connected, connect]);
 
   useEffect(() => {
     usePremiumStore.getState().setConnected(connected);
